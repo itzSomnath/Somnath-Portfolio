@@ -3,11 +3,11 @@ import { ArtDirectedImage } from "@/components/media/ArtDirectedImage";
 import { Parallax } from "@/components/ui/Parallax";
 import { EditText } from "@/components/ui/EditText";
 
-/** Editorial band (Photograph slot 5): 16:9 desktop, 4:5 mobile — the one parallax band. */
+/** Editorial band (Photograph slot 5): 16:9 desktop, 1:1 mobile — the one parallax band. Top and bottom fade softly into the page. */
 export function EditorialBand() {
   return (
-    <figure className="relative bg-bg-alt">
-      <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[16/9] lg:aspect-[21/9] lg:max-h-[34rem] lg:w-full">
+    <figure className="relative">
+      <div className="band-blend relative aspect-square overflow-hidden sm:aspect-[16/9] lg:aspect-auto lg:h-[min(86svh,56.25vw)]">
         <Parallax max={24} className="absolute -inset-y-6 inset-x-0">
           <ArtDirectedImage desktop={siteMedia.band} mobile={siteMedia.bandMobile} breakpoint={640} desktopSizes="100vw" />
         </Parallax>

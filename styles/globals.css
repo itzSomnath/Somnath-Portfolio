@@ -25,7 +25,7 @@
   --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
 
   /* Layout */
-  --max-width: 1280px;
+  --max-width: 1440px;
   --margin: 20px;
   --gutter: 16px;
   --section: 72px;
@@ -350,36 +350,62 @@ html[data-intro-seen] .intro { display: none; }
   animation-delay: calc(var(--intro-delay) + var(--d, 0ms));
 }
 .hero-photo-in {
-  clip-path: inset(100% 0 0 0);
-  animation: hero-photo 1.1s var(--ease) forwards;
+  opacity: 0;
+  animation: hero-in 1.4s var(--ease) forwards;
   animation-delay: calc(var(--intro-delay) + 0.1s);
 }
 .hero-photo-in img { transform: scale(1.08); animation: hero-photo-zoom 1.6s var(--ease) forwards; animation-delay: calc(var(--intro-delay) + 0.1s); }
-.hero-frame-in { opacity: 0; transform: translate(10px, 10px); animation: hero-in 0.9s var(--ease) forwards; animation-delay: calc(var(--intro-delay) + 0.55s); }
 @keyframes hero-in { to { opacity: 1; transform: none; } }
-@keyframes hero-photo { to { clip-path: inset(0 0 0 0); } }
 @keyframes hero-photo-zoom { to { transform: scale(1); } }
 
 @media (prefers-reduced-motion: reduce) {
   .intro { display: none; }
-  .hero-in, .hero-frame-in { opacity: 1; transform: none; animation: none; }
-  .hero-photo-in { clip-path: none; animation: none; }
+  .hero-in { opacity: 1; transform: none; animation: none; }
+  .hero-photo-in { opacity: 1; animation: none; }
   .hero-photo-in img { transform: none; animation: none; }
 }
 
-/* ---------- Hero background: a faint engineering grid, fading out ---------- */
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(164, 154, 137, 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(164, 154, 137, 0.16) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 65% at 35% 40%, #000 30%, transparent 80%);
+/* ---------- Hero dark panel ----------
+   The portrait has a near-black background, so the hero sits on a matching dark panel and
+   the photo dissolves into it. Tokens are re-pointed inside the panel so shared components
+   (buttons, social icons, [EDIT] marks, the CV menu) keep AA contrast on dark. */
+.hero-dark {
+  --text: #f3eee4;
+  --text-2: #bfb8aa;
+  --accent-text: #d4b98f;
+  --line: rgba(243, 238, 228, 0.16);
+  --bg-alt: rgba(243, 238, 228, 0.08);
+  --surface: #1b1a17;
+  --success: #a4b884;
+  --color-white: #141311;
+  background-color: #0b0b0a;
+  color: var(--text);
+}
+.hero-dark .hero-cta-primary:hover { color: #141311; }
+
+/* The photo fades into the panel: left and bottom edges on desktop, bottom on mobile */
+.hero-blend {
+  mask-image: linear-gradient(to top, transparent 0%, #000 38%);
+}
+@media (min-width: 1024px) {
+  .hero-blend {
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 34%),
+      linear-gradient(to top, transparent 0%, #000 22%);
+    mask-composite: intersect;
+  }
 }
 
-/* ---------- Ribbon (marquee) under the hero ---------- */
-.ribbon-track { display: flex; width: max-content; animation: ribbon 38s linear infinite; }
-.ribbon:hover .ribbon-track { animation-play-state: paused; }
-@keyframes ribbon { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .ribbon-track { animation: none; }
+/* A faint engineering grid on the panel, strongest behind the text */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(243, 238, 228, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 238, 228, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 60% 70% at 25% 55%, #000 25%, transparent 80%);
+}
+
+/* Editorial band: the photo fades softly into the cream page at top and bottom */
+.band-blend {
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
 }

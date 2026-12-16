@@ -8,16 +8,17 @@ import { sampleImage } from "./media";
  * Slot 2 About portrait  3:4 · focal centred · master ≥ 1800×2400
  * Slot 3 Profile image   1:1 · circle-safe, face ≤ 60% of width · master ≥ 1200×1200
  * Slot 4 CV passport     35×45 mm (7:9) — embedded in the PDF only (content/cv.ts)
- * Slot 5 Editorial band  16:9 desktop / 4:5 mobile · master ≥ 3200×1800
+ * Slot 5 Editorial band  16:9 desktop / 1:1 mobile · master ≥ 3200×1800
  */
 export const siteMedia = {
   // Photograph 1 (real) — crops made by `npm run media:crops` from media-masters/amar-chobi/hero.jpg
-  hero: { src: "/images/site/hero-4x5.webp", alt: "Portrait of Somnath in a blue embroidered kurta, standing against a dark background.", w: 2048, h: 2560, focal: "52% 36%" },
-  heroMobile: { src: "/images/site/hero-3x4.webp", alt: "Portrait of Somnath in a blue embroidered kurta, standing against a dark background.", w: 1920, h: 2560, focal: "52% 36%" },
+  hero: { src: "/images/site/portrait-4x5.webp", alt: "Portrait of Somnath in a blue embroidered kurta, standing against a dark background.", w: 2048, h: 2560, focal: "52% 36%" },
+  heroMobile: { src: "/images/site/portrait-3x4.webp", alt: "Portrait of Somnath in a blue embroidered kurta, standing against a dark background.", w: 1920, h: 2560, focal: "52% 36%" },
   about: sampleImage("about-portrait-3x4", 1440, 1920, "ABOUT PORTRAIT · 3:4 · Photograph 2", "Somnath [EDIT: doing what] at [EDIT: place]."),
   profile: sampleImage("profile-1x1", 800, 800, "PROFILE · 1:1 · Photograph 3", "Somnath, headshot."),
-  band: sampleImage("editorial-band-16x9", 2560, 1440, "EDITORIAL BAND · 16:9", "[EDIT: describe the scene and what it shows]"),
-  bandMobile: sampleImage("editorial-band-4x5", 1200, 1500, "EDITORIAL BAND · 4:5 mobile crop", "[EDIT: describe the scene and what it shows]"),
+  // Editorial band (real) — from media-masters/amar-chobi/band.jpg (1920×1080 master)
+  band: { src: "/images/site/band-16x9.webp", alt: "Misty mountain valley at sunrise, a backpack resting on a rock, with the word “Travel” written across the sky.", w: 1920, h: 1080, focal: "50% 50%" },
+  bandMobile: { src: "/images/site/band-1x1.webp", alt: "Misty mountain valley at sunrise, a backpack resting on a rock, with the word “Travel” written across the sky.", w: 1080, h: 1080, focal: "50% 50%" },
   disciplines: {
     "visual-editing": sampleImage("discipline-visual-editing", 1800, 1200, "REEL FRAME · 3:2 · discipline image", "Placeholder for a still from a video edit (sample image)"),
     photography: sampleImage("discipline-photography", 1800, 1200, "PHOTOGRAPH · 3:2 · discipline image", "Placeholder for a photograph (sample image)"),

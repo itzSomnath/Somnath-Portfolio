@@ -1,7 +1,7 @@
 import type { ElementType, ReactNode } from "react";
 import { EditText } from "./EditText";
 
-/** Container — max width 1280, responsive margins (Part 02 grid). */
+/** Container — max width 1440, responsive margins (Part 02 grid). */
 export function Container({ children, className = "", as: Tag = "div" }: { children: ReactNode; className?: string; as?: ElementType }) {
   return <Tag className={`container-site ${className}`}>{children}</Tag>;
 }

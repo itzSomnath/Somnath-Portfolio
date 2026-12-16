@@ -28,12 +28,13 @@ const CLEANUPS = {
 
 /** Edit fx/fy if you replace a photo: the centre of the face in the master, 0–1. */
 const CROPS = [
-  { master: "hero.jpg", name: "hero-4x5", ratio: 4 / 5, fx: 0.52, fy: 0.34, faceAt: 0.36, grade: true },
-  { master: "hero.jpg", name: "hero-3x4", ratio: 3 / 4, fx: 0.52, fy: 0.34, faceAt: 0.36, grade: true },
+  { master: "hero.jpg", name: "portrait-4x5", ratio: 4 / 5, fx: 0.52, fy: 0.34, faceAt: 0.36, grade: true },
+  { master: "hero.jpg", name: "portrait-3x4", ratio: 3 / 4, fx: 0.52, fy: 0.34, faceAt: 0.36, grade: true },
   { master: "about.jpg", name: "about-3x4", ratio: 3 / 4, fx: 0.5, fy: 0.35, faceAt: 0.38 },
   { master: "profile.jpg", name: "profile-1x1", ratio: 1, fx: 0.5, fy: 0.4, faceAt: 0.45 },
   { master: "band.jpg", name: "band-16x9", ratio: 16 / 9, fx: 0.5, fy: 0.5, faceAt: 0.5 },
-  { master: "band.jpg", name: "band-4x5", ratio: 4 / 5, fx: 0.5, fy: 0.5, faceAt: 0.5 },
+  // Square on phones (not 4:5) so the lettering across band.jpg is never cut
+  { master: "band.jpg", name: "band-1x1", ratio: 1, fx: 0.508, fy: 0.5, faceAt: 0.5 },
 ];
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

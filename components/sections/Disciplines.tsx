@@ -26,7 +26,7 @@ export function Disciplines() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">
           {disciplines.map((d, i) => {
             const featured = getProjectsByDiscipline(d.id)
               .slice()
@@ -38,38 +38,38 @@ export function Disciplines() {
                 key={d.id}
                 id={`discipline-${d.id}`}
                 aria-labelledby={`discipline-title-${d.id}`}
-                className={`group/card flex scroll-mt-28 flex-col rounded-card border bg-surface p-3 transition-[border-color,box-shadow] duration-[250ms] hover:border-taupe hover:shadow-lift ${
+                className={`group/card flex scroll-mt-28 flex-col overflow-hidden rounded-[1rem] border bg-surface transition-[border-color,box-shadow] duration-[250ms] hover:border-taupe hover:shadow-lift ${
                   main ? "border-accent/60 md:col-span-2 lg:col-span-1" : "border-line"
                 }`}
                 data-reveal
                 style={{ "--reveal-delay": `${i * 90}ms` } as CSSProperties}
               >
-                <Link href={`/work/${d.id}`} tabIndex={-1} aria-hidden="true" className="relative block aspect-[3/2] overflow-hidden bg-bg-alt">
+                <Link href={`/work/${d.id}`} tabIndex={-1} aria-hidden="true" className="relative block aspect-[4/3] overflow-hidden bg-bg-alt">
                   <ResponsiveImage
                     media={siteMedia.disciplines[d.id]}
-                    sizes="(min-width:1024px) 400px, (min-width:768px) 50vw, 100vw"
+                    sizes="(min-width:1440px) 480px, (min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"
                     fill
                     decorative
                     className="transition-transform duration-[450ms] group-hover/card:scale-[1.03]"
                   />
                   {main && (
-                    <span className="t-eyebrow absolute left-3 top-3 rounded-control bg-ink px-2.5 py-1.5 text-white">Main focus</span>
+                    <span className="t-eyebrow absolute left-4 top-4 rounded-control bg-ink px-3 py-2 text-white">Main focus</span>
                   )}
                 </Link>
 
-                <div className="flex flex-1 flex-col px-3 pb-3 pt-6">
+                <div className="flex flex-1 flex-col px-6 pb-6 pt-7 lg:px-8 lg:pb-8 lg:pt-8">
                   <div className="flex items-baseline gap-3">
-                    <span aria-hidden="true" className="decor-num font-display text-4xl italic leading-none text-accent">{d.number}</span>
-                    <h3 id={`discipline-title-${d.id}`} className="t-h3">
+                    <span aria-hidden="true" className="decor-num font-display text-5xl italic leading-none text-accent">{d.number}</span>
+                    <h3 id={`discipline-title-${d.id}`} className="t-h2 text-[clamp(1.875rem,1.2rem+1.4vw,2.5rem)]">
                       <Link href={`/work/${d.id}`} className="link-draw">{d.title}</Link>
                     </h3>
                   </div>
-                  <p className="mt-3 text-ink-2">{d.tagline}</p>
+                  <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-2">{d.tagline}</p>
 
                   <ul className="mt-6 border-t border-line">
                     {featured.map((p) => (
                       <li key={p.slug} className="border-b border-line">
-                        <Link href={projectHref(p)} className="group flex min-h-12 items-center justify-between gap-4 py-2 text-[0.9375rem] font-medium">
+                        <Link href={projectHref(p)} className="group flex min-h-14 items-center justify-between gap-4 py-3 text-[1rem] font-medium">
                           <span className="link-draw">{p.title}</span>
                           <span aria-hidden="true" className="text-ink-2 transition-transform duration-[250ms] group-hover:translate-x-1 group-hover:text-ink">→</span>
                         </Link>
@@ -77,7 +77,7 @@ export function Disciplines() {
                     ))}
                   </ul>
 
-                  <Link href={`/work/${d.id}`} className="t-button mt-auto inline-flex min-h-11 items-center gap-2 pt-5 text-ink">
+                  <Link href={`/work/${d.id}`} className="t-button mt-auto inline-flex min-h-11 items-center gap-2 pt-6 text-ink">
                     <span className="link-draw">View all</span> <span aria-hidden="true">→</span>
                     <span className="sr-only"> {d.title} projects</span>
                   </Link>
