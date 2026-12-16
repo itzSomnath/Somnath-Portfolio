@@ -40,8 +40,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={`${cormorant.variable} ${manrope.variable} no-js`} suppressHydrationWarning>
       <head>
-        {/* Remove .no-js before paint so reveal animations only apply when JS runs */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.remove('no-js')" }} />
+        {/* Before paint: drop .no-js (reveal animations need JS) and mark the home intro as seen after the first view this session */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "var d=document.documentElement;d.classList.remove('no-js');try{if(sessionStorage.getItem('intro-seen'))d.setAttribute('data-intro-seen','');else if(location.pathname==='/')sessionStorage.setItem('intro-seen','1')}catch(e){d.setAttribute('data-intro-seen','')}",
+          }}
+        />
       </head>
       <body className="bg-bg text-ink antialiased">
         {children}

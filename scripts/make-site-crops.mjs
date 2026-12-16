@@ -17,6 +17,15 @@ const masters = path.join(root, "media-masters/amar-chobi");
 const outDir = path.join(root, "public/images/site");
 const blurFile = path.join(root, "content/generated/blur.json");
 
+/**
+ * Background clean-ups requested by the owner (pixels in the master). Only plain background
+ * areas — never a person. The spot is covered with the surrounding background tone, feathered.
+ * 16 Dec 2026: stray light orb top-left of hero.jpg removed at Somnath's request.
+ */
+const CLEANUPS = {
+  "hero.jpg": [{ x: 661, y: 1187, r: 420 }],
+};
+
 /** Edit fx/fy if you replace a photo: the centre of the face in the master, 0–1. */
 const CROPS = [
   { master: "hero.jpg", name: "hero-4x5", ratio: 4 / 5, fx: 0.52, fy: 0.34, faceAt: 0.36, grade: true },
@@ -34,15 +43,34 @@ await fs.mkdir(outDir, { recursive: true });
 for (const c of CROPS) {
   const src = path.join(masters, c.master);
   try { await fs.access(src); } catch { continue; }
-  const img = sharp(src).rotate();
-  const { width: W, height: H } = await img.metadata();
+  let master = await sharp(src).rotate().toBuffer();
+  const { width: W, height: H } = await sharp(master).metadata();
+  for (const spot of CLEANUPS[c.master] ?? []) {
+    // sample the background just outside the spot (left and right), use the darker of the two
+    const sample = async (dx) => {
+      // stats() reads the pipeline's input, so cut the region out to a buffer first
+      const region = await sharp(master)
+        .extract({ left: clamp(spot.x + dx - 60, 0, W - 120), top: clamp(spot.y - 60, 0, H - 120), width: 120, height: 120 })
+        .toBuffer();
+      const { channels } = await sharp(region).stats();
+      return channels.slice(0, 3).map((ch) => Math.round(ch.mean));
+    };
+    const [a, b] = await Promise.all([sample(-spot.r - 80), sample(spot.r + 80)]);
+    const tone = a.reduce((x, y) => x + y) < b.reduce((x, y) => x + y) ? a : b;
+    const patch = Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><radialGradient id="g">` +
+        `<stop offset="0.55" stop-color="rgb(${tone})" stop-opacity="1"/><stop offset="1" stop-color="rgb(${tone})" stop-opacity="0"/>` +
+        `</radialGradient></defs><circle cx="${spot.x}" cy="${spot.y}" r="${spot.r}" fill="url(#g)"/></svg>`,
+    );
+    master = await sharp(master).composite([{ input: patch }]).toBuffer();
+  }
   // largest window of the requested ratio that fits the master
   let w = W, h = Math.round(W / c.ratio);
   if (h > H) { h = H; w = Math.round(H * c.ratio); }
   const left = clamp(Math.round(c.fx * W - w / 2), 0, W - w);
   const top = clamp(Math.round(c.fy * H - c.faceAt * h), 0, H - h);
   const dest = path.join(outDir, `${c.name}.webp`);
-  let pipeline = sharp(src).rotate()
+  let pipeline = sharp(master)
     .extract({ left, top, width: w, height: h })
     .resize({ width: 2560, height: 2560, fit: "inside", withoutEnlargement: true });
   if (c.grade) {

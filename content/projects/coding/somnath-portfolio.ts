@@ -25,7 +25,7 @@ const project: ProjectInput = {
   caseStudy: {
     overview:
       "One website where software, video editing and photography are presented as one continuous journey, under a single brand and design system.",
-    problem: "Four disciplines usually end up on four different platforms. This site keeps them under one identity, with equal weight.",
+    problem: "Three disciplines usually end up on three different platforms. This site keeps them under one identity, with equal weight.",
     designApproach:
       "Premium editorial minimalism on cream and white, Cormorant Garamond for headlines and Manrope for everything functional. Content lives in typed, validated data files; pages are prerendered for speed.",
     technologies: ["Next.js App Router", "TypeScript", "Tailwind CSS", "Zod", "Playwright (CV PDFs and tests)"],

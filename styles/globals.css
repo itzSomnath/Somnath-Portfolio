@@ -48,13 +48,13 @@
 }
 
 @media (min-width: 640px) {
-  :root { --margin: 32px; --gutter: 20px; --section: 96px; }
+  :root { --margin: 32px; --gutter: 20px; --section: 88px; }
 }
 @media (min-width: 1024px) {
-  :root { --margin: 48px; --gutter: 24px; --section: 128px; --header-h: 72px; }
+  :root { --margin: 48px; --gutter: 24px; --section: 104px; --header-h: 72px; }
 }
 @media (min-width: 1440px) {
-  :root { --section: 160px; }
+  :root { --section: 120px; }
 }
 
 @theme inline {
@@ -298,4 +298,88 @@
 /* Portrait bleeds to the right viewport edge on large screens */
 @utility bleed-right {
   margin-right: min(calc(-1 * var(--margin)), calc((var(--max-width) - 100vw) / 2));
+}
+
+/* ---------- First-visit intro (home) ----------
+   A cream curtain: SOMNATH letters rise in, a gold rule draws, then the curtain lifts
+   and the hero builds in. Pure CSS, so it runs before hydration. Shown once per browser
+   session (html[data-intro-seen] set by the inline head script); never with reduced motion. */
+:root { --intro-delay: 1.45s; }
+html[data-intro-seen] { --intro-delay: 0.05s; }
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  background: var(--color-bg, #F7F4ED);
+  pointer-events: none;
+  animation: intro-lift 0.75s var(--ease) 1.15s forwards;
+}
+html[data-intro-seen] .intro { display: none; }
+.intro-word { display: flex; gap: 0.02em; }
+.intro-word > span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em);
+  animation: intro-letter 0.6s var(--ease) forwards;
+  animation-delay: calc(var(--i) * 55ms + 0.1s);
+}
+.intro-rule {
+  display: block;
+  height: 1.5px;
+  width: 4.5rem;
+  margin: 1.1rem auto 0;
+  background: #B99B70;
+  transform: scaleX(0);
+  animation: intro-rule 0.6s var(--ease) 0.55s forwards;
+}
+.intro-sub { opacity: 0; animation: intro-fade 0.5s var(--ease) 0.7s forwards; }
+
+@keyframes intro-letter { to { opacity: 1; transform: none; } }
+@keyframes intro-rule { to { transform: scaleX(1); } }
+@keyframes intro-fade { to { opacity: 1; } }
+@keyframes intro-lift { to { transform: translateY(-100%); visibility: hidden; } }
+
+/* Hero build-in after the curtain (or straight away on later visits) */
+.hero-in {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: hero-in 0.8s var(--ease) forwards;
+  animation-delay: calc(var(--intro-delay) + var(--d, 0ms));
+}
+.hero-photo-in {
+  clip-path: inset(100% 0 0 0);
+  animation: hero-photo 1.1s var(--ease) forwards;
+  animation-delay: calc(var(--intro-delay) + 0.1s);
+}
+.hero-photo-in img { transform: scale(1.08); animation: hero-photo-zoom 1.6s var(--ease) forwards; animation-delay: calc(var(--intro-delay) + 0.1s); }
+.hero-frame-in { opacity: 0; transform: translate(10px, 10px); animation: hero-in 0.9s var(--ease) forwards; animation-delay: calc(var(--intro-delay) + 0.55s); }
+@keyframes hero-in { to { opacity: 1; transform: none; } }
+@keyframes hero-photo { to { clip-path: inset(0 0 0 0); } }
+@keyframes hero-photo-zoom { to { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  .hero-in, .hero-frame-in { opacity: 1; transform: none; animation: none; }
+  .hero-photo-in { clip-path: none; animation: none; }
+  .hero-photo-in img { transform: none; animation: none; }
+}
+
+/* ---------- Hero background: a faint engineering grid, fading out ---------- */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(164, 154, 137, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(164, 154, 137, 0.16) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 65% at 35% 40%, #000 30%, transparent 80%);
+}
+
+/* ---------- Ribbon (marquee) under the hero ---------- */
+.ribbon-track { display: flex; width: max-content; animation: ribbon 38s linear infinite; }
+.ribbon:hover .ribbon-track { animation-play-state: paused; }
+@keyframes ribbon { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-track { animation: none; }
 }
