@@ -28,7 +28,7 @@ export function Philosophy() {
           </div>
           <div className="lg:col-span-5 lg:col-start-8 lg:pt-12">
             <p className="t-lede" data-reveal>
-              {site.philosophyText} <EditText text="[EDIT]" />
+              {site.philosophyText}
             </p>
             {site.now && (
               <aside aria-label="Now" className="mt-10 border-l-2 border-accent pl-5" data-reveal>

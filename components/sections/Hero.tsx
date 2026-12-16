@@ -68,7 +68,7 @@ export function Hero() {
               <em className="hero-in block font-medium text-accent-text" style={d(180)}>{site.headline.line2}</em>
             </h1>
             <p className="hero-in t-lede mt-7 max-w-[36rem] text-ink-2" style={d(300)}>
-              {site.intro} <EditText text="[EDIT]" />
+              {site.intro}
             </p>
 
             <ol className="hero-in mt-8 grid max-w-[40rem] grid-cols-1 gap-x-6 gap-y-1 border-t border-line pt-5 min-[420px]:grid-cols-3" style={d(400)}>

@@ -42,7 +42,7 @@ export const site = {
   ] as { id: "instagram" | "github" | "linkedin"; label: string; handle: string; href: string }[],
 
   /** Availability line in the hero — one flag. Remove (set to null) if it ever becomes stale. */
-  availability: "Available for select projects · [EDIT]" as string | null,
+  availability: "Available for select projects" as string | null,
 
   /** "Now" note — what you are working on, dated. Set to null to hide. */
   now: {
