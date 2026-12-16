@@ -128,6 +128,6 @@ test("resume offers both CV downloads", async ({ page }) => {
   await page.goto("/resume");
   const downloads = page.getByRole("link", { name: /Download PDF/ });
   await expect(downloads).toHaveCount(2);
-  await expect(downloads.nth(0)).toHaveAttribute("href", /somnath-cv-creative\.pdf$/);
-  await expect(downloads.nth(1)).toHaveAttribute("href", /somnath-cv-technical\.pdf$/);
+  await expect(downloads.nth(0)).toHaveAttribute("href", /somnath-cv-technical\.pdf$/);
+  await expect(downloads.nth(1)).toHaveAttribute("href", /somnath-cv-creative\.pdf$/);
 });

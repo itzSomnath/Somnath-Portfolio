@@ -4,8 +4,7 @@ import { EditText } from "@/components/ui/EditText";
 
 const KIND_LABEL: Record<TimelineEntry["kind"], string> = {
   role: "Experience",
-  engineering: "Engineering",
-  coding: "Coding & development",
+  coding: "Coding projects",
   education: "Education",
   achievement: "Achievement",
 };

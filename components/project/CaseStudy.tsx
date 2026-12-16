@@ -65,7 +65,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
       {/* 2 · LEAD MEDIA */}
       <LeadMedia project={p} />
 
-      {p.discipline === "engineering" ? <EngineeringBody project={p} /> : <StandardBody project={p} />}
+      <StandardBody project={p} />
 
       {/* 8 · CREDITS — only real credits */}
       {!!p.credits?.length && (
@@ -280,134 +280,6 @@ function StandardBody({ project: p }: { project: Project }) {
       )}
     </>
   );
-}
-
-const ENG_SECTIONS = [
-  ["overview", "Overview"],
-  ["problem", "Problem"],
-  ["objective", "Objective"],
-  ["designApproach", "Design approach"],
-  ["components", "Components"],
-  ["technologies", "Technologies"],
-  ["process", "Process"],
-  ["challenges", "Challenges"],
-  ["result", "Result"],
-  ["documentation", "Documentation"],
-] as const;
-
-function EngineeringBody({ project: p }: { project: Project }) {
-  const cs = p.caseStudy ?? {};
-  const has = (k: (typeof ENG_SECTIONS)[number][0]) => {
-    if (k === "documentation") return !!p.links?.length;
-    const v = cs[k as keyof typeof cs];
-    return Array.isArray(v) ? v.length > 0 : !!v;
-  };
-  const sections = ENG_SECTIONS.filter(([k]) => has(k));
-  return (
-    <section aria-label="Technical case study" className="section bg-bg">
-      <Container className="grid gap-12 lg:grid-cols-[14rem_1fr] lg:gap-16">
-        {/* Sticky section list mirrors the required structure */}
-        <nav aria-label="Sections" className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
-          <ol className="flex flex-wrap gap-x-5 gap-y-1 lg:flex-col">
-            {sections.map(([k, label], i) => (
-              <li key={k}>
-                <a href={`#${k}`} className="group inline-flex min-h-11 items-center gap-3 text-[0.9375rem] text-ink-2 hover:text-ink">
-                  <span aria-hidden="true" className="font-display italic text-accent-text">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="link-draw">{label}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-        <div className="grid min-w-0 gap-14">
-          {sections.map(([k, label], i) => (
-            <div key={k} id={k} className="scroll-mt-28">
-              <h2 className="flex items-baseline gap-4">
-                <span aria-hidden="true" className="font-display text-3xl italic text-accent-text">{String(i + 1).padStart(2, "0")}</span>
-                <span className="t-h3">{label}</span>
-              </h2>
-              <div className="mt-5">
-                <EngSection k={k} project={p} />
-              </div>
-            </div>
-          ))}
-          {!!cs.figures?.length && (
-            <div className="grid gap-8 md:grid-cols-2">
-              {[...(p.images ?? []), ...cs.figures].map((f) => (
-                <figure key={f.src}>
-                  <div className="overflow-hidden border border-line bg-surface">
-                    <ResponsiveImage media={f} sizes="(min-width:1024px) 40vw, 100vw" />
-                  </div>
-                  <figcaption className="t-caption mt-2">{f.caption ? <EditText text={f.caption} /> : null}</figcaption>
-                </figure>
-              ))}
-            </div>
-          )}
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-function EngSection({ k, project: p }: { k: (typeof ENG_SECTIONS)[number][0]; project: Project }) {
-  const cs = p.caseStudy ?? {};
-  switch (k) {
-    case "components":
-      return (
-        <ul className="divide-y divide-line rounded-card border border-line bg-surface">
-          {cs.components!.map((c, i) => (
-            <li key={i} className="flex gap-4 px-5 py-3">
-              <span className="w-8 tabular-nums text-ink-2">{String(i + 1).padStart(2, "0")}</span>
-              <EditText text={c} />
-            </li>
-          ))}
-        </ul>
-      );
-    case "technologies":
-      return <TagList items={cs.technologies} label="Technologies" />;
-    case "process":
-      return <Steps steps={cs.process} />;
-    case "challenges":
-      return (
-        <ul className="grid gap-4">
-          {cs.challenges!.map((c, i) => (
-            <li key={i} className="rounded-card border border-line bg-surface p-5">
-              <p className="font-semibold"><EditText text={c.challenge} /></p>
-              <p className="mt-2 text-ink-2"><EditText text={c.solution} /></p>
-            </li>
-          ))}
-        </ul>
-      );
-    case "documentation":
-      return (
-        <ul className="flex flex-wrap gap-3">
-          {p.links!.map((l) =>
-            l.href ? (
-              <li key={l.label}>
-                <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-control border border-line bg-surface px-4 font-semibold hover:border-taupe">
-                  {l.label} <span aria-hidden="true">↗</span>
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              </li>
-            ) : (
-              <li key={l.label}>
-                <span aria-disabled="true" className="inline-flex min-h-11 items-center gap-2 rounded-control border border-dashed border-taupe px-4 text-ink-2">
-                  {l.label} <span className="edit-mark">[EDIT]</span>
-                </span>
-              </li>
-            ),
-          )}
-        </ul>
-      );
-    default: {
-      const text = cs[k as "overview" | "problem" | "objective" | "designApproach" | "result"];
-      return (
-        <p className="t-body text-[1.0625rem]">
-          <EditText text={text ?? ""} />
-        </p>
-      );
-    }
-  }
 }
 
 function GithubFacts({ repo }: { repo?: string }) {

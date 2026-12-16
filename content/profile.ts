@@ -8,7 +8,7 @@
 
 export type TimelineEntry = {
   id: string;
-  kind: "role" | "engineering" | "coding" | "education" | "achievement";
+  kind: "role" | "coding" | "education" | "achievement";
   /** Exact dates. Use "[EDIT: …]" until known. `end: "Present"` for current roles. */
   start: string;
   end?: string;
@@ -45,18 +45,31 @@ export const profile = {
   aboutHeading: "Hello, I’m Somnath.",
   /** First person, short paragraphs, no superlatives. 300–450 words when complete. */
   story: [
-    "I’m a photographer and video editor working with ISKCON Durgapur in West Bengal, and I also engineer and write software.",
-    "[EDIT: your story in 3–4 short paragraphs, first person — how you began, what you make, and how the four disciplines connect.]",
+    "I’m a B.Tech engineering student who builds software, and a photographer and video editor working with ISKCON Durgapur in West Bengal.",
+    "[EDIT: your story in 3–4 short paragraphs, first person — your branch and college, how you began, what you build, and how code, editing and photography connect.]",
   ],
   journeys: {
     creative: "[EDIT: your creative journey — photography and editing. Dates and real examples only.]",
-    technical: "[EDIT: your technical journey — engineering and code. Dates and real examples only.]",
+    technical: "[EDIT: your technical journey — B.Tech studies and code. Dates and real examples only.]",
   },
   interests: ["[EDIT: interest]", "[EDIT: interest]", "[EDIT: interest]"],
   goals: "[EDIT: what you want to build, learn or work on next — one or two sentences.]",
 };
 
 export const timeline: TimelineEntry[] = [
+  {
+    id: "btech",
+    kind: "education",
+    start: "[EDIT: start year]",
+    end: "[EDIT: expected graduation]",
+    title: "B.Tech [EDIT: branch]",
+    organisation: "[EDIT: college / university]",
+    location: "[EDIT]",
+    summary: "Confirmed: currently a B.Tech engineering student. Add branch, college and years.",
+    bullets: ["[EDIT: relevant coursework or project, with date]", "[EDIT: technical club, hackathon or certification — only if real]"],
+    evidence: [{ label: "Coding projects", href: "/work/coding" }],
+    confirmed: true,
+  },
   {
     id: "iskcon-durgapur",
     kind: "role",
@@ -78,31 +91,21 @@ export const timeline: TimelineEntry[] = [
     confirmed: true,
   },
   {
-    id: "engineering-milestone",
-    kind: "engineering",
-    start: "[EDIT: dates]",
-    title: "Engineering milestone",
-    organisation: "[EDIT: institution / project]",
-    summary: "Placeholder. Add only what you can evidence.",
-    evidence: [{ label: "Engineering projects", href: "/work/engineering" }],
-    confirmed: false,
-  },
-  {
     id: "coding-milestone",
     kind: "coding",
     start: "[EDIT: dates]",
-    title: "Coding & development milestone",
+    title: "Coding project milestone",
     organisation: "[EDIT]",
     summary: "Placeholder. Link to a real project.",
     evidence: [{ label: "This portfolio website", href: "/work/coding/somnath-portfolio" }],
     confirmed: false,
   },
   {
-    id: "education",
+    id: "school",
     kind: "education",
     start: "[EDIT: dates]",
-    title: "Education",
-    organisation: "[EDIT: institution · board / degree]",
+    title: "School education",
+    organisation: "[EDIT: school · board]",
     summary: "Placeholder. Use exact dates.",
     confirmed: false,
   },
@@ -119,6 +122,20 @@ export const timeline: TimelineEntry[] = [
 
 export const skills: { group: string; items: Skill[] }[] = [
   {
+    group: "Technical",
+    items: [
+      { name: "Programming languages [EDIT]", evidence: [{ label: "Sample Tool", href: "/work/coding/sample-tool" }] },
+      {
+        name: "Web technologies",
+        note: "Next.js, TypeScript and Tailwind CSS — used to build this website.",
+        evidence: [{ label: "This portfolio website", href: "/work/coding/somnath-portfolio" }],
+      },
+      { name: "Software development", evidence: [{ label: "Sample Web App", href: "/work/coding/sample-web-app" }] },
+      { name: "Engineering fundamentals — B.Tech [EDIT: branch]", evidence: [{ label: "Coding projects", href: "/work/coding" }] },
+      { name: "Development tools [EDIT]", evidence: [{ label: "Sample Code Experiment", href: "/work/coding/sample-experiment-code" }] },
+    ],
+  },
+  {
     group: "Creative",
     items: [
       {
@@ -133,20 +150,6 @@ export const skills: { group: string; items: Skill[] }[] = [
       { name: "Photography", evidence: [{ label: "Sample Festival Series", href: "/work/photography/sample-festival-series" }] },
       { name: "Visual storytelling", evidence: [{ label: "Sample Long-form Story", href: "/work/visual-editing/sample-long-form" }] },
       { name: "Colour grading", evidence: [{ label: "Sample Cinematic Frames", href: "/work/photography/sample-cinematic-frames" }] },
-    ],
-  },
-  {
-    group: "Technical",
-    items: [
-      { name: "Programming languages [EDIT]", evidence: [{ label: "Sample Tool", href: "/work/coding/sample-tool" }] },
-      {
-        name: "Web technologies",
-        note: "Next.js, TypeScript and Tailwind CSS — used to build this website.",
-        evidence: [{ label: "This portfolio website", href: "/work/coding/somnath-portfolio" }],
-      },
-      { name: "Software development", evidence: [{ label: "Sample Web App", href: "/work/coding/sample-web-app" }] },
-      { name: "Engineering knowledge [EDIT]", evidence: [{ label: "Sample Prototype", href: "/work/engineering/sample-prototype" }] },
-      { name: "Development tools [EDIT]", evidence: [{ label: "Sample Code Experiment", href: "/work/coding/sample-experiment-code" }] },
     ],
   },
   {

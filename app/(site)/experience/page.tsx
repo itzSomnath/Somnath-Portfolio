@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/Button";
 
 export const metadata = pageMetadata({
   title: "Experience",
-  description: "Full timeline of Somnath’s roles, dates, responsibilities and organisations — photography, video editing, engineering and development.",
+  description: "Full timeline of Somnath’s roles, dates, responsibilities and organisations — engineering studies, software development, video editing and photography.",
   path: "/experience",
 });
 

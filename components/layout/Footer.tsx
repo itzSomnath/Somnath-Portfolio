@@ -26,7 +26,7 @@ export function Footer() {
           </ul>
         </nav>
         <div className="md:col-span-3 md:justify-self-end">
-          <SocialLinks className="md:flex-col md:items-end md:gap-y-0" />
+          <SocialLinks className="md:ml-0 md:-mr-3 md:justify-end" />
         </div>
       </div>
       <div className="container-site flex flex-col gap-2 border-t border-line py-6 text-[0.8125rem] text-ink-2 sm:flex-row sm:items-center sm:justify-between">

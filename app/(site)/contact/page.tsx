@@ -11,7 +11,7 @@ import { Eyebrow } from "@/components/ui/Primitives";
 export const metadata = pageMetadata({
   title: "Contact Somnath",
   absoluteTitle: true,
-  description: "Start a project or collaboration — video editing, photography, engineering or software development.",
+  description: "Start a project or collaboration — software development, video editing or photography.",
   path: "/contact",
 });
 
@@ -30,7 +30,7 @@ export default function ContactPage() {
           </h1>
           <span className="gold-rule mt-6" aria-hidden="true" />
           <p className="t-lede mt-6 text-ink-2">
-            Tell me about your project — a video edit, a photography commission, an engineering idea or a piece of software. I usually reply within{" "}
+            Tell me about your project — a piece of software, a video edit or a photography commission. I usually reply within{" "}
             <EditText text={site.replyWithin} /> working days.
           </p>
           <dl className="mt-10 grid gap-8">

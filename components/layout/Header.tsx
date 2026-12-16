@@ -30,7 +30,7 @@ export function Header() {
   const sheetId = useId();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -97,7 +97,13 @@ export function Header() {
       className={`sticky top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-[250ms] ease-brand ${
         // No backdrop-filter while the menu is open: it would make the header the containing
         // block of the fixed full-screen sheet and collapse it to the header's height.
-        mobileOpen ? "border-b border-line bg-bg" : scrolled ? "border-b border-line bg-bg/95 backdrop-blur-sm" : "border-b border-transparent bg-transparent"
+        // At the top: a cream gradient so the wordmark and menu stay readable over the dark
+        // portrait; once scrolled: solid cream with a soft blur.
+        mobileOpen
+          ? "border-b border-line bg-bg"
+          : scrolled
+            ? "border-b border-line bg-bg/95 backdrop-blur-sm"
+            : "border-b border-transparent bg-gradient-to-b from-bg via-bg/85 to-bg/0"
       }`}
     >
       <div className="container-site flex h-[var(--header-h)] items-center justify-between gap-6">

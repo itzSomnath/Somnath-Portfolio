@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const ROUTES = [
-  "/", "/work", "/work/visual-editing", "/work/photography", "/work/engineering", "/work/coding",
+  "/", "/work", "/work/visual-editing", "/work/photography", "/work/coding",
   "/work/visual-editing/sample-cinematic-edit", "/work/photography/sample-festival-series",
-  "/work/engineering/sample-prototype", "/work/coding/somnath-portfolio", "/work/coding/sample-web-app",
+  "/work/coding/somnath-portfolio", "/work/coding/sample-web-app",
   "/about", "/experience", "/resume", "/contact", "/privacy",
 ];
 

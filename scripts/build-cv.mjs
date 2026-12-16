@@ -20,7 +20,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const outDir = path.join(root, "public/cv");
 const variants = [
   { id: "creative", title: "Somnath — Creative CV", subject: "Photographer · Video Editor" },
-  { id: "technical", title: "Somnath — Technical CV", subject: "Developer · Engineer" },
+  { id: "technical", title: "Somnath — Technical CV", subject: "B.Tech Engineering Student · Developer" },
 ];
 
 let server;

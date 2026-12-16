@@ -8,7 +8,8 @@
 import { profile, skills, timeline } from "./profile";
 import { site } from "./site";
 
-export const CV_VARIANTS = ["creative", "technical"] as const;
+/** Technical first — engineering is the main profession (16 Dec 2026). */
+export const CV_VARIANTS = ["technical", "creative"] as const;
 export type CvVariant = (typeof CV_VARIANTS)[number];
 
 export const cv = {
@@ -20,27 +21,27 @@ export const cv = {
   /** Passport photograph, 35 × 45 mm, top-right. Real photo only — no filters. */
   passportPhoto: null as null | { src: string; alt: string },
   variants: {
+    technical: {
+      label: "Technical CV",
+      roleLine: "B.Tech Engineering Student · Developer",
+      file: "/cv/somnath-cv-technical.pdf",
+      profile:
+        "B.Tech engineering student [EDIT: branch, college] who builds software, alongside work as a photographer and video editor with ISKCON Durgapur. [EDIT: two sentences on what you build and with which tools.]",
+      projectDisciplines: ["coding"],
+      projectsHeading: "Technical projects",
+      skillsHeading: "Skills & stack",
+      skillGroups: ["Technical", "Software & tools", "Creative"],
+    },
     creative: {
       label: "Creative CV",
       roleLine: "Photographer · Video Editor",
       file: "/cv/somnath-cv-creative.pdf",
       profile:
-        "Photographer and video editor with ISKCON Durgapur, West Bengal, who also engineers and writes software. [EDIT: two sentences on the kind of visual work you do best.]",
+        "Photographer and video editor with ISKCON Durgapur, West Bengal, and a B.Tech engineering student who builds software. [EDIT: two sentences on the kind of visual work you do best.]",
       projectDisciplines: ["visual-editing", "photography"],
       projectsHeading: "Projects",
       skillsHeading: "Skills",
       skillGroups: ["Creative", "Software & tools", "Technical"],
-    },
-    technical: {
-      label: "Technical CV",
-      roleLine: "Developer · Engineer",
-      file: "/cv/somnath-cv-technical.pdf",
-      profile:
-        "Developer and maker who engineers and writes software, alongside work as a photographer and video editor with ISKCON Durgapur. [EDIT: two sentences on what you build and with which tools.]",
-      projectDisciplines: ["coding", "engineering"],
-      projectsHeading: "Technical projects",
-      skillsHeading: "Skills & stack",
-      skillGroups: ["Technical", "Software & tools", "Creative"],
     },
   } satisfies Record<CvVariant, unknown>,
   timeline,

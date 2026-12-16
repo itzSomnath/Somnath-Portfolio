@@ -8,7 +8,7 @@ export const contentType = "image/png";
 /** Default social preview: wordmark left, portrait right, headline below. */
 export default function Image() {
   return renderOg({
-    eyebrow: "Photographer · Video Editor · Engineer · Developer",
+    eyebrow: "B.Tech Engineering Student · Developer · Photographer · Video Editor",
     title: "Where Creativity",
     italic: "Meets Technology.",
     footer: "Durgapur, West Bengal",

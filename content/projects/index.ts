@@ -15,10 +15,6 @@ import photography_sample_event_story from "./photography/sample-event-story";
 import photography_sample_festival_series from "./photography/sample-festival-series";
 import photography_sample_personal_work from "./photography/sample-personal-work";
 import photography_sample_portrait_series from "./photography/sample-portrait-series";
-import engineering_sample_build from "./engineering/sample-build";
-import engineering_sample_experiment from "./engineering/sample-experiment";
-import engineering_sample_prototype from "./engineering/sample-prototype";
-import engineering_sample_technical_study from "./engineering/sample-technical-study";
 import coding_sample_experiment_code from "./coding/sample-experiment-code";
 import coding_sample_tool from "./coding/sample-tool";
 import coding_sample_web_app from "./coding/sample-web-app";
@@ -39,10 +35,6 @@ export const projectInputs: ProjectInput[] = [
   photography_sample_festival_series,
   photography_sample_personal_work,
   photography_sample_portrait_series,
-  engineering_sample_build,
-  engineering_sample_experiment,
-  engineering_sample_prototype,
-  engineering_sample_technical_study,
   coding_sample_experiment_code,
   coding_sample_tool,
   coding_sample_web_app,

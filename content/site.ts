@@ -12,15 +12,17 @@ export const site = {
   descriptor: "Creative & Technical Portfolio",
   headline: { line1: "Where Creativity", line2: "Meets Technology." },
   philosophy: ["One identity.", "Multiple disciplines.", "One continuous journey."],
-  roles: ["Photographer", "Video Editor", "Engineer", "Developer"],
-  /** Short introduction — keep under 60 words. Confirmed role; rest is [EDIT]. */
+  roles: ["B.Tech Engineering Student", "Developer", "Photographer", "Video Editor"],
+  /** Short introduction — keep under 60 words. Confirmed: B.Tech engineering student; ISKCON Durgapur role. */
   intro:
-    "I’m Somnath — a photographer and video editor with ISKCON Durgapur, and a maker who also engineers and writes code.",
+    "I’m Somnath — a B.Tech engineering student who builds software, and a photographer and video editor with ISKCON Durgapur.",
+  /** Branch and college are not confirmed yet */
+  study: "B.Tech [EDIT: branch] · [EDIT: college], [EDIT: years]",
   introEdit: "[EDIT: one sentence on how you began.] [EDIT: one sentence on what you are building or learning now.]",
   philosophyText:
-    "Photography taught me to see. Editing taught me to shape time. Engineering taught me how things are made, and code lets me build what I imagine. They are not four careers — they are one way of working.",
+    "Engineering teaches me how things are made, and code lets me build what I imagine. Photography taught me to see, and editing to shape time. They are not three careers — they are one way of working.",
   positioning:
-    "For clients, agencies and collaborators who want work that is both beautifully made and properly built, SOMNATH offers one continuous practice — visual storytelling through photography and editing, and technical craft through engineering and software — seen from a single point of view.",
+    "An engineering student first: SOMNATH builds software with an engineer’s discipline, and brings the same care to photography and video editing — work that is both properly built and beautifully made, seen from a single point of view.",
   location: "Durgapur, West Bengal, India",
   affiliation: "ISKCON Durgapur, West Bengal",
 
@@ -34,10 +36,10 @@ export const site = {
 
   /** One handle everywhere (Part 03). Empty href = not yet supplied → shown as plain text. */
   socials: [
-    { id: "instagram", label: "Instagram", href: "" },
-    { id: "github", label: "GitHub", href: "" },
-    { id: "linkedin", label: "LinkedIn", href: "" },
-  ] as { id: "instagram" | "github" | "linkedin"; label: string; href: string }[],
+    { id: "instagram", label: "Instagram", handle: "@_.itz.somnath._", href: "https://www.instagram.com/_.itz.somnath._/" },
+    { id: "github", label: "GitHub", handle: "itzSomnath", href: "https://github.com/itzSomnath" },
+    // LinkedIn: add { id: "linkedin", … } here later — the icon is ready in SocialLinks.
+  ] as { id: "instagram" | "github" | "linkedin"; label: string; handle: string; href: string }[],
 
   /** Availability line in the hero — one flag. Remove (set to null) if it ever becomes stale. */
   availability: "Available for select projects · [EDIT]" as string | null,
@@ -63,8 +65,8 @@ export const nav = [
 
 /** SEO defaults (Part 20) */
 export const seo = {
-  defaultTitle: "Somnath — Photographer, Video Editor & Developer · Durgapur",
+  defaultTitle: "Somnath — B.Tech Engineering Student, Developer, Photographer & Video Editor · Durgapur",
   titleTemplate: "%s | Somnath",
   description:
-    "Creative & technical portfolio of Somnath: photography, video editing, engineering projects and software. Based in Durgapur, West Bengal.",
+    "Portfolio of Somnath, a B.Tech engineering student in Durgapur, West Bengal: coding projects, video editing and photography.",
 };

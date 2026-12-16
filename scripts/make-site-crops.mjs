@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
  * Art-directed crops of the personal photographs (Part 04) from media-masters/amar-chobi/.
- * Crop only — no retouching, no generated pixels. The face position (fx, fy as 0–1 of the
+ * Crop plus, where `grade` is set, normal global photographic adjustments only: a slight
+ * contrast lift and a soft vignette centred on the face (darkens the corners, so stray
+ * highlights recede). No local retouching, nothing added, the face is never altered. The face position (fx, fy as 0–1 of the
  * master) is placed at `faceAt` of the crop height, so every crop keeps the same framing.
  *   npm run media:crops
  * Writes public/images/site/<name>.webp (≤ 2560 px, WebP q82, metadata stripped) + blur entries.
@@ -17,8 +19,8 @@ const blurFile = path.join(root, "content/generated/blur.json");
 
 /** Edit fx/fy if you replace a photo: the centre of the face in the master, 0–1. */
 const CROPS = [
-  { master: "hero.jpg", name: "hero-4x5", ratio: 4 / 5, fx: 0.52, fy: 0.34, faceAt: 0.36 },
-  { master: "hero.jpg", name: "hero-3x4", ratio: 3 / 4, fx: 0.52, fy: 0.34, faceAt: 0.36 },
+  { master: "hero.jpg", name: "hero-4x5", ratio: 4 / 5, fx: 0.52, fy: 0.34, faceAt: 0.36, grade: true },
+  { master: "hero.jpg", name: "hero-3x4", ratio: 3 / 4, fx: 0.52, fy: 0.34, faceAt: 0.36, grade: true },
   { master: "about.jpg", name: "about-3x4", ratio: 3 / 4, fx: 0.5, fy: 0.35, faceAt: 0.38 },
   { master: "profile.jpg", name: "profile-1x1", ratio: 1, fx: 0.5, fy: 0.4, faceAt: 0.45 },
   { master: "band.jpg", name: "band-16x9", ratio: 16 / 9, fx: 0.5, fy: 0.5, faceAt: 0.5 },
@@ -40,9 +42,22 @@ for (const c of CROPS) {
   const left = clamp(Math.round(c.fx * W - w / 2), 0, W - w);
   const top = clamp(Math.round(c.fy * H - c.faceAt * h), 0, H - h);
   const dest = path.join(outDir, `${c.name}.webp`);
-  const info = await sharp(src).rotate()
+  let pipeline = sharp(src).rotate()
     .extract({ left, top, width: w, height: h })
-    .resize({ width: 2560, height: 2560, fit: "inside", withoutEnlargement: true })
+    .resize({ width: 2560, height: 2560, fit: "inside", withoutEnlargement: true });
+  if (c.grade) {
+    const buf = await pipeline.linear(1.05, -4).toBuffer({ resolveWithObject: true });
+    const { width: rw, height: rh } = buf.info;
+    const cx = ((c.fx * W - left) / w) * 100;
+    const cy = c.faceAt * 100 + 8;
+    const vignette = Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${rw}" height="${rh}"><defs><radialGradient id="v" cx="${cx}%" cy="${cy}%" r="75%">` +
+        `<stop offset="0.45" stop-color="#fff"/><stop offset="1" stop-color="#5a5a5a"/></radialGradient></defs>` +
+        `<rect width="100%" height="100%" fill="url(#v)"/></svg>`,
+    );
+    pipeline = sharp(buf.data).composite([{ input: vignette, blend: "multiply" }]);
+  }
+  const info = await pipeline
     .toColourspace("srgb")
     .webp({ quality: 82, effort: 5 })
     .toFile(dest);

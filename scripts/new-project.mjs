@@ -13,7 +13,6 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const CATS = {
   "visual-editing": ["reels", "shorts", "cinematic", "long-form", "events", "experiments", "photo-editing"],
   photography: ["portraits", "events", "festivals", "documentary", "cinematic", "personal"],
-  engineering: ["technical", "prototype", "experiment"],
   coding: ["web", "software", "apps", "experiments", "personal"],
 };
 const [discipline, title, category] = process.argv.slice(2);

@@ -8,7 +8,6 @@ import { EditText } from "@/components/ui/EditText";
 const CARD_RATIO: Record<Project["discipline"], string> = {
   "visual-editing": "9 / 16",
   photography: "3 / 2",
-  engineering: "4 / 3",
   coding: "16 / 10",
 };
 

@@ -1,6 +1,6 @@
 # SOMNATH — Creative & Technical Portfolio
 
-*Where Creativity Meets Technology.* One website for video editing, photography, engineering and software,
+*Where Creativity Meets Technology.* One website for a B.Tech engineering student's coding projects, video editing and photography,
 built from **SOMNATH_Website_Blueprint_v1.0.pdf**.
 
 **Stack:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · Zod ·

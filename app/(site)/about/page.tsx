@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
   title: "About Somnath — Creative & Technical Portfolio",
   absoluteTitle: true,
   description:
-    "Who I am, my journey, skills and experience — a photographer and video editor with ISKCON Durgapur who also engineers and writes code.",
+    "Who I am, my journey, skills and experience — a B.Tech engineering student who builds software, and a photographer and video editor with ISKCON Durgapur.",
   path: "/about",
   type: "profile",
 });

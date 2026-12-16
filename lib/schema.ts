@@ -21,7 +21,7 @@ export function personSchema() {
     jobTitle: ["Photographer", "Video Editor"],
     worksFor: { "@type": "Organization", name: "ISKCON Durgapur" },
     address: { "@type": "PostalAddress", addressLocality: "Durgapur", addressRegion: "West Bengal", addressCountry: "IN" },
-    knowsAbout: ["Photography", "Video editing", "Engineering", "Software development"],
+    knowsAbout: ["Engineering", "Software development", "Video editing", "Photography"],
     ...(sameAs.length ? { sameAs } : {}),
   };
 }

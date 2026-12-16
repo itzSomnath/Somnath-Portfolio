@@ -5,7 +5,6 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { VisualEditingPortfolio } from "@/components/portfolio/VisualEditingPortfolio";
 import { PhotographyPortfolio } from "@/components/portfolio/PhotographyPortfolio";
-import { EngineeringPortfolio } from "@/components/portfolio/EngineeringPortfolio";
 import { CodingPortfolio } from "@/components/portfolio/CodingPortfolio";
 
 export function generateStaticParams() {
@@ -28,7 +27,6 @@ export default async function DisciplinePage({ params }: PageProps<"/work/[disci
       <JsonLd data={breadcrumbSchema([{ name: "Work", path: "/work" }, { name: d.title, path: `/work/${d.id}` }])} />
       {d.id === "visual-editing" && <VisualEditingPortfolio />}
       {d.id === "photography" && <PhotographyPortfolio />}
-      {d.id === "engineering" && <EngineeringPortfolio />}
       {d.id === "coding" && <CodingPortfolio />}
     </>
   );

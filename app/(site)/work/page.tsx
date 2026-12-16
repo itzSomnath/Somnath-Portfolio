@@ -7,8 +7,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Primitives";
 
 export const metadata = pageMetadata({
-  title: "Work — Video, Photography, Engineering & Code",
-  description: "Selected projects across four disciplines: visual editing, photography, engineering, and coding & development.",
+  title: "Work — Coding Projects, Video Editing & Photography",
+  description: "Selected projects across three disciplines: coding projects, video editing and photography.",
   path: "/work",
 });
 
@@ -23,7 +23,7 @@ export default function WorkPage() {
         <h1 className="t-h1 mt-4">Work</h1>
         <span className="gold-rule mt-6" aria-hidden="true" />
         <p className="t-lede mt-6 text-ink-2">
-          Visual editing, photography, engineering and code — one continuous practice. Filter to one discipline or open its full portfolio.
+          Code first, then video editing and photography — one continuous practice. Filter to one discipline or open its full portfolio.
         </p>
       </header>
 

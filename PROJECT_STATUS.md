@@ -2,6 +2,8 @@
 
 _Last updated: 16 December 2026 · Blueprint v1.0 (20 phases)_
 
+**Structure (16 Dec 2026):** B.Tech engineering student first; three disciplines — 01 Coding Projects, 02 Visual Editing, 03 Photography (the separate Engineering section was removed on request). Instagram and GitHub linked; LinkedIn to be added later.
+
 **Summary:** the website is built and passes its checks. Phases 01–17 are complete in code. What remains is your
 real content (photos, videos, facts, links) and the decisions in Phases 18–19 (domain, hosting, email keys,
 going public), which need your approval and accounts.

@@ -21,7 +21,6 @@ export const siteMedia = {
   disciplines: {
     "visual-editing": sampleImage("discipline-visual-editing", 1800, 1200, "REEL FRAME · 3:2 · discipline image", "Placeholder for a still from a video edit (sample image)"),
     photography: sampleImage("discipline-photography", 1800, 1200, "PHOTOGRAPH · 3:2 · discipline image", "Placeholder for a photograph (sample image)"),
-    engineering: sampleImage("discipline-engineering", 1800, 1200, "PROJECT PHOTO · 3:2 · discipline image", "Placeholder for an engineering project photo (sample image)"),
     coding: sampleImage("discipline-coding", 1800, 1200, "SCREENSHOT · 3:2 · discipline image", "Placeholder for a software screenshot (sample image)"),
   },
 };

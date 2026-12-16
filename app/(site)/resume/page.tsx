@@ -13,13 +13,13 @@ import "@/styles/print.css";
 export const metadata = pageMetadata({
   title: "Resume & CV — Somnath",
   absoluteTitle: true,
-  description: `Download the creative or technical CV (PDF). Updated ${formatDate(cv.lastUpdated)}.`,
+  description: `Download the technical or creative CV (PDF). Updated ${formatDate(cv.lastUpdated)}.`,
   path: "/resume",
 });
 
 /** Resume (Part 13): on-page CV preview + the two PDF downloads with the exact last-updated date. */
 export default function ResumePage() {
-  const variants = [cv.variants.creative, cv.variants.technical];
+  const variants = [cv.variants.technical, cv.variants.creative];
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Resume", path: "/resume" }])} />
@@ -56,10 +56,10 @@ export default function ResumePage() {
       <section aria-labelledby="preview-title" className="section bg-bg-alt">
         <Container>
           <h2 id="preview-title" className="t-h2">On-page preview</h2>
-          <p className="mt-3 text-ink-2">Creative version shown. The PDF is generated from exactly this layout.</p>
+          <p className="mt-3 text-ink-2">Technical version shown. The PDF is generated from exactly this layout.</p>
           <div className="rail mt-10 overflow-x-auto pb-4" tabIndex={0} role="region" aria-label="CV preview (scrolls sideways on small screens)">
             <div className="mx-auto w-fit origin-top-left shadow-lift">
-              <CvDocument variant="creative" embedded />
+              <CvDocument variant="technical" embedded />
             </div>
           </div>
         </Container>

@@ -12,8 +12,8 @@ export function DownloadCv({ variant = "secondary", className, align }: { varian
       align={align}
       lastUpdated={formatDate(cv.lastUpdated)}
       options={[
+        { label: cv.variants.technical.label, href: cv.variants.technical.file, description: "Leads with engineering studies and coding projects" },
         { label: cv.variants.creative.label, href: cv.variants.creative.file, description: "Leads with photography and video editing" },
-        { label: cv.variants.technical.label, href: cv.variants.technical.file, description: "Leads with development and engineering" },
       ]}
     />
   );
