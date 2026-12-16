@@ -36,9 +36,9 @@ export function Hero() {
       </div>
 
       <section aria-labelledby="hero-title" className="relative -mt-[var(--header-h)] px-2 pb-2 pt-[var(--header-h)] sm:px-3 sm:pb-3">
-        <div className="hero-dark relative isolate overflow-hidden rounded-[1.25rem] lg:flex lg:min-h-[calc(100svh-var(--header-h)-0.75rem)] lg:items-center">
+        <div className="hero-dark relative isolate rounded-[1.25rem] lg:flex lg:min-h-[calc(100svh-var(--header-h)-0.75rem)] lg:items-center">
           {/* Portrait — top on mobile, right side on desktop, fading into the panel */}
-          <figure className="hero-photo-in relative aspect-[4/5] w-full sm:aspect-[5/4] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[min(60%,calc(100svh-var(--header-h)))]">
+          <figure className="hero-photo-in relative aspect-[4/5] w-full overflow-hidden rounded-t-[1.25rem] sm:aspect-[5/4] lg:rounded-l-none lg:rounded-r-[1.25rem] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[min(60%,calc(100svh-var(--header-h)))]">
             <div className="hero-blend absolute inset-0">
               <ArtDirectedImage
                 desktop={siteMedia.hero}
@@ -56,7 +56,9 @@ export function Hero() {
             </figcaption>
           </figure>
 
-          <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[1.25rem]">
+            <div className="hero-grid absolute inset-0" />
+          </div>
 
           <div className="relative z-10 -mt-8 px-5 pb-10 sm:-mt-20 sm:px-10 sm:pb-14 lg:mt-0 lg:w-[56%] lg:py-20 lg:pl-[max(3rem,calc((100vw-var(--max-width))/2-0.75rem))] lg:pr-0">
             <p className="hero-in t-eyebrow text-accent-text" style={d(0)}>
@@ -82,7 +84,7 @@ export function Hero() {
               ))}
             </ol>
 
-            <div className="hero-in mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style={d(500)}>
+            <div className="hero-in relative z-20 mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style={d(500)}>
               <ButtonLink href="/work" variant="primary" className="hero-cta-primary w-full sm:w-auto">
                 Explore portfolio
               </ButtonLink>

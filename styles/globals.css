@@ -382,6 +382,8 @@ html[data-intro-seen] .intro { display: none; }
   color: var(--text);
 }
 .hero-dark .hero-cta-primary:hover { color: #141311; }
+/* The CV menu opens over the hero: a solid, slightly lifted panel so its text reads clearly */
+.hero-dark .cv-menu { background-color: #1f1e1a; box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7); }
 
 /* The photo fades into the panel: left and bottom edges on desktop, bottom on mobile */
 .hero-blend {

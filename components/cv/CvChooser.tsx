@@ -64,7 +64,7 @@ export function CvChooser({
         ref={panel}
         id={id}
         hidden={!open}
-        className={`absolute z-30 mt-2 w-[min(20rem,calc(100vw-2.5rem))] rounded-card border border-line bg-surface p-2 shadow-lift ${
+        className={`cv-menu absolute z-30 mt-2 w-[min(20rem,calc(100vw-2.5rem))] rounded-card border border-line bg-surface p-2 shadow-lift ${
           align === "right" ? "right-0" : "left-0"
         }`}
       >
