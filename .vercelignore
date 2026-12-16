@@ -1,0 +1,10 @@
+# Never upload these to Vercel (mirrors .gitignore for private material)
+/media-masters/
+/SOMNATH_Website_Blueprint_v1.0.pdf
+.env*
+!.env.example
+/test-results/
+/playwright-report/
+/coverage/
+/.next/
+/node_modules/
