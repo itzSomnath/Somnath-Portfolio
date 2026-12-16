@@ -18,7 +18,8 @@ export const cv = stripEdits({
   lastUpdated: "2026-12-16",
   fullName: "Somnath [EDIT: full name]",
   location: site.location,
-  contactLine: "[EDIT: email · phone · links]",
+  /** Email from site.ts; add a phone number here only if you want it on the CV. */
+  contactLine: site.email,
   /** Passport photograph, 35 × 45 mm, top-right. Real photo only — no filters. */
   passportPhoto: null as null | { src: string; alt: string },
   variants: {

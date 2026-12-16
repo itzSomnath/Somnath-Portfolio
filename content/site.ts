@@ -30,8 +30,8 @@ export const site = stripEdits({
   /** Public URL. Set NEXT_PUBLIC_SITE_URL on the host; this is the local fallback. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
 
-  /** [EDIT] Replace with your real address once the domain is bought (Phase 18). */
-  email: "hello@somnath.example",
+  /** Public contact address (shown on the site and in the CVs). */
+  email: "somnathlow789@gmail.com",
   /** [EDIT] working days you usually reply within */
   replyWithin: "[EDIT]",
 
