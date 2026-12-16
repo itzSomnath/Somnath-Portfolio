@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Container, Section, Eyebrow, SectionNumber, Heading, TagList, StatusBadge, SampleBadge, MetaItem } from "@/components/ui/Primitives";
 import { ButtonLink, Button } from "@/components/ui/Button";
@@ -32,6 +33,8 @@ const swatches = [
  * for visual QA. noindex, disallowed in robots.txt, excluded from the sitemap.
  */
 export default function ComponentsPage() {
+  // Internal design reference: available locally and on previews, never on the live site.
+  if (process.env.VERCEL_ENV === "production") notFound();
   const projects = getProjects();
   const reel = projects.find((p) => p.video?.src && p.video.aspect === "9:16");
   const featured = projects.find((p) => p.video?.src && p.video.aspect === "16:9");
