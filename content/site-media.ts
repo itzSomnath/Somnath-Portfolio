@@ -1,0 +1,26 @@
+import { sampleImage } from "./media";
+
+/**
+ * The three supplied photographs (Part 04) + discipline imagery for the homepage.
+ * Placeholders until the real files arrive — crops and focal points are final.
+ *
+ * Slot 1 Hero portrait   4:5 desktop / 3:4 mobile · focal 52% 34% · master ≥ 2400×3000
+ * Slot 2 About portrait  3:4 · focal centred · master ≥ 1800×2400
+ * Slot 3 Profile image   1:1 · circle-safe, face ≤ 60% of width · master ≥ 1200×1200
+ * Slot 4 CV passport     35×45 mm (7:9) — embedded in the PDF only (content/cv.ts)
+ * Slot 5 Editorial band  16:9 desktop / 4:5 mobile · master ≥ 3200×1800
+ */
+export const siteMedia = {
+  hero: sampleImage("hero-portrait-4x5", 1600, 2000, "HERO PORTRAIT · 4:5 · Photograph 1", "Portrait of Somnath, photographer and video editor, [EDIT: setting].", { focal: "52% 34%" }),
+  heroMobile: sampleImage("hero-portrait-3x4", 1200, 1600, "HERO PORTRAIT · 3:4 mobile crop", "Portrait of Somnath, photographer and video editor, [EDIT: setting].", { focal: "52% 34%" }),
+  about: sampleImage("about-portrait-3x4", 1440, 1920, "ABOUT PORTRAIT · 3:4 · Photograph 2", "Somnath [EDIT: doing what] at [EDIT: place]."),
+  profile: sampleImage("profile-1x1", 800, 800, "PROFILE · 1:1 · Photograph 3", "Somnath, headshot."),
+  band: sampleImage("editorial-band-16x9", 2560, 1440, "EDITORIAL BAND · 16:9", "[EDIT: describe the scene and what it shows]"),
+  bandMobile: sampleImage("editorial-band-4x5", 1200, 1500, "EDITORIAL BAND · 4:5 mobile crop", "[EDIT: describe the scene and what it shows]"),
+  disciplines: {
+    "visual-editing": sampleImage("discipline-visual-editing", 1800, 1200, "REEL FRAME · 3:2 · discipline image", "Placeholder for a still from a video edit (sample image)"),
+    photography: sampleImage("discipline-photography", 1800, 1200, "PHOTOGRAPH · 3:2 · discipline image", "Placeholder for a photograph (sample image)"),
+    engineering: sampleImage("discipline-engineering", 1800, 1200, "PROJECT PHOTO · 3:2 · discipline image", "Placeholder for an engineering project photo (sample image)"),
+    coding: sampleImage("discipline-coding", 1800, 1200, "SCREENSHOT · 3:2 · discipline image", "Placeholder for a software screenshot (sample image)"),
+  },
+};

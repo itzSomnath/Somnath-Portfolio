@@ -1,0 +1,55 @@
+# Project status
+
+_Last updated: 16 December 2026 · Blueprint v1.0 (20 phases)_
+
+**Summary:** the website is built and passes its checks. Phases 01–17 are complete in code. What remains is your
+real content (photos, videos, facts, links) and the decisions in Phases 18–19 (domain, hosting, email keys,
+going public), which need your approval and accounts.
+
+| Check (16 Dec 2026) | Result |
+|---|---|
+| `npm run build` | ✅ 78 static/partial routes, no warnings |
+| `npm run typecheck` · `npm run lint` | ✅ clean |
+| `npm test` (Vitest) | ✅ 37 / 37 |
+| `npm run test:e2e` (Playwright, desktop + mobile, axe WCAG 2.2 AA) | ✅ 69 passed, 3 skipped by design (device-specific) |
+| Horizontal overflow at 320 / 390 / 768 / 1024 / 1280 / 1440 / 1920 | ✅ none |
+| Local web vitals (Pixel 7 emulation) | ✅ CLS 0 · LCP < 0.2 s on localhost (re-measure on the preview URL) |
+| `npm run check:content` | ⚠ placeholders remain by design (see below) |
+
+## Phases
+| # | Phase | Status | Notes / deliverables |
+|---|---|---|---|
+| 01 | Personal brand planning | ✅ structure · ⏳ your input | Positioning, headline, 60-word intro in `content/site.ts`; `docs/content-inventory.csv`; `docs/permissions-log.md`. Needs: real inventory, domain shortlist, social links. |
+| 02 | Information architecture | ✅ | `docs/sitemap.md` (pages, slugs, content slots, fixed filter categories) |
+| 03 | Visual identity & design system | ✅ | `styles/globals.css` tokens, `docs/brand/tokens.json`, `docs/brand/wordmark.svg`, favicon/apple icon, self-hosted fonts + OFL |
+| 04 | High-fidelity UI/UX | ✅ (in code) | Designed directly as responsive components; reviewed at 7 widths |
+| 05 | Development environment | ✅ | Next 16 + TS + Tailwind 4, scripts, `.env.example`, `.claude/launch.json` |
+| 06 | Structure & reusable components | ✅ | `components/*`, showcase at `/dev/components` (noindex) |
+| 07 | Homepage | ✅ | Hero (art-directed portrait), philosophy, disciplines, editorial band, selected work, contact CTA |
+| 08 | Video editing portfolio | ✅ | Video wall: one muted autoplay ≥ 60 % visible, accessible controls, data-saver/reduced-motion posters, YouTube/Vimeo facade |
+| 09 | Photography portfolio | ✅ | Series, balanced masonry, lightbox (keys, swipe, deep links `#04`), filters shared by URL |
+| 10 | Engineering projects | ✅ | Indexed register + technical case-study template (figures, components, challenges) |
+| 11 | Coding & GitHub | ✅ | Click-to-load sandboxed previews, screenshot/recording fallbacks, build-time GitHub facts |
+| 12 | About & experience | ✅ | Driven by `content/profile.ts`; skills with evidence links, no % bars |
+| 13 | CV generation | ✅ | `npm run build:cv` → creative + technical A4 PDFs (selectable text, 1 page each); samples never listed |
+| 14 | Contact & social | ✅ code · ⏳ keys | Validated form, honeypot, fill-time, rate limit, Turnstile, Resend email. Needs `EMAIL_API_KEY` etc. in production |
+| 15 | Responsive | ✅ | 320–1920 px, no horizontal scroll; mobile menu bug found and fixed |
+| 16 | Performance & SEO | ✅ local · ⏳ live | Metadata per page, OG images, JSON-LD, sitemap/robots, CSP report-only. Run Lighthouse on the preview URL |
+| 17 | Testing & bug fixing | ✅ automated · ⏳ manual | `docs/TEST-PLAN.md` (4 bugs found and fixed). Manual: Safari/Firefox/real phones, screen reader, fresh-eyes review |
+| 18 | Domain & hosting | ⏸ needs approval | `docs/DEPLOYMENT.md` — buying a domain, Vercel project, DNS, SPF/DKIM/DMARC |
+| 19 | Production launch | ⏸ needs approval | `docs/LAUNCH-CHECKLIST.md` (partly pre-ticked from local verification) |
+| 20 | Maintenance | ✅ docs | `docs/MAINTENANCE.md`, `CHANGELOG.md`, `new:project` / `check:content` scripts |
+
+## What I need from you
+1. **The three photographs** (hero portrait 4:5, about portrait 4:5, editorial band 21:9) — placeholders are sized to the exact crops.
+2. **Real content:** full name, email, phone (optional), Instagram / GitHub / LinkedIn URLs, education, dates of your ISKCON Durgapur role
+   and its exact wording, the tools you actually use (DaVinci Resolve is marked "confirm"), achievements.
+3. **Real projects** to replace the 21 Sample Projects (3–4 flagships per discipline), with written permission for ISKCON work.
+4. **Decisions for launch:** domain name, hosting account (Vercel suggested), email provider (Resend wired in), Cloudflare Turnstile keys.
+
+## Known limitations
+- Rate limiting is in-memory per server instance (fine for a portfolio; swap for Redis if abused).
+- Unknown project slugs render the 404 page with `noindex` but status 200 (Next 16 streaming behaviour); unknown top-level paths return 404.
+- Gold section numerals are decorative and excluded from the contrast check by design (Part 02).
+- CV footer shows `localhost:3000` until `NEXT_PUBLIC_SITE_URL` is set and the PDFs are rebuilt.
+- Nothing is committed to git yet.

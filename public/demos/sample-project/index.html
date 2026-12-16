@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Project — live demo (sample)</title>
+<style>
+  :root { --bg:#F7F4ED; --surface:#fff; --text:#302F2B; --text2:#676659; --accent:#B99B70; --line:#E5DED2; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--text); display:grid; place-items:center; min-height:100vh; padding:24px; }
+  main { background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:32px; max-width:520px; width:100%; }
+  h1 { font-family: Georgia, serif; font-weight:600; font-size:32px; margin:0 0 8px; }
+  p { color:var(--text2); line-height:1.6; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; }
+  button { font: 600 13px/1 system-ui; letter-spacing:.1em; text-transform:uppercase; min-height:44px; padding:0 18px; border:1.2px solid var(--text); background:transparent; border-radius:2px; cursor:pointer; }
+  button[aria-pressed="true"] { background:var(--text); color:#fff; }
+  .swatch { height:80px; border-radius:2px; margin-top:20px; border:1px solid var(--line); transition: background .25s; }
+  small { display:block; margin-top:16px; color:var(--text2); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sample Project</h1>
+  <p>A tiny demo running inside a sandboxed iframe — no same-origin access, no top navigation. Replace it with your own demo on <code>demo.[domain]</code>.</p>
+  <div class="row" role="group" aria-label="Choose a palette colour">
+    <button data-c="#F7F4ED" aria-pressed="true">Cream</button>
+    <button data-c="#EEE8DC" aria-pressed="false">Ivory</button>
+    <button data-c="#B99B70" aria-pressed="false">Gold</button>
+    <button data-c="#302F2B" aria-pressed="false">Graphite</button>
+  </div>
+  <div class="swatch" id="s" style="background:#F7F4ED"></div>
+  <small id="out">#F7F4ED</small>
+</main>
+<script>
+  document.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      document.getElementById('s').style.background = b.dataset.c;
+      document.getElementById('out').textContent = b.dataset.c;
+    });
+  });
+</script>
+</body>
+</html>

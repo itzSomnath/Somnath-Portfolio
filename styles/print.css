@@ -1,0 +1,41 @@
+/* CV print rules (Part 13): A4, 16 mm margins, page-break rules, embedded fonts. */
+@page {
+  size: A4;
+  margin: 16mm;
+}
+
+.cv-page {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 16mm;
+  background: #fff;
+  color: #302f2b;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  font-size: 9.25pt;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+.cv-page .cv-h1 { font-family: var(--font-cormorant), Georgia, serif; font-weight: 600; font-size: 22pt; letter-spacing: 0.14em; line-height: 1; margin: 0; }
+.cv-page .cv-h2 {
+  font-size: 7.5pt; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: #73644d; margin: 0 0 2.5mm; padding-bottom: 1.5mm; border-bottom: 0.3mm solid #e5ded2;
+}
+.cv-page .cv-h3 { font-size: 9.5pt; font-weight: 700; margin: 0; }
+.cv-page section { margin-top: 6mm; break-inside: avoid; page-break-inside: avoid; }
+.cv-page .cv-item { break-inside: avoid; page-break-inside: avoid; margin-bottom: 3mm; }
+.cv-page .cv-muted { color: #676659; }
+.cv-page ul { margin: 1mm 0 0; padding-left: 4mm; }
+.cv-page li { margin: 0.6mm 0; }
+.cv-page .cv-photo { width: 35mm; height: 45mm; flex: none; object-fit: cover; }
+.cv-page .cv-photo-placeholder {
+  width: 35mm; height: 45mm; flex: none; border: 0.3mm dashed #a49a89; background: #f7f4ed;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-size: 7pt; color: #676659; padding: 2mm; box-sizing: border-box;
+}
+.cv-page .cv-edit { color: #73644d; }
+
+@media print {
+  html, body { background: #fff !important; }
+  .cv-page { width: auto; min-height: auto; padding: 0; box-shadow: none !important; }
+  .cv-screen-only { display: none !important; }
+}
