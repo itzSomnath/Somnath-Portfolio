@@ -1,3 +1,4 @@
+import { stripEdits } from "@/lib/edit";
 import { sampleImage } from "./media";
 
 /**
@@ -10,7 +11,7 @@ import { sampleImage } from "./media";
  * Slot 4 CV passport     35×45 mm (7:9) — embedded in the PDF only (content/cv.ts)
  * Slot 5 Editorial band  16:9 desktop / 1:1 mobile · master ≥ 3200×1800
  */
-export const siteMedia = {
+export const siteMedia = stripEdits({
   // Photograph 1 (real) — crops made by `npm run media:crops` from media-masters/amar-chobi/hero.jpg
   hero: { src: "/images/site/portrait-4x5.webp", alt: "Portrait of Somnath in a blue embroidered kurta, standing against a dark background.", w: 2048, h: 2560, focal: "52% 36%" },
   heroMobile: { src: "/images/site/portrait-3x4.webp", alt: "Portrait of Somnath in a blue embroidered kurta, standing against a dark background.", w: 1920, h: 2560, focal: "52% 36%" },
@@ -24,4 +25,4 @@ export const siteMedia = {
     photography: sampleImage("discipline-photography", 1800, 1200, "PHOTOGRAPH · 3:2 · discipline image", "Placeholder for a photograph (sample image)"),
     coding: sampleImage("discipline-coding", 1800, 1200, "SCREENSHOT · 3:2 · discipline image", "Placeholder for a software screenshot (sample image)"),
   },
-};
+});

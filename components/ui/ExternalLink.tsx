@@ -17,7 +17,7 @@ export function ExternalLink({
 }) {
   if (!href) {
     return (
-      <span className={`${className} cursor-default text-ink-2 decoration-dashed`} title="Link not added yet [EDIT]">
+      <span className={`${className} cursor-default text-ink-2 decoration-dashed`} title="Link coming soon">
         {children}
         <span className="sr-only"> (link not added yet)</span>
       </span>

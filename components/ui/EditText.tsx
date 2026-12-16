@@ -1,25 +1,13 @@
-import { Fragment } from "react";
+import { stripEditText } from "@/lib/edit";
 
 /**
- * Renders text from data files, highlighting any "[EDIT …]" placeholder so it is
- * impossible to miss before launch (content integrity rules).
+ * Renders text from data files. "[EDIT …]" placeholders are kept in the content files (run
+ * `npm run check:content` to list them) but never shown: the marker is removed and a field
+ * that was only a marker renders nothing.
  */
 export function EditText({ text }: { text: string }) {
-  if (!text.includes("[EDIT")) return <>{text}</>;
-  const parts = text.split(/(\[EDIT[^\]]*\])/g);
-  return (
-    <>
-      {parts.map((part, i) =>
-        part.startsWith("[EDIT") ? (
-          <span key={i} className="edit-mark" title="Placeholder — replace with real content">
-            {part}
-          </span>
-        ) : (
-          <Fragment key={i}>{part}</Fragment>
-        ),
-      )}
-    </>
-  );
+  const clean = stripEditText(text);
+  return clean ? <>{clean}</> : null;
 }
 
 export const isPlaceholder = (s?: string) => !s || s.includes("[EDIT");

@@ -1,3 +1,4 @@
+import { stripEdits } from "@/lib/edit";
 /**
  * content/site.ts — site-wide words and settings.
  *
@@ -6,7 +7,7 @@
  * to list every remaining placeholder before launch.
  */
 
-export const site = {
+export const site = stripEdits({
   name: "Somnath",
   wordmark: "SOMNATH",
   descriptor: "Creative & Technical Portfolio",
@@ -52,7 +53,7 @@ export const site = {
 
   /** Update once a year (kept static so pages stay fully prerendered). */
   copyrightYear: 2026,
-} as const;
+} as const);
 
 export const nav = [
   { href: "/", label: "Home" },
@@ -64,9 +65,9 @@ export const nav = [
 ] as const;
 
 /** SEO defaults (Part 20) */
-export const seo = {
+export const seo = stripEdits({
   defaultTitle: "Somnath — B.Tech Engineering Student, Developer, Photographer & Video Editor · Durgapur",
   titleTemplate: "%s | Somnath",
   description:
     "Portfolio of Somnath, a B.Tech engineering student in Durgapur, West Bengal: coding projects, video editing and photography.",
-};
+});

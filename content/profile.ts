@@ -1,3 +1,4 @@
+import { stripEdits } from "@/lib/edit";
 /**
  * content/profile.ts — About, Experience, Skills (Parts 11–12).
  * One file drives the About page, the Experience timeline and both CVs.
@@ -41,7 +42,7 @@ export const LEVEL_MEANING: Record<SkillLevel, string> = {
   Advanced: "Sets conventions for others or solves hard, unusual problems with it; evidence required",
 };
 
-export const profile = {
+export const profile = stripEdits({
   aboutHeading: "Hello, I’m Somnath.",
   /** First person, short paragraphs, no superlatives. 300–450 words when complete. */
   story: [
@@ -54,9 +55,10 @@ export const profile = {
   },
   interests: ["[EDIT: interest]", "[EDIT: interest]", "[EDIT: interest]"],
   goals: "[EDIT: what you want to build, learn or work on next — one or two sentences.]",
-};
+});
 
-export const timeline: TimelineEntry[] = [
+/** Every entry, including placeholder structure (listed by check:content). */
+const timelineAll: TimelineEntry[] = stripEdits([
   {
     id: "btech",
     kind: "education",
@@ -65,7 +67,8 @@ export const timeline: TimelineEntry[] = [
     title: "B.Tech [EDIT: branch]",
     organisation: "[EDIT: college / university]",
     location: "[EDIT]",
-    summary: "Confirmed: currently a B.Tech engineering student. Add branch, college and years.",
+    // Add branch, college and years above when known.
+    summary: "Currently studying for a B.Tech in engineering.",
     bullets: ["[EDIT: relevant coursework or project, with date]", "[EDIT: technical club, hackathon or certification — only if real]"],
     evidence: [{ label: "Coding projects", href: "/work/coding" }],
     confirmed: true,
@@ -78,7 +81,8 @@ export const timeline: TimelineEntry[] = [
     title: "Photographer & Video Editor",
     organisation: "ISKCON Durgapur",
     location: "West Bengal, India",
-    summary: "Confirmed role. Add responsibilities and notable events with dates.",
+    // Add responsibilities and notable events with dates in the bullets.
+    summary: "Photography and video editing for ISKCON Durgapur.",
     bullets: [
       "[EDIT: outcome-focused responsibility, e.g. what you photograph or edit and for whom]",
       "[EDIT: a notable event or series you covered, with date]",
@@ -118,9 +122,12 @@ export const timeline: TimelineEntry[] = [
     summary: "Add only verified achievements, with evidence link or certificate.",
     confirmed: false,
   },
-];
+]);
 
-export const skills: { group: string; items: Skill[] }[] = [
+/** What the site shows: confirmed entries only — placeholder structure stays hidden. */
+export const timeline: TimelineEntry[] = timelineAll.filter((e) => e.confirmed);
+
+export const skills: { group: string; items: Skill[] }[] = stripEdits([
   {
     group: "Technical",
     items: [
@@ -140,7 +147,7 @@ export const skills: { group: string; items: Skill[] }[] = [
     items: [
       {
         name: "Video editing",
-        note: "Short-form reels, event and festival edits for [EDIT: confirm]",
+        note: "Short-form reels, event and festival edits. [EDIT: confirm for whom]",
         evidence: [
           { label: "Sample Reel", href: "/work/visual-editing/sample-reel-festival" },
           { label: "Sample Cinematic Edit", href: "/work/visual-editing/sample-cinematic-edit" },
@@ -155,11 +162,11 @@ export const skills: { group: string; items: Skill[] }[] = [
   {
     group: "Software & tools",
     items: [
-      { name: "DaVinci Resolve (confirm)", evidence: [{ label: "Sample Cinematic Edit", href: "/work/visual-editing/sample-cinematic-edit" }] },
+      { name: "Video editing software [EDIT: confirm — e.g. DaVinci Resolve]", evidence: [{ label: "Sample Cinematic Edit", href: "/work/visual-editing/sample-cinematic-edit" }] },
       { name: "Other editing tools [EDIT]", evidence: [{ label: "Sample Reel", href: "/work/visual-editing/sample-reel-02" }] },
       { name: "Photo-editing software [EDIT]", evidence: [{ label: "Sample Photo Retouch", href: "/work/visual-editing/sample-photo-retouch" }] },
       { name: "Editors & environments [EDIT]", evidence: [{ label: "This portfolio website", href: "/work/coding/somnath-portfolio" }] },
       { name: "Version control [EDIT]", evidence: [{ label: "This portfolio website", href: "/work/coding/somnath-portfolio" }] },
     ],
   },
-];
+]);

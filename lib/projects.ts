@@ -1,4 +1,5 @@
 import { ProjectSchema, type DisciplineId, type Project } from "@/content/schema";
+import { stripEdits } from "@/lib/edit";
 import { projectInputs } from "@/content/projects";
 import { disciplines } from "@/content/disciplines";
 
@@ -18,7 +19,7 @@ export function validateProjects(inputs = projectInputs): Project[] {
       const where = (input as { slug?: string }).slug ?? "unknown project";
       throw new Error(`Invalid project data in "${where}":\n${parsed.error.issues.map((i) => `  • ${i.path.join(".")}: ${i.message}`).join("\n")}`);
     }
-    const p = parsed.data;
+    const p = stripEdits(parsed.data);
     const key = `${p.discipline}/${p.slug}`;
     if (seen.has(key)) throw new Error(`Duplicate project slug: ${key}`);
     seen.add(key);
@@ -82,7 +83,7 @@ export function formatDate(date?: string, fallback = ""): string {
 }
 
 export function projectYear(p: Project): string {
-  return p.date ? p.date.slice(0, 4) : p.sample ? "[EDIT]" : "";
+  return p.date ? p.date.slice(0, 4) : "";
 }
 
 export const STATUS_LABEL: Record<NonNullable<Project["status"]>, string> = {

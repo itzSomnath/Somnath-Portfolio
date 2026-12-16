@@ -4,6 +4,8 @@ _Last updated: 16 December 2026 · Blueprint v1.0 (20 phases)_
 
 **Structure (16 Dec 2026):** B.Tech engineering student first; three disciplines — 01 Coding Projects, 02 Visual Editing, 03 Photography (the separate Engineering section was removed on request). Instagram and GitHub linked; LinkedIn to be added later.
 
+**[EDIT] markers hidden (17 Dec 2026):** markers stay in the content files (`npm run check:content` lists them) but `lib/edit.ts` strips them from every page, metadata and the CV PDFs. Placeholder timeline entries (confirmed: false) and empty About sections are hidden until real content is added.
+
 **Live (17 Dec 2026):** https://somnath-portfolio-two.vercel.app — Vercel project `somnath-portfolio` (team somnath10), deployed with the Vercel CLI from this folder. To update: commit, then `npx vercel@69.2.0 deploy --prod --yes`; the production URL stays the same. `NEXT_PUBLIC_SITE_URL` is set on Vercel (Production). When rebuilding CVs, run `NEXT_PUBLIC_SITE_URL=https://somnath-portfolio-two.vercel.app npx next build` first so the PDF footer shows the live link. Contact-form keys (Resend, Turnstile) not yet set, so the form cannot send yet.
 
 **Hero v3 (16 Dec 2026):** dark inset panel; the portrait dissolves into it (mask only). Ribbon removed. Content width 1440px. Discipline cards and editorial band enlarged. Hero crops renamed `portrait-*.webp` so old cached copies (with the light spot) are never served.

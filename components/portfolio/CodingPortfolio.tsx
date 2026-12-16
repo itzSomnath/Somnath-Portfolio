@@ -59,7 +59,7 @@ export function CodingPortfolio() {
           <ExternalLink href={github} className="font-semibold text-accent-text underline underline-offset-4">
             GitHub
           </ExternalLink>
-          {!github && <EditText text=" [EDIT: add your GitHub profile link]" />}.
+          .
         </p>
       </div>
     </>

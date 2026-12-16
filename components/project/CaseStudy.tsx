@@ -53,7 +53,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
           </div>
           <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-6 sm:grid-cols-4">
             <MetaItem label="Role" value={p.role} />
-            <MetaItem label="Date" value={p.date ? formatDate(p.date) : p.sample ? "[EDIT — exact date]" : undefined} />
+            <MetaItem label="Date" value={p.date ? formatDate(p.date) : undefined} />
             {p.discipline === "photography" && <MetaItem label="Location" value={p.location} />}
             {p.discipline === "photography" && <MetaItem label="Camera & lens" value={p.camera} />}
             {p.discipline === "photography" && <MetaItem label="Images" value={p.images?.length ? String(p.images.length) : undefined} />}

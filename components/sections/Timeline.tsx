@@ -11,7 +11,7 @@ const KIND_LABEL: Record<TimelineEntry["kind"], string> = {
 
 /**
  * Journey timeline (Part 11): a semantic ordered list, newest first, exact dates,
- * evidence linked where it exists. Placeholder entries are marked as such.
+ * evidence linked where it exists. Only confirmed entries reach it (content/profile.ts).
  */
 export function Timeline({ entries, detailed = false }: { entries: TimelineEntry[]; detailed?: boolean }) {
   return (
@@ -20,15 +20,13 @@ export function Timeline({ entries, detailed = false }: { entries: TimelineEntry
         <li key={e.id} className="relative grid gap-2 pb-12 pl-8 last:pb-0 md:grid-cols-[13rem_1fr] md:gap-8 md:pl-10">
           <span aria-hidden="true" className={`absolute -left-[6.5px] top-1.5 size-3 rounded-full border-[1.5px] border-accent ${e.confirmed ? "bg-accent" : "bg-bg"}`} />
           <p className="text-[0.875rem] font-semibold tabular-nums text-ink-2">
-            <EditText text={e.start} />
-            {e.end && <> – <EditText text={e.end} /></>}
+            {[e.start, e.end].filter(Boolean).join(" – ")}
           </p>
           <div>
-            <p className="t-eyebrow text-accent-text">{KIND_LABEL[e.kind]}{!e.confirmed && <span className="text-ink-2"> · placeholder</span>}</p>
+            <p className="t-eyebrow text-accent-text">{KIND_LABEL[e.kind]}</p>
             <h3 className="t-h4 mt-1">{e.title}</h3>
             <p className="t-eyebrow mt-1 text-ink-2">
-              <EditText text={e.organisation} />
-              {e.location && <>, {e.location}</>}
+              {[e.organisation, e.location].filter(Boolean).join(", ")}
             </p>
             <p className="mt-3 text-ink-2"><EditText text={e.summary} /></p>
             {detailed && !!e.bullets?.length && (

@@ -1,13 +1,13 @@
+import { stripEditText } from "@/lib/edit";
 import { cv, type CvVariant } from "@/content/cv";
 import { getProjects } from "@/lib/projects";
 import { getDiscipline } from "@/content/disciplines";
 import { formatDate } from "@/lib/projects";
 import { site } from "@/content/site";
 
-/** Highlights [EDIT] markers in the CV preview and PDF so nothing unconfirmed slips through. */
+/** CV text: "[EDIT]" markers are never printed (they stay in content/cv.ts for check:content). */
 function T({ text }: { text: string }) {
-  const parts = text.split(/(\[EDIT[^\]]*\])/g);
-  return <>{parts.map((p, i) => (p.startsWith("[EDIT") ? <span key={i} className="cv-edit">{p}</span> : p))}</>;
+  return <>{stripEditText(text)}</>;
 }
 
 /**
@@ -37,18 +37,13 @@ export function CvDocument({ variant, embedded = false }: { variant: CvVariant; 
           <H1 className="cv-h1">{site.wordmark}</H1>
           <p style={{ margin: "2mm 0 0", fontSize: "7.5pt", fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "#73644d" }}>{v.roleLine}</p>
           <p className="cv-muted" style={{ margin: "3mm 0 0" }}>
-            <T text={cv.fullName} />
-          </p>
-          <p className="cv-muted" style={{ margin: "1mm 0 0" }}>
-            {cv.location} · <T text={cv.contactLine} />
+            {[cv.fullName !== site.wordmark && cv.fullName !== site.name ? cv.fullName : "", cv.location, cv.contactLine].filter(Boolean).join(" · ")}
           </p>
         </div>
         {cv.passportPhoto ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img className="cv-photo" src={cv.passportPhoto.src} alt={cv.passportPhoto.alt} />
-        ) : (
-          <div className="cv-photo-placeholder">Passport photograph 35 × 45 mm [EDIT]</div>
-        )}
+        ) : null}
       </header>
 
       <section>
@@ -63,7 +58,7 @@ export function CvDocument({ variant, embedded = false }: { variant: CvVariant; 
             <div style={{ display: "flex", justifyContent: "space-between", gap: "4mm" }}>
               <H3 className="cv-h3">{r.title} — {r.organisation}</H3>
               <span className="cv-muted" style={{ whiteSpace: "nowrap" }}>
-                <T text={r.start} />{r.end ? <> – {r.end}</> : null}
+                {[r.start, r.end].filter(Boolean).join(" – ")}
               </span>
             </div>
             {r.location && <p className="cv-muted" style={{ margin: 0 }}>{r.location}</p>}
@@ -74,10 +69,10 @@ export function CvDocument({ variant, embedded = false }: { variant: CvVariant; 
         ))}
       </section>
 
+      {projects.length ? (
       <section>
         <H2 className="cv-h2">{v.projectsHeading}</H2>
-        {projects.length ? (
-          projects.map((p) => (
+        {projects.map((p) => (
             <div key={p.slug} className="cv-item">
               <H3 className="cv-h3">
                 {p.title} <span className="cv-muted" style={{ fontWeight: 500 }}>· {getDiscipline(p.discipline)?.title}{p.date ? ` · ${formatDate(p.date)}` : ""}</span>
@@ -86,11 +81,9 @@ export function CvDocument({ variant, embedded = false }: { variant: CvVariant; 
               {p.stack?.length ? <p className="cv-muted" style={{ margin: 0 }}>{p.stack.join(" · ")}</p> : null}
               <p className="cv-muted" style={{ margin: 0 }}>{site.url.replace(/^https?:\/\//, "")}/work/{p.discipline}/{p.slug}</p>
             </div>
-          ))
-        ) : (
-          <p className="cv-edit" style={{ margin: 0 }}>[EDIT: add real projects — sample projects are never listed in the CV]</p>
-        )}
+          ))}
       </section>
+      ) : null}
 
       <section>
         <H2 className="cv-h2">{v.skillsHeading}</H2>
@@ -104,25 +97,29 @@ export function CvDocument({ variant, embedded = false }: { variant: CvVariant; 
         ))}
       </section>
 
-      <section>
-        <H2 className="cv-h2">Education</H2>
-        {education.map((e) => (
-          <div key={e.id} className="cv-item" style={{ display: "flex", justifyContent: "space-between", gap: "4mm" }}>
-            <span><T text={e.organisation} /></span>
-            <span className="cv-muted"><T text={e.start} /></span>
-          </div>
-        ))}
-      </section>
+      {education.length ? (
+        <section>
+          <H2 className="cv-h2">Education</H2>
+          {education.map((e) => (
+            <div key={e.id} className="cv-item" style={{ display: "flex", justifyContent: "space-between", gap: "4mm" }}>
+              <span>{[e.title, e.organisation].filter(Boolean).join(" — ")}</span>
+              <span className="cv-muted">{[e.start, e.end].filter(Boolean).join(" – ")}</span>
+            </div>
+          ))}
+        </section>
+      ) : null}
 
-      <section>
-        <H2 className="cv-h2">Achievements</H2>
-        {achievements.map((e) => (
-          <div key={e.id} className="cv-item" style={{ display: "flex", justifyContent: "space-between", gap: "4mm" }}>
-            <span>{e.title} — <T text={e.organisation} /></span>
-            <span className="cv-muted"><T text={e.start} /></span>
-          </div>
-        ))}
-      </section>
+      {achievements.length ? (
+        <section>
+          <H2 className="cv-h2">Achievements</H2>
+          {achievements.map((e) => (
+            <div key={e.id} className="cv-item" style={{ display: "flex", justifyContent: "space-between", gap: "4mm" }}>
+              <span>{[e.title, e.organisation].filter(Boolean).join(" — ")}</span>
+              <span className="cv-muted">{e.start}</span>
+            </div>
+          ))}
+        </section>
+      ) : null}
 
       <footer className="cv-muted" style={{ marginTop: "8mm", fontSize: "7.5pt", display: "flex", justifyContent: "space-between" }}>
         <span>{site.url.replace(/^https?:\/\//, "")}</span>

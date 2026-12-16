@@ -1,3 +1,4 @@
+import { stripEdits } from "@/lib/edit";
 /**
  * content/cv.ts — the CV data (Part 13). Two targeted versions from ONE source:
  * both are identical in fact; each only changes the order and emphasis.
@@ -12,7 +13,7 @@ import { site } from "./site";
 export const CV_VARIANTS = ["technical", "creative"] as const;
 export type CvVariant = (typeof CV_VARIANTS)[number];
 
-export const cv = {
+export const cv = stripEdits({
   /** Exact date — shown on the Resume page and inside the PDFs. Update on every change. */
   lastUpdated: "2026-12-16",
   fullName: "Somnath [EDIT: full name]",
@@ -47,4 +48,4 @@ export const cv = {
   timeline,
   skills,
   profile,
-};
+});

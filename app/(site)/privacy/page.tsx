@@ -1,7 +1,6 @@
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 import { Eyebrow } from "@/components/ui/Primitives";
-import { EditText } from "@/components/ui/EditText";
 
 export const metadata = pageMetadata({
   title: "Privacy notice",
@@ -22,7 +21,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="t-h3">Who is responsible</h2>
           <p className="mt-3">
-            This website belongs to {site.name} (<EditText text="[EDIT: full legal name]" />), {site.location}. Contact:{" "}
+            This website belongs to {site.name}, {site.location}. Contact:{" "}
             <a className="text-accent-text underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a>.
           </p>
         </section>
@@ -41,7 +40,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="t-h3">How long it is kept</h2>
           <p className="mt-3">
-            Enquiry emails are kept for <EditText text="[EDIT: retention period, e.g. 12 months]" /> and then deleted, unless we start working together.
+            Enquiry emails are kept only as long as needed to reply and then deleted, unless we start working together.
           </p>
         </section>
         <section>

@@ -3,7 +3,7 @@ import { buttonClass } from "@/components/ui/Button";
 
 /**
  * Live demo (solid) and GitHub (outline) side by side; new tab with rel="noopener noreferrer".
- * Links without an href yet render as disabled buttons labelled [EDIT].
+ * Links without an href yet render as disabled "coming soon" buttons.
  */
 export function ProjectLinks({ links, size = "md" }: { links?: ProjectLink[]; size?: "sm" | "md" }) {
   if (!links?.length) return null;
@@ -15,7 +15,7 @@ export function ProjectLinks({ links, size = "md" }: { links?: ProjectLink[]; si
         if (!l.href) {
           return (
             <li key={l.label}>
-              <span aria-disabled="true" title="Link not added yet [EDIT]" className={buttonClass(variant, `${pad} !cursor-not-allowed !border-taupe !bg-bg-alt !text-taupe`)}>
+              <span aria-disabled="true" title="Link coming soon" className={buttonClass(variant, `${pad} !cursor-not-allowed !border-taupe !bg-bg-alt !text-taupe`)}>
                 {l.label} <span className="sr-only">(not available yet)</span>
               </span>
             </li>

@@ -88,17 +88,23 @@ export default function AboutPage() {
         <Container>
           <SectionHead n="01" title="My journey" id="journey" />
           <p className="t-lede mb-12 max-w-3xl text-ink-2">{site.positioning}</p>
-          <div className="grid gap-10 md:grid-cols-2">
-            <div>
-              <h3 className="t-eyebrow text-accent-text">Creative journey</h3>
-              <p className="mt-3"><EditText text={profile.journeys.creative} /></p>
+          {(profile.journeys.creative || profile.journeys.technical) && (
+            <div className="mb-16 grid gap-10 md:grid-cols-2">
+              {profile.journeys.creative && (
+                <div>
+                  <h3 className="t-eyebrow text-accent-text">Creative journey</h3>
+                  <p className="mt-3"><EditText text={profile.journeys.creative} /></p>
+                </div>
+              )}
+              {profile.journeys.technical && (
+                <div>
+                  <h3 className="t-eyebrow text-accent-text">Technical journey</h3>
+                  <p className="mt-3"><EditText text={profile.journeys.technical} /></p>
+                </div>
+              )}
             </div>
-            <div>
-              <h3 className="t-eyebrow text-accent-text">Technical journey</h3>
-              <p className="mt-3"><EditText text={profile.journeys.technical} /></p>
-            </div>
-          </div>
-          <div className="mt-16">
+          )}
+          <div>
             <Timeline entries={timeline} />
           </div>
         </Container>
@@ -129,28 +135,36 @@ export default function AboutPage() {
         </Container>
       </Section>
 
-      {/* Achievements, interests, goals */}
-      <Section labelledBy="achievements">
-        <Container className="grid gap-16 lg:grid-cols-3">
-          <div>
-            <SectionHead n="05" title="Achievements" id="achievements" />
-            <Timeline entries={achievements} />
-          </div>
-          <div>
-            <SectionHead n="06" title="Interests" id="interests" />
-            <ul className="grid gap-2">
-              {profile.interests.map((it, i) => (
-                <li key={i} className="border-b border-line pb-2"><EditText text={it} /></li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <SectionHead n="07" title="Future goals" id="goals" />
-            <p><EditText text={profile.goals} /></p>
-            <ButtonLink href="/contact" className="mt-8">Get in touch</ButtonLink>
-          </div>
-        </Container>
-      </Section>
+      {/* Achievements, interests, goals — each shown only once it has real content */}
+      {(achievements.length > 0 || profile.interests.length > 0 || !!profile.goals) && (
+        <Section labelledBy={achievements.length ? "achievements" : profile.interests.length ? "interests" : "goals"}>
+          <Container className="grid gap-16 lg:grid-cols-3">
+            {achievements.length > 0 && (
+              <div>
+                <SectionHead n="05" title="Achievements" id="achievements" />
+                <Timeline entries={achievements} />
+              </div>
+            )}
+            {profile.interests.length > 0 && (
+              <div>
+                <SectionHead n="06" title="Interests" id="interests" />
+                <ul className="grid gap-2">
+                  {profile.interests.map((it, i) => (
+                    <li key={i} className="border-b border-line pb-2"><EditText text={it} /></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {!!profile.goals && (
+              <div>
+                <SectionHead n="07" title="Future goals" id="goals" />
+                <p><EditText text={profile.goals} /></p>
+                <ButtonLink href="/contact" className="mt-8">Get in touch</ButtonLink>
+              </div>
+            )}
+          </Container>
+        </Section>
+      )}
     </>
   );
 }

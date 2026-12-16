@@ -1,3 +1,4 @@
+import { stripEdits } from "@/lib/edit";
 import type { DisciplineId } from "./schema";
 
 export type Discipline = {
@@ -26,7 +27,7 @@ export const ENQUIRY_TYPES = [
 export type EnquiryType = (typeof ENQUIRY_TYPES)[number]["id"];
 
 /** Coding comes first: engineering student first (decided 16 Dec 2026). */
-export const disciplines: Discipline[] = [
+export const disciplines: Discipline[] = stripEdits([
   {
     id: "coding",
     number: "01",
@@ -84,7 +85,7 @@ export const disciplines: Discipline[] = [
     imageLabel: "PHOTOGRAPH",
     enquiry: "photo",
   },
-];
+]);
 
 export function getDiscipline(id: string): Discipline | undefined {
   return disciplines.find((d) => d.id === id);

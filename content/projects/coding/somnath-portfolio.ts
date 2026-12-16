@@ -36,7 +36,7 @@ const project: ProjectInput = {
       "About, experience, CV generation and the secure contact form",
       "Responsive, performance, SEO and accessibility passes",
     ],
-    result: "[EDIT] Launch date and what you learned building it.",
+    result: "[EDIT: launch date and what you learned building it]",
   },
 };
 export default project;

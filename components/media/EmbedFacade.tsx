@@ -43,7 +43,7 @@ export function EmbedFacade({ video, title, sizes }: { video: Video; title: stri
               <Play aria-hidden="true" size={26} strokeWidth={1.5} className="translate-x-0.5" />
             </span>
             <span className="t-eyebrow rounded-control bg-surface/90 px-3 py-1.5 text-ink-2">
-              {embed ? `Click to load from ${host}` : "Embed coming soon — add youtubeId [EDIT]"}
+              {embed ? `Click to load from ${host}` : "Video coming soon"}
             </span>
           </button>
         </>
