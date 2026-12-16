@@ -18,7 +18,8 @@
     "media:icons": "node scripts/make-icons.mjs",
     "github:facts": "node scripts/fetch-github-facts.mjs",
     "check:content": "node scripts/check-content.mjs",
-    "new:project": "node scripts/new-project.mjs"
+    "new:project": "node scripts/new-project.mjs",
+    "media:crops": "node scripts/make-site-crops.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",

@@ -41,7 +41,7 @@ going public), which need your approval and accounts.
 | 20 | Maintenance | ✅ docs | `docs/MAINTENANCE.md`, `CHANGELOG.md`, `new:project` / `check:content` scripts |
 
 ## What I need from you
-1. **The three photographs** (hero portrait 4:5, about portrait 4:5, editorial band 21:9) — placeholders are sized to the exact crops.
+1. **Photographs:** ✅ hero portrait added (16 Dec 2026, `npm run media:crops`). Still needed in `media-masters/amar-chobi/`: `about.jpg`, `profile.jpg`, `band.jpg` (wide scene). Credit line for the hero photographer: [EDIT].
 2. **Real content:** full name, email, phone (optional), Instagram / GitHub / LinkedIn URLs, education, dates of your ISKCON Durgapur role
    and its exact wording, the tools you actually use (DaVinci Resolve is marked "confirm"), achievements.
 3. **Real projects** to replace the 21 Sample Projects (3–4 flagships per discipline), with written permission for ISKCON work.

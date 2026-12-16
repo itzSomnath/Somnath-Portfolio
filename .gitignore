@@ -48,3 +48,6 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /blob-report/
+
+# confidential source document — keep out of the repo
+/SOMNATH_Website_Blueprint_v1.0.pdf

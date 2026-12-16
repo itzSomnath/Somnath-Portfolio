@@ -11,8 +11,9 @@ import { sampleImage } from "./media";
  * Slot 5 Editorial band  16:9 desktop / 4:5 mobile · master ≥ 3200×1800
  */
 export const siteMedia = {
-  hero: sampleImage("hero-portrait-4x5", 1600, 2000, "HERO PORTRAIT · 4:5 · Photograph 1", "Portrait of Somnath, photographer and video editor, [EDIT: setting].", { focal: "52% 34%" }),
-  heroMobile: sampleImage("hero-portrait-3x4", 1200, 1600, "HERO PORTRAIT · 3:4 mobile crop", "Portrait of Somnath, photographer and video editor, [EDIT: setting].", { focal: "52% 34%" }),
+  // Photograph 1 (real) — crops made by `npm run media:crops` from media-masters/amar-chobi/hero.jpg
+  hero: { src: "/images/site/hero-4x5.webp", alt: "Portrait of Somnath in a blue embroidered kurta, standing against a dark background.", w: 2048, h: 2560, focal: "52% 36%" },
+  heroMobile: { src: "/images/site/hero-3x4.webp", alt: "Portrait of Somnath in a blue embroidered kurta, standing against a dark background.", w: 1920, h: 2560, focal: "52% 36%" },
   about: sampleImage("about-portrait-3x4", 1440, 1920, "ABOUT PORTRAIT · 3:4 · Photograph 2", "Somnath [EDIT: doing what] at [EDIT: place]."),
   profile: sampleImage("profile-1x1", 800, 800, "PROFILE · 1:1 · Photograph 3", "Somnath, headshot."),
   band: sampleImage("editorial-band-16x9", 2560, 1440, "EDITORIAL BAND · 16:9", "[EDIT: describe the scene and what it shows]"),
