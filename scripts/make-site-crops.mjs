@@ -35,6 +35,10 @@ const CROPS = [
   { master: "band.jpg", name: "band-16x9", ratio: 16 / 9, fx: 0.5, fy: 0.5, faceAt: 0.5 },
   // Square on phones (not 4:5) so the lettering across band.jpg is never cut
   { master: "band.jpg", name: "band-1x1", ratio: 1, fx: 0.508, fy: 0.5, faceAt: 0.5 },
+  // Homepage discipline cards (3:2; the card shows a centred 4:3 window)
+  { master: "card-coding.jpg", name: "card-coding-3x2", ratio: 3 / 2, fx: 0.5, fy: 0.5, faceAt: 0.5 },
+  { master: "card-editing.jpg", name: "card-editing-3x2", ratio: 3 / 2, fx: 0.5, fy: 0.5, faceAt: 0.5 },
+  { master: "card-photography.jpg", name: "card-photography-3x2", ratio: 3 / 2, fx: 0.5, fy: 0.5, faceAt: 0.5 },
 ];
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

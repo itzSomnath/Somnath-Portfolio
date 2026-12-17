@@ -21,8 +21,10 @@ export const siteMedia = stripEdits({
   band: { src: "/images/site/band-16x9.webp", alt: "Misty mountain valley at sunrise, a backpack resting on a rock, with the word “Travel” written across the sky.", w: 1920, h: 1080, focal: "50% 50%" },
   bandMobile: { src: "/images/site/band-1x1.webp", alt: "Misty mountain valley at sunrise, a backpack resting on a rock, with the word “Travel” written across the sky.", w: 1080, h: 1080, focal: "50% 50%" },
   disciplines: {
-    "visual-editing": sampleImage("discipline-visual-editing", 1800, 1200, "REEL FRAME · 3:2 · discipline image", "Placeholder for a still from a video edit (sample image)"),
+    // Real (from media-masters/amar-chobi/card-editing.jpg)
+    "visual-editing": { src: "/images/site/card-editing-3x2.webp", alt: "Visual Editing title card with film strips, an editing timeline and the DaVinci Resolve logo.", w: 900, h: 600, focal: "50% 50%" },
     photography: sampleImage("discipline-photography", 1800, 1200, "PHOTOGRAPH · 3:2 · discipline image", "Placeholder for a photograph (sample image)"),
-    coding: sampleImage("discipline-coding", 1800, 1200, "SCREENSHOT · 3:2 · discipline image", "Placeholder for a software screenshot (sample image)"),
+    // Real (from media-masters/amar-chobi/card-coding.jpg)
+    coding: { src: "/images/site/card-coding-3x2.webp", alt: "Coding Project title card with code editor windows and web technology logos.", w: 900, h: 600, focal: "50% 50%" },
   },
 });
