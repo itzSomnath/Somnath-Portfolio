@@ -69,4 +69,4 @@ going public), which need your approval and accounts.
 - Added all 19 to the site (content/projects/coding/*.ts), with live-page covers, iframe previews and credits for tutorials they follow. The three coding sample placeholders were removed.
 - Dates are when each project's files were last edited.
 - The CV now lists featured projects only (max 6), so the Technical CV stays one page.
-- Velora Visuals (a studio site with team and client photos) is NOT published: waiting on the owner's decision.
+- Velora Visuals published on 18 Dec at the owner's request (testimonials confirmed real; booking form points to Instagram until its Apps Script backend is connected).
