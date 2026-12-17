@@ -23,7 +23,8 @@ export const siteMedia = stripEdits({
   disciplines: {
     // Real (from media-masters/amar-chobi/card-editing.jpg)
     "visual-editing": { src: "/images/site/card-editing-3x2.webp", alt: "Visual Editing title card with film strips, an editing timeline and the DaVinci Resolve logo.", w: 900, h: 600, focal: "50% 50%" },
-    photography: sampleImage("discipline-photography", 1800, 1200, "PHOTOGRAPH · 3:2 · discipline image", "Placeholder for a photograph (sample image)"),
+    // Real (from media-masters/amar-chobi/card-photography.jpg)
+    photography: { src: "/images/site/card-photography-4x3.webp", alt: "Photography title card with a camera aperture icon over warm sunlight and leaf shadows.", w: 2560, h: 1920, focal: "50% 50%" },
     // Real (from media-masters/amar-chobi/card-coding.jpg)
     coding: { src: "/images/site/card-coding-3x2.webp", alt: "Coding Project title card with code editor windows and web technology logos.", w: 900, h: 600, focal: "50% 50%" },
   },

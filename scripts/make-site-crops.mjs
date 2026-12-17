@@ -38,7 +38,9 @@ const CROPS = [
   // Homepage discipline cards (3:2; the card shows a centred 4:3 window)
   { master: "card-coding.jpg", name: "card-coding-3x2", ratio: 3 / 2, fx: 0.5, fy: 0.5, faceAt: 0.5 },
   { master: "card-editing.jpg", name: "card-editing-3x2", ratio: 3 / 2, fx: 0.5, fy: 0.5, faceAt: 0.5 },
-  { master: "card-photography.jpg", name: "card-photography-3x2", ratio: 3 / 2, fx: 0.5, fy: 0.5, faceAt: 0.5 },
+  // 16:9 artwork with wide lettering: extend it to 4:3 with a blurred fill so the
+  // card's 4:3 window shows the whole word with a margin
+  { master: "card-photography.jpg", name: "card-photography-4x3", ratio: 4 / 3, fx: 0.5, fy: 0.5, faceAt: 0.5, padTo: 4 / 3 },
 ];
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -49,6 +51,22 @@ for (const c of CROPS) {
   const src = path.join(masters, c.master);
   try { await fs.access(src); } catch { continue; }
   let master = await sharp(src).rotate().toBuffer();
+  if (c.padTo) {
+    const m = await sharp(master).metadata();
+    const extra = Math.max(0, Math.round(m.width / c.padTo) - m.height);
+    if (extra) {
+      // Soft fill: the photo itself, scaled to cover and heavily blurred, behind the original
+      const H2 = m.height + extra;
+      const bg = await sharp(master).resize(m.width, H2, { fit: "cover" }).blur(80).toBuffer();
+      // Feather the photo's top and bottom edges so no seam shows against the fill
+      const fade = `<svg xmlns="http://www.w3.org/2000/svg" width="${m.width}" height="${m.height}"><defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1">` +
+        `<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.22" stop-color="#fff" stop-opacity="1"/>` +
+        `<stop offset="0.78" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>` +
+        `<rect width="100%" height="100%" fill="url(#f)"/></svg>`;
+      const feathered = await sharp(master).ensureAlpha().composite([{ input: Buffer.from(fade), blend: "dest-in" }]).png().toBuffer();
+      master = await sharp(bg).composite([{ input: feathered, top: Math.floor(extra / 2), left: 0 }]).toBuffer();
+    }
+  }
   const { width: W, height: H } = await sharp(master).metadata();
   for (const spot of CLEANUPS[c.master] ?? []) {
     // sample the background just outside the spot (left and right), use the darker of the two
