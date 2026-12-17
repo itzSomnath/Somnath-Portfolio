@@ -17,6 +17,7 @@ import photography_sample_personal_work from "./photography/sample-personal-work
 import photography_sample_portrait_series from "./photography/sample-portrait-series";
 import coding_cardioid_visualization from "./coding/cardioid-visualization";
 import coding_double_pendulum from "./coding/double-pendulum";
+import coding_falling_sand from "./coding/falling-sand";
 import coding_doodle_jump_game from "./coding/doodle-jump-game";
 import coding_sample_experiment_code from "./coding/sample-experiment-code";
 import coding_sample_tool from "./coding/sample-tool";
@@ -40,6 +41,7 @@ export const projectInputs: ProjectInput[] = [
   photography_sample_portrait_series,
   coding_cardioid_visualization,
   coding_double_pendulum,
+  coding_falling_sand,
   coding_doodle_jump_game,
   coding_sample_experiment_code,
   coding_sample_tool,
