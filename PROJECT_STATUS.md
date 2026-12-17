@@ -63,3 +63,10 @@ going public), which need your approval and accounts.
 - Gold section numerals are decorative and excluded from the contrast check by design (Part 02).
 - CV footer shows `localhost:3000` until `NEXT_PUBLIC_SITE_URL` is set and the PDFs are rebuilt.
 - Nothing is committed to git yet.
+
+## 2026-12-18 — 19 more coding projects
+- Published 19 of the owner's projects as public GitHub repos (itzSomnath/*) with READMEs, descriptions, topics and GitHub Pages demos (Binary Tree is source only).
+- Added all 19 to the site (content/projects/coding/*.ts), with live-page covers, iframe previews and credits for tutorials they follow. The three coding sample placeholders were removed.
+- Dates are when each project's files were last edited.
+- The CV now lists featured projects only (max 6), so the Technical CV stays one page.
+- Velora Visuals (a studio site with team and client photos) is NOT published: waiting on the owner's decision.

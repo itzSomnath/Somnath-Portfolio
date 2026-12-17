@@ -13,7 +13,7 @@ function T({ text }: { text: string }) {
 /**
  * The CV (Part 13) — A4, print-ready, selectable text. Two targeted versions from one
  * data file: each leads with its own discipline; both are identical in fact.
- * Sample projects are NEVER listed in the CV.
+ * Sample projects are NEVER listed in the CV; only featured projects (max 6) are.
  */
 /**
  * `embedded`: shown inside the /resume page, so heading levels shift down by two
@@ -24,7 +24,10 @@ export function CvDocument({ variant, embedded = false }: { variant: CvVariant; 
   const H2 = embedded ? "h4" : "h2";
   const H3 = embedded ? "h5" : "h3";
   const v = cv.variants[variant];
-  const projects = getProjects().filter((p) => !p.sample && (v.projectDisciplines as readonly string[]).includes(p.discipline));
+  // Featured projects only (max 6), so the CV stays one page; the full list lives on the site.
+  const projects = getProjects()
+    .filter((p) => !p.sample && p.featured && (v.projectDisciplines as readonly string[]).includes(p.discipline))
+    .slice(0, 6);
   const roles = cv.timeline.filter((t) => t.kind === "role");
   const education = cv.timeline.filter((t) => t.kind === "education");
   const achievements = cv.timeline.filter((t) => t.kind === "achievement");

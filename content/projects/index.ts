@@ -20,10 +20,26 @@ import coding_double_pendulum from "./coding/double-pendulum";
 import coding_falling_sand from "./coding/falling-sand";
 import coding_flower_generative_art from "./coding/flower-generative-art";
 import coding_doodle_jump_game from "./coding/doodle-jump-game";
-import coding_sample_experiment_code from "./coding/sample-experiment-code";
-import coding_sample_tool from "./coding/sample-tool";
-import coding_sample_web_app from "./coding/sample-web-app";
 import coding_somnath_portfolio from "./coding/somnath-portfolio";
+import coding_manim_math_animations from "./coding/manim-math-animations";
+import coding_lorenz_attractor from "./coding/lorenz-attractor";
+import coding_fluid_dynamics_simulation from "./coding/fluid-dynamics-simulation";
+import coding_4d_hypercube from "./coding/4d-hypercube";
+import coding_soft_body_character from "./coding/soft-body-character";
+import coding_3d_terrain_perlin_noise from "./coding/3d-terrain-perlin-noise";
+import coding_mathematical_art_butterfly from "./coding/mathematical-art-butterfly";
+import coding_voronoi_bouncing_points from "./coding/voronoi-bouncing-points";
+import coding_fractal_trees from "./coding/fractal-trees";
+import coding_3d_cube_animation from "./coding/3d-cube-animation";
+import coding_planet_space_tour from "./coding/planet-space-tour";
+import coding_ice_cream_slider from "./coding/ice-cream-slider";
+import coding_shoe_slider from "./coding/shoe-slider";
+import coding_snake_game from "./coding/snake-game";
+import coding_tic_tac_toe from "./coding/tic-tac-toe";
+import coding_qr_code_generator from "./coding/qr-code-generator";
+import coding_calculator from "./coding/calculator";
+import coding_analog_clock from "./coding/analog-clock";
+import coding_binary_tree_python from "./coding/binary-tree-python";
 
 export const projectInputs: ProjectInput[] = [
   visual_editing_sample_cinematic_edit,
@@ -45,8 +61,24 @@ export const projectInputs: ProjectInput[] = [
   coding_falling_sand,
   coding_flower_generative_art,
   coding_doodle_jump_game,
-  coding_sample_experiment_code,
-  coding_sample_tool,
-  coding_sample_web_app,
   coding_somnath_portfolio,
+  coding_manim_math_animations,
+  coding_lorenz_attractor,
+  coding_fluid_dynamics_simulation,
+  coding_4d_hypercube,
+  coding_soft_body_character,
+  coding_3d_terrain_perlin_noise,
+  coding_mathematical_art_butterfly,
+  coding_voronoi_bouncing_points,
+  coding_fractal_trees,
+  coding_3d_cube_animation,
+  coding_planet_space_tour,
+  coding_ice_cream_slider,
+  coding_shoe_slider,
+  coding_snake_game,
+  coding_tic_tac_toe,
+  coding_qr_code_generator,
+  coding_calculator,
+  coding_analog_clock,
+  coding_binary_tree_python,
 ];
