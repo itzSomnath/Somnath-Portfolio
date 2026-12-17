@@ -14,11 +14,11 @@ import { countBy } from "./VisualEditingPortfolio";
 /**
  * Coding & Development (Part 10): professional, scannable, honest — stack, status
  * and links on every project; previews live inside each project page.
- * Pinned: 6 curated projects; the GitHub profile links to everything else.
+ * Every coding project is listed (ordered by `order`); the GitHub profile is linked below.
  */
 export function CodingPortfolio() {
   const d = getDiscipline("coding")!;
-  const list = getProjectsByDiscipline("coding").slice(0, 6);
+  const list = getProjectsByDiscipline("coding");
   const github = site.socials.find((s) => s.id === "github")?.href ?? "";
   return (
     <>
@@ -55,7 +55,7 @@ export function CodingPortfolio() {
           </ul>
         </Filterable>
         <p className="mt-12 text-ink-2">
-          Everything else lives on{" "}
+          All the source code is on{" "}
           <ExternalLink href={github} className="font-semibold text-accent-text underline underline-offset-4">
             GitHub
           </ExternalLink>
