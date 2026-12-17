@@ -75,11 +75,19 @@ export function CvDocument({ variant, embedded = false }: { variant: CvVariant; 
         {projects.map((p) => (
             <div key={p.slug} className="cv-item">
               <H3 className="cv-h3">
-                {p.title} <span className="cv-muted" style={{ fontWeight: 500 }}>· {getDiscipline(p.discipline)?.title}{p.date ? ` · ${formatDate(p.date)}` : ""}</span>
+                {p.title}
+                {v.projectDisciplines.length > 1 || p.date ? (
+                  <span className="cv-muted" style={{ fontWeight: 500 }}>
+                    {v.projectDisciplines.length > 1 ? ` · ${getDiscipline(p.discipline)?.title}` : ""}
+                    {p.date ? ` · ${formatDate(p.date)}` : ""}
+                  </span>
+                ) : null}
               </H3>
               <p style={{ margin: 0 }}><T text={p.summary} /></p>
-              {p.stack?.length ? <p className="cv-muted" style={{ margin: 0 }}>{p.stack.join(" · ")}</p> : null}
-              <p className="cv-muted" style={{ margin: 0 }}>{site.url.replace(/^https?:\/\//, "")}/work/{p.discipline}/{p.slug}</p>
+              {/* stack and link share one line to keep the CV to a single page */}
+              <p className="cv-muted" style={{ margin: 0 }}>
+                {[p.stack?.join(" · "), `${site.url.replace(/^https?:\/\//, "")}/work/${p.discipline}/${p.slug}`].filter(Boolean).join("  —  ")}
+              </p>
             </div>
           ))}
       </section>

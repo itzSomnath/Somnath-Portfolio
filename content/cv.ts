@@ -15,7 +15,7 @@ export type CvVariant = (typeof CV_VARIANTS)[number];
 
 export const cv = stripEdits({
   /** Exact date — shown on the Resume page and inside the PDFs. Update on every change. */
-  lastUpdated: "2026-12-16",
+  lastUpdated: "2026-12-18",
   fullName: "Somnath [EDIT: full name]",
   location: site.location,
   /** Email from site.ts; add a phone number here only if you want it on the CV. */
