@@ -17,7 +17,7 @@ const project: ProjectInput = {
   slug: "doodle-jump-game",
   title: "Doodle Jump Game",
   summary:
-    "An arcade-style jumping game in the browser: jump between platforms and keep climbing higher without falling off the screen.",
+    "An arcade-style jumping game in the browser, playable with the keyboard or by touch on a phone: jump between platforms and keep climbing higher without falling off the screen.",
   discipline: "coding",
   category: "experiments",
   date: "2026-12-17",
@@ -36,8 +36,11 @@ const project: ProjectInput = {
   caseStudy: {
     overview:
       "A fun and interactive arcade-style jumping game inspired by the classic Doodle Jump. The player jumps between platforms, continuously climbing higher while avoiding falling off the screen. Built with interactive gameplay mechanics, dynamic platform positioning, and a simple, engaging visual design.",
-    technologies: ["JavaScript", "HTML Canvas", "HTML", "CSS", "GitHub Pages"],
-    output: [{ label: "Controls", value: "Left and right arrow keys (keyboard)" }],
+    technologies: ["JavaScript", "HTML Canvas", "Pointer Events (touch)", "HTML", "CSS", "GitHub Pages"],
+    output: [
+      { label: "Keyboard", value: "Left and right arrow keys" },
+      { label: "Phone / tablet", value: "Touch and hold the left or right side of the screen" },
+    ],
   },
 };
 export default project;
