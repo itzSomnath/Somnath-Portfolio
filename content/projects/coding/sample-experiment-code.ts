@@ -8,7 +8,7 @@ const project: ProjectInput = {
   discipline: "coding",
   category: "experiments",
   sample: true,
-  order: 3,
+  order: 13,
   status: "archived",
   stack: ["[EDIT] stack", "[EDIT] stack"],
   cover: sampleImage("co-experiment-code-screen", 1600, 1000, "SCREENSHOT · 16:10"),

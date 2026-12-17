@@ -9,7 +9,7 @@ const project: ProjectInput = {
   category: "software",
   sample: true,
   featured: true,
-  order: 2,
+  order: 12,
   status: "in-progress",
   stack: ["[EDIT] stack", "[EDIT] stack"],
   cover: sampleImage("co-tool-screen", 1600, 1000, "SCREENSHOT · 16:10"),

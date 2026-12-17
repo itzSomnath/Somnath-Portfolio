@@ -15,6 +15,7 @@ import photography_sample_event_story from "./photography/sample-event-story";
 import photography_sample_festival_series from "./photography/sample-festival-series";
 import photography_sample_personal_work from "./photography/sample-personal-work";
 import photography_sample_portrait_series from "./photography/sample-portrait-series";
+import coding_cardioid_visualization from "./coding/cardioid-visualization";
 import coding_sample_experiment_code from "./coding/sample-experiment-code";
 import coding_sample_tool from "./coding/sample-tool";
 import coding_sample_web_app from "./coding/sample-web-app";
@@ -35,6 +36,7 @@ export const projectInputs: ProjectInput[] = [
   photography_sample_festival_series,
   photography_sample_personal_work,
   photography_sample_portrait_series,
+  coding_cardioid_visualization,
   coding_sample_experiment_code,
   coding_sample_tool,
   coding_sample_web_app,

@@ -10,6 +10,7 @@ import type { NextConfig } from "next";
 const isPreview = process.env.VERCEL_ENV === "preview";
 
 // Origins the site legitimately talks to. Add your demo subdomain / video CDN here.
+// itzsomnath.github.io hosts the live coding demos (GitHub Pages).
 const demoOrigin = process.env.NEXT_PUBLIC_DEMO_ORIGIN ?? "";
 const videoOrigin = process.env.NEXT_PUBLIC_VIDEO_ORIGIN ?? "";
 
@@ -20,7 +21,7 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "font-src 'self'",
   `media-src 'self' blob: ${videoOrigin}`.trim(),
-  `frame-src 'self' https://challenges.cloudflare.com https://www.youtube-nocookie.com https://player.vimeo.com ${demoOrigin}`.trim(),
+  `frame-src 'self' https://challenges.cloudflare.com https://www.youtube-nocookie.com https://player.vimeo.com https://itzsomnath.github.io ${demoOrigin}`.trim(),
   "connect-src 'self' https://cloudflareinsights.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
