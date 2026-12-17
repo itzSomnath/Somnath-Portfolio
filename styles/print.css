@@ -12,7 +12,7 @@
   color: #302f2b;
   font-family: var(--font-manrope), Arial, sans-serif;
   font-size: 9.25pt;
-  line-height: 1.45;
+  line-height: 1.4;
   box-sizing: border-box;
 }
 .cv-page .cv-h1 { font-family: var(--font-cormorant), Georgia, serif; font-weight: 600; font-size: 22pt; letter-spacing: 0.14em; line-height: 1; margin: 0; }
@@ -21,8 +21,8 @@
   color: #73644d; margin: 0 0 2.5mm; padding-bottom: 1.5mm; border-bottom: 0.3mm solid #e5ded2;
 }
 .cv-page .cv-h3 { font-size: 9.5pt; font-weight: 700; margin: 0; }
-.cv-page section { margin-top: 6mm; break-inside: avoid; page-break-inside: avoid; }
-.cv-page .cv-item { break-inside: avoid; page-break-inside: avoid; margin-bottom: 3mm; }
+.cv-page section { margin-top: 4.5mm; break-inside: avoid; page-break-inside: avoid; }
+.cv-page .cv-item { break-inside: avoid; page-break-inside: avoid; margin-bottom: 2.2mm; }
 .cv-page .cv-muted { color: #676659; }
 .cv-page ul { margin: 1mm 0 0; padding-left: 4mm; }
 .cv-page li { margin: 0.6mm 0; }
