@@ -13,7 +13,7 @@ const project: ProjectInput = {
   category: "web",
   personal: true,
   featured: true,
-  order: 1,
+  order: 2,
   status: "in-progress",
   stack: ["Next.js", "TypeScript", "Tailwind CSS", "Zod", "Playwright"],
   cover: sampleImage("co-portfolio-screen", 1600, 1000, "SCREENSHOT · 16:10 · replace with a real screenshot"),
