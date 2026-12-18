@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { RevealObserver } from "@/components/ui/RevealObserver";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -16,6 +17,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Footer />
       <BackToTop />
       <RevealObserver />
+      <ScrollToTop />
     </>
   );
 }
