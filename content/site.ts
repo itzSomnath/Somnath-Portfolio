@@ -66,7 +66,7 @@ export const nav = [
 
 /** SEO defaults (Part 20) */
 export const seo = stripEdits({
-  defaultTitle: "Somnath — B.Tech Engineering Student, Developer, Photographer & Video Editor · Durgapur",
+  defaultTitle: "Somnath Low",
   titleTemplate: "%s | Somnath",
   description:
     "Portfolio of Somnath, a B.Tech engineering student in Durgapur, West Bengal: coding projects, video editing and photography.",
