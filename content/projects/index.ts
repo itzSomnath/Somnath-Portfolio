@@ -1,14 +1,20 @@
 // AUTO-LISTED by hand: add one import per project file. (One file per project — Part 18.)
 // Run `npm run new:project` to scaffold a new file and add it here automatically.
 import type { ProjectInput } from "../schema";
-import visual_editing_sample_cinematic_edit from "./visual-editing/sample-cinematic-edit";
-import visual_editing_sample_long_form from "./visual-editing/sample-long-form";
-import visual_editing_sample_photo_retouch from "./visual-editing/sample-photo-retouch";
-import visual_editing_sample_reel_02 from "./visual-editing/sample-reel-02";
-import visual_editing_sample_reel_03 from "./visual-editing/sample-reel-03";
-import visual_editing_sample_reel_experiment from "./visual-editing/sample-reel-experiment";
-import visual_editing_sample_reel_festival from "./visual-editing/sample-reel-festival";
-import visual_editing_sample_short_01 from "./visual-editing/sample-short-01";
+import visual_editing_vijay_saniya_pre_wedding from "./visual-editing/vijay-saniya-pre-wedding";
+import visual_editing_durga_puja_grand_opening from "./visual-editing/durga-puja-grand-opening";
+import visual_editing_cyber_crime_podcast from "./visual-editing/cyber-crime-podcast";
+import visual_editing_traditional_bridal_look from "./visual-editing/traditional-bridal-look";
+import visual_editing_maternity_reel from "./visual-editing/maternity-reel";
+import visual_editing_bold_and_unfiltered from "./visual-editing/bold-and-unfiltered";
+import visual_editing_the_unheard from "./visual-editing/the-unheard";
+import visual_editing_agomoni from "./visual-editing/agomoni";
+import visual_editing_keshav_ankana_pre_wedding from "./visual-editing/keshav-ankana-pre-wedding";
+import visual_editing_two_stories from "./visual-editing/two-stories";
+import visual_editing_rasa_utsav from "./visual-editing/rasa-utsav";
+import visual_editing_kartik_deep_daan from "./visual-editing/kartik-deep-daan";
+import visual_editing_damodara_masa from "./visual-editing/damodara-masa";
+import visual_editing_damodar_maas_devotion from "./visual-editing/damodar-maas-devotion";
 import photography_sample_cinematic_frames from "./photography/sample-cinematic-frames";
 import photography_sample_documentary from "./photography/sample-documentary";
 import photography_sample_event_story from "./photography/sample-event-story";
@@ -43,14 +49,20 @@ import coding_analog_clock from "./coding/analog-clock";
 import coding_binary_tree_python from "./coding/binary-tree-python";
 
 export const projectInputs: ProjectInput[] = [
-  visual_editing_sample_cinematic_edit,
-  visual_editing_sample_long_form,
-  visual_editing_sample_photo_retouch,
-  visual_editing_sample_reel_02,
-  visual_editing_sample_reel_03,
-  visual_editing_sample_reel_experiment,
-  visual_editing_sample_reel_festival,
-  visual_editing_sample_short_01,
+  visual_editing_vijay_saniya_pre_wedding,
+  visual_editing_durga_puja_grand_opening,
+  visual_editing_cyber_crime_podcast,
+  visual_editing_traditional_bridal_look,
+  visual_editing_maternity_reel,
+  visual_editing_bold_and_unfiltered,
+  visual_editing_the_unheard,
+  visual_editing_agomoni,
+  visual_editing_keshav_ankana_pre_wedding,
+  visual_editing_two_stories,
+  visual_editing_rasa_utsav,
+  visual_editing_kartik_deep_daan,
+  visual_editing_damodara_masa,
+  visual_editing_damodar_maas_devotion,
   photography_sample_cinematic_frames,
   photography_sample_documentary,
   photography_sample_event_story,

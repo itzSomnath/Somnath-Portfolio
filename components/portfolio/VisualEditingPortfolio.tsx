@@ -4,6 +4,8 @@ import { getDiscipline } from "@/content/disciplines";
 import { getProjectsByDiscipline, projectHref } from "@/lib/projects";
 import { VideoManagerProvider } from "@/hooks/VideoManager";
 import { VideoPlayer } from "@/components/media/VideoPlayer";
+import { EmbedPlayer } from "@/components/media/EmbedPlayer";
+import { isEmbedded } from "@/lib/video";
 import { Filterable, FilterItem } from "@/components/ui/Filters";
 import { MetaItem } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
@@ -19,7 +21,7 @@ import { DisciplineIntro } from "./PageIntro";
 export function VisualEditingPortfolio() {
   const d = getDiscipline("visual-editing")!;
   const all = getProjectsByDiscipline("visual-editing");
-  const featured = all.find((p) => p.featured && p.video?.src && p.video.aspect === "16:9");
+  const featured = all.find((p) => p.featured && (p.video?.src || p.video?.youtubeId) && p.video.aspect === "16:9");
   const reels = all.filter((p) => p.video?.aspect === "9:16");
   const others = all.filter((p) => p !== featured && !reels.includes(p));
   const counts = countBy(all);
@@ -34,7 +36,11 @@ export function VisualEditingPortfolio() {
               <FilterItem category={featured.category} className="mt-10">
                 <section aria-labelledby="featured-video" className="grid gap-8 lg:grid-cols-12">
                   <div className="lg:col-span-8">
-                    <VideoPlayer video={featured.video} title={featured.title} mode="auto" posterSizes="(min-width:1024px) 840px, 100vw" eagerPoster />
+                    {isEmbedded(featured.video) ? (
+                      <EmbedPlayer video={featured.video} title={featured.title} mode="auto" posterSizes="(min-width:1024px) 840px, 100vw" eagerPoster />
+                    ) : (
+                      <VideoPlayer video={featured.video} title={featured.title} mode="auto" posterSizes="(min-width:1024px) 840px, 100vw" eagerPoster />
+                    )}
                   </div>
                   <div className="lg:col-span-4">
                     <p className="t-eyebrow text-accent-text">
@@ -96,7 +102,11 @@ export function VisualEditingPortfolio() {
 function ReelTile({ project: r, eager }: { project: Project; eager: boolean }) {
   return (
     <article>
-      <VideoPlayer video={r.video!} title={r.title} mode="auto" variant="reel" posterSizes="(min-width:1440px) 240px, (min-width:640px) 30vw, 72vw" eagerPoster={eager} />
+      {isEmbedded(r.video) ? (
+        <EmbedPlayer video={r.video!} title={r.title} mode="auto" posterSizes="(min-width:1440px) 240px, (min-width:640px) 30vw, 72vw" eagerPoster={eager} />
+      ) : (
+        <VideoPlayer video={r.video!} title={r.title} mode="auto" variant="reel" posterSizes="(min-width:1440px) 240px, (min-width:640px) 30vw, 72vw" eagerPoster={eager} />
+      )}
       <Link href={projectHref(r)} className="group mt-3 block">
         <h3 className="text-[0.9375rem] font-semibold"><span className="link-draw">{r.title}</span></h3>
         {r.sample && <p className="t-caption">Sample Project</p>}

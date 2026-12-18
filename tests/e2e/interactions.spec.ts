@@ -103,24 +103,26 @@ test.describe("contact form", () => {
   });
 });
 
-test("video: autoplays muted on the homepage, poster only with reduced motion", async ({ browser }) => {
+test("video: a muted YouTube preview starts on the homepage, nothing loads with reduced motion", async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await page.goto("/");
-  const v = page.locator("video").first();
-  await v.scrollIntoViewIfNeeded();
-  await expect.poll(() => v.evaluate((el: HTMLVideoElement) => !el.paused && el.muted), { timeout: 10_000 }).toBe(true);
-  const playing = await page.locator("video").evaluateAll((els) => els.filter((e) => !(e as HTMLVideoElement).paused).length);
-  expect(playing).toBe(1);
+  // No third-party player before the visitor reaches the videos
+  await expect(page.locator('iframe[src*="youtube-nocookie.com"]')).toHaveCount(0);
+  const play = page.getByRole("button", { name: /with sound \(loads YouTube\)/ }).first();
+  await play.scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 300);
+  const frames = page.locator('iframe[src*="youtube-nocookie.com"]');
+  await expect(frames).toHaveCount(1, { timeout: 10_000 }); // one at a time
+  await expect(frames.first()).toHaveAttribute("src", /mute=1/);
   await ctx.close();
 
   const reduced = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
   const p2 = await reduced.newPage();
   await p2.goto("/");
-  await p2.locator("video, [data-video]").first().scrollIntoViewIfNeeded().catch(() => {});
+  await p2.getByRole("button", { name: /with sound \(loads YouTube\)/ }).first().scrollIntoViewIfNeeded();
   await p2.waitForTimeout(1500);
-  const anyPlaying = await p2.locator("video").evaluateAll((els) => els.some((e) => !(e as HTMLVideoElement).paused));
-  expect(anyPlaying).toBe(false);
+  await expect(p2.locator("iframe")).toHaveCount(0);
   await reduced.close();
 });
 

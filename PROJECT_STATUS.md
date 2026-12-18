@@ -70,3 +70,11 @@ going public), which need your approval and accounts.
 - Dates are when each project's files were last edited.
 - The CV now lists featured projects only (max 6), so the Technical CV stays one page.
 - Velora Visuals published on 18 Dec at the owner's request (testimonials confirmed real; booking form points to Instagram until its Apps Script backend is connected).
+
+## 2026-12-18 — Real video work on Visual Editing
+
+- 14 real videos replace the 8 visual-editing samples: 6 on YouTube (pre-wedding film, Durga Puja opening, Cyber Crime podcast, 3 Shorts) and 8 Instagram reels. Credits as given by the owner; permission confirmed in chat and logged in `docs/permissions-log.md` (names of the people who agreed still `[EDIT]`).
+- The Unheard credits colour to Sumo Som (from the post), so it is not presented as Somnath's grade.
+- New `components/media/EmbedPlayer.tsx`: poster first; the shared VideoManager mounts a muted, looping youtube-nocookie preview only for the one video ≥ 60 % in view and removes it when another takes over; tap for sound. Reduced motion / Save-Data / 2G–3G get the poster only. Instagram tiles link out (posters self-hosted).
+- Home Selected work: the Vijay & Saniya pre-wedding film, plus the Traditional Bridal Look and Maternity reels, picked for storyline and colour from covers, frames and captions (the videos themselves were not watched).
+- Checks: tsc, eslint, vitest 37/37, Playwright 67 passed / 3 skipped (homepage video test rewritten for YouTube), build 123 pages, both CVs 1 page.

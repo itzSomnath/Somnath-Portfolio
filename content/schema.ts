@@ -40,6 +40,8 @@ export const VideoSchema = z.object({
   aspect: z.enum(["16:9", "9:16", "4:5", "1:1"]),
   /** Long-form: YouTube/Vimeo behind a click-to-load facade */
   youtubeId: z.string().optional(),
+  /** Instagram post/reel shortcode (instagram.com/p/<id>/): poster links out to the post */
+  instagramId: z.string().optional(),
   vimeoId: z.string().optional(),
   /** "Watch on YouTube/Instagram" fallback link */
   externalUrl: z.string().url().optional(),

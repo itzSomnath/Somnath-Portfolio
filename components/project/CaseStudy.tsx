@@ -8,6 +8,8 @@ import { EditText } from "@/components/ui/EditText";
 import { ResponsiveImage } from "@/components/media/ResponsiveImage";
 import { VideoPlayer } from "@/components/media/VideoPlayer";
 import { EmbedFacade } from "@/components/media/EmbedFacade";
+import { EmbedPlayer } from "@/components/media/EmbedPlayer";
+import { isEmbedded } from "@/lib/video";
 import { Gallery } from "@/components/media/Gallery";
 import { VideoManagerProvider } from "@/hooks/VideoManager";
 import { PreviewFrame } from "./PreviewFrame";
@@ -135,10 +137,14 @@ function LeadMedia({ project: p }: { project: Project }) {
             <VideoManagerProvider>
               <VideoPlayer video={p.video} title={p.title} mode="auto" variant="featured" posterSizes={isTall ? "480px" : "(min-width:1280px) 1280px, 100vw"} eagerPoster />
             </VideoManagerProvider>
+          ) : isEmbedded(p.video) ? (
+            <VideoManagerProvider>
+              <EmbedPlayer video={p.video} title={p.title} mode="auto" posterSizes={isTall ? "480px" : "(min-width:1280px) 1280px, 100vw"} eagerPoster showLink />
+            </VideoManagerProvider>
           ) : (
             <EmbedFacade video={p.video} title={p.title} sizes="(min-width:1280px) 1280px, 100vw" />
           )}
-          <p className="t-caption mt-3">Keyboard: Space or K play/pause · M mute · F fullscreen · ←/→ seek on the scrubber.</p>
+          {p.video.src && <p className="t-caption mt-3">Keyboard: Space or K play/pause · M mute · F fullscreen · ←/→ seek on the scrubber.</p>}
         </Container>
       </section>
     );

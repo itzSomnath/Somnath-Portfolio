@@ -57,3 +57,6 @@ export function isLimitedEnvironment(opts: { reducedMotion: boolean; connection?
   if (c.saveData) return true;
   return ["slow-2g", "2g", "3g"].includes(c.effectiveType ?? "");
 }
+
+/** True when a video is hosted on YouTube or Instagram rather than self-hosted (server-safe). */
+export const isEmbedded = (v?: { src?: string; youtubeId?: string; instagramId?: string }) => !!v && !v.src && !!(v.youtubeId || v.instagramId);

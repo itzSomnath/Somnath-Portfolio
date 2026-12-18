@@ -53,7 +53,7 @@ export const disciplines: Discipline[] = stripEdits([
     shortTitle: "Visual Editing",
     tagline: "Reels, cinematic edits and long-form stories, cut to rhythm.",
     intro:
-      "Reels, shorts, cinematic edits, long-form stories and photo editing. Sample content shown — replace with your own work.",
+      "Wedding films, fashion and maternity reels, festival highlights, devotional reels and a full-length podcast — edited for studios, creators and my own stories.",
     categories: [
       { id: "reels", label: "Reels" },
       { id: "shorts", label: "Shorts" },

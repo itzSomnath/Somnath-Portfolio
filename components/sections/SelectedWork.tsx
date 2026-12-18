@@ -5,6 +5,8 @@ import { Container, Eyebrow } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
 import { ResponsiveImage } from "@/components/media/ResponsiveImage";
 import { VideoPlayer } from "@/components/media/VideoPlayer";
+import { EmbedPlayer } from "@/components/media/EmbedPlayer";
+import { isEmbedded } from "@/lib/video";
 import { VideoManagerProvider } from "@/hooks/VideoManager";
 import { EditText } from "@/components/ui/EditText";
 
@@ -19,8 +21,12 @@ const SHOWCASE = ["velora-visuals", "flower-generative-art", "falling-sand", "ca
 
 export function SelectedWork() {
   const all = getProjects();
-  const cinematic = all.find((p) => p.discipline === "visual-editing" && p.video?.aspect === "16:9" && p.video.src && p.featured);
-  const reels = all.filter((p) => p.discipline === "visual-editing" && p.video?.aspect === "9:16" && p.video.src).slice(0, 2);
+  const cinematic = all.find((p) => p.discipline === "visual-editing" && p.video?.aspect === "16:9" && (p.video.src || p.video.youtubeId) && p.featured);
+  // Featured reels first; only playable ones (self-hosted or YouTube) so they can preview in place.
+  const reels = all
+    .filter((p) => p.discipline === "visual-editing" && p.video?.aspect === "9:16" && (p.video.src || p.video.youtubeId))
+    .sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+    .slice(0, 2);
   const photos = all.filter((p) => p.discipline === "photography" && p.featured).slice(0, 2);
   const coding = all.filter((p) => p.discipline === "coding" && !p.sample);
   // Hand-picked showcase (most visual first); falls back to featured projects if a slug is missing.
@@ -98,7 +104,11 @@ export function SelectedWork() {
             ))}
             {cinematic?.video && (
               <article className="lg:col-span-8" data-reveal>
-                <VideoPlayer video={cinematic.video} title={cinematic.title} mode="auto" posterSizes="(min-width:1024px) 840px, 100vw" />
+                {isEmbedded(cinematic.video) ? (
+                  <EmbedPlayer video={cinematic.video} title={cinematic.title} mode="auto" posterSizes="(min-width:1024px) 840px, 100vw" />
+                ) : (
+                  <VideoPlayer video={cinematic.video} title={cinematic.title} mode="auto" posterSizes="(min-width:1024px) 840px, 100vw" />
+                )}
                 <Link href={projectHref(cinematic)} className="group mt-4 block">
                   <p className="t-eyebrow text-accent-text">{meta("visual-editing")} {cinematic.sample && <span className="text-ink-2">· Sample Project</span>}</p>
                   <h3 className="t-h3 mt-2"><span className="link-draw">{cinematic.title}</span></h3>
@@ -108,7 +118,11 @@ export function SelectedWork() {
             <div className="grid grid-cols-2 gap-6 lg:col-span-4">
               {reels.map((r, i) => (
                 <article key={r.slug} data-reveal style={{ "--reveal-delay": `${(i + 1) * 80}ms` } as React.CSSProperties}>
-                  <VideoPlayer video={r.video!} title={r.title} mode="hover" variant="reel" posterSizes="(min-width:1024px) 200px, 50vw" />
+                  {isEmbedded(r.video) ? (
+                    <EmbedPlayer video={r.video!} title={r.title} mode="auto" posterSizes="(min-width:1024px) 200px, 50vw" />
+                  ) : (
+                    <VideoPlayer video={r.video!} title={r.title} mode="hover" variant="reel" posterSizes="(min-width:1024px) 200px, 50vw" />
+                  )}
                   <Link href={projectHref(r)} className="group mt-3 block">
                     <p className="t-eyebrow text-ink-2">Reel</p>
                     <h3 className="mt-1 text-[0.9375rem] font-semibold"><span className="link-draw">{r.title}</span></h3>
