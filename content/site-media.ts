@@ -24,8 +24,8 @@ export const siteMedia = stripEdits({
     // Real (from media-masters/amar-chobi/card-editing.jpg)
     "visual-editing": { src: "/images/site/card-editing-3x2.webp", alt: "Visual Editing title card with film strips, an editing timeline and the DaVinci Resolve logo.", w: 900, h: 600, focal: "50% 50%" },
     // Real (from media-masters/amar-chobi/card-photography.jpg)
-    photography: { src: "/images/site/card-photography-4x3.webp", alt: "Photography title card with a camera aperture icon over warm sunlight and leaf shadows.", w: 2560, h: 1920, focal: "50% 50%" },
+    photography: { src: "/images/site/card-photography-4x3.webp", alt: "Photography title card: a camera aperture above the word Photography in brown lettering, with camera and editing icons on a warm cream background with leaf shadows.", w: 900, h: 675, focal: "50% 50%" },
     // Real (from media-masters/amar-chobi/card-coding.jpg)
-    coding: { src: "/images/site/card-coding-3x2.webp", alt: "Coding Project title card with code editor windows and web technology logos.", w: 900, h: 600, focal: "50% 50%" },
+    coding: { src: "/images/site/card-coding-4x3.webp", alt: "Coding Project title card: a laptop code icon above the words Coding Project in brown lettering, flanked by VS Code, GitHub, React, Next.js, HTML, CSS, JavaScript, Python and Node.js logos on a warm cream background.", w: 900, h: 675, focal: "50% 50%" },
   },
 });
