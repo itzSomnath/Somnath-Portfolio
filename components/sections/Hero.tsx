@@ -72,7 +72,18 @@ export function Hero() {
               <em className="hero-in block font-medium text-accent-text" style={d(180)}>{site.headline.line2}</em>
             </h1>
             <p className="hero-in t-lede mt-7 max-w-[36rem] text-ink-2" style={d(300)}>
-              {site.intro}
+              {/* The opening line ("Curious by nature, creative by passion.") is set a shade brighter. */}
+              {(() => {
+                const cut = site.intro.indexOf(". ") + 1;
+                return cut > 0 ? (
+                  <>
+                    <span className="text-ink">{site.intro.slice(0, cut)}</span>
+                    {site.intro.slice(cut)}
+                  </>
+                ) : (
+                  site.intro
+                );
+              })()}
             </p>
 
             <ol className="hero-in mt-8 grid max-w-[40rem] grid-cols-1 gap-x-6 gap-y-1 border-t border-line pt-5 min-[420px]:grid-cols-2 sm:grid-cols-4" style={d(400)}>

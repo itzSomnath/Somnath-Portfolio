@@ -14,9 +14,9 @@ export const site = stripEdits({
   headline: { line1: "Where Creativity", line2: "Meets Technology." },
   philosophy: ["One identity.", "Multiple disciplines.", "One continuous journey."],
   roles: ["B.Tech Engineering Student", "Developer", "Photographer", "Video Editor"],
-  /** Short introduction — keep under 60 words. Confirmed: B.Tech engineering student; ISKCON Durgapur role. */
+  /** Short introduction under the hero headline — Somnath’s own words (18 Dec 2026). */
   intro:
-    "I’m Somnath — a B.Tech engineering student who builds software, and a photographer and video editor with ISKCON Durgapur.",
+    "Curious by nature, creative by passion. I’m Somnath — exploring the world of technology, photography and visual editing while turning ideas into meaningful digital and visual experiences.",
   /** Branch and college are not confirmed yet */
   study: "B.Tech in Data Science & AI · [EDIT: college], [EDIT: years]",
   introEdit: "[EDIT: one sentence on how you began.] [EDIT: one sentence on what you are building or learning now.]",
