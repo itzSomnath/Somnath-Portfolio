@@ -18,7 +18,7 @@ export const site = stripEdits({
   intro:
     "I’m Somnath — a B.Tech engineering student who builds software, and a photographer and video editor with ISKCON Durgapur.",
   /** Branch and college are not confirmed yet */
-  study: "B.Tech [EDIT: branch] · [EDIT: college], [EDIT: years]",
+  study: "B.Tech in Data Science & AI · [EDIT: college], [EDIT: years]",
   introEdit: "[EDIT: one sentence on how you began.] [EDIT: one sentence on what you are building or learning now.]",
   philosophyText:
     "Engineering teaches me how things are made, and code lets me build what I imagine. Photography taught me to see, and editing to shape time. They are not three careers — they are one way of working.",
