@@ -17,7 +17,7 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
  * mobile) — a global mask only, the photo itself is not altered. Typography sits left.
  * First visit in a session: a cream curtain spells SOMNATH, lifts, and the hero builds in
  * (CSS only; skipped for reduced motion). Mobile/tablet: portrait above the headline, the text
- * starts below the photo (never over it). The side-by-side layout needs a wide AND landscape
+ * tucks just into the photo's faded bottom edge, below the hands (never over the shirt). The side-by-side layout needs a wide AND landscape
  * screen (`hero-wide`), so an upright iPad Pro (1024×1366) also gets the stacked layout.
  */
 export function Hero() {
@@ -62,7 +62,7 @@ export function Hero() {
             <div className="hero-grid absolute inset-0" />
           </div>
 
-          <div className="relative z-10 px-5 pb-10 pt-6 sm:px-10 sm:pb-14 sm:pt-8 hero-wide:mt-0 hero-wide:w-[56%] hero-wide:py-20 hero-wide:pl-[max(3rem,calc((100vw-var(--max-width))/2-0.75rem))] hero-wide:pr-0">
+          <div className="relative z-10 -mt-16 px-5 pb-10 sm:-mt-4 sm:px-10 sm:pb-14 hero-wide:mt-0 hero-wide:w-[56%] hero-wide:py-20 hero-wide:pl-[max(3rem,calc((100vw-var(--max-width))/2-0.75rem))] hero-wide:pr-0">
             <p className="hero-in t-eyebrow text-accent-text" style={d(0)}>
               <span className="sm:hidden">{site.roles.slice(0, 2).join(" · ")}</span>
               <span className="hidden sm:inline">{site.roles.join(" · ")}</span>
