@@ -9,19 +9,25 @@ import { VideoManagerProvider } from "@/hooks/VideoManager";
 import { EditText } from "@/components/ui/EditText";
 
 /**
- * Selected work: coding projects lead (engineering student first) — a technical card
- * for the main real project and a screenshot card — then one wide cinematic piece
+ * Selected work: coding projects lead (engineering student first) — five hand-picked
+ * projects with large covers (SHOWCASE) — then one wide cinematic piece
  * (plays muted when visible), two tall reels (hover/tap only, so one stream at a
  * time) and two photographs at different crops.
  */
+/** Coding projects shown on the home page, in order: one large, one tall, then three. */
+const SHOWCASE = ["velora-visuals", "flower-generative-art", "falling-sand", "planet-space-tour", "cardioid-visualization"];
+
 export function SelectedWork() {
   const all = getProjects();
   const cinematic = all.find((p) => p.discipline === "visual-editing" && p.video?.aspect === "16:9" && p.video.src && p.featured);
   const reels = all.filter((p) => p.discipline === "visual-editing" && p.video?.aspect === "9:16" && p.video.src).slice(0, 2);
   const photos = all.filter((p) => p.discipline === "photography" && p.featured).slice(0, 2);
-  const coding = all.filter((p) => p.discipline === "coding");
-  const lead = coding.find((p) => p.featured && !p.sample) ?? coding.find((p) => p.featured) ?? coding[0];
-  const code = coding.find((p) => p !== lead && p.featured) ?? coding.find((p) => p !== lead);
+  const coding = all.filter((p) => p.discipline === "coding" && !p.sample);
+  // Hand-picked showcase (most visual first); falls back to featured projects if a slug is missing.
+  const picked = SHOWCASE.map((s) => coding.find((p) => p.slug === s)).filter((p): p is (typeof coding)[number] => !!p);
+  const pool = [...picked, ...coding.filter((p) => p.featured && !picked.includes(p))];
+  const [lead, code, ...rest] = pool;
+  const more = rest.slice(0, 3);
 
   const meta = (discipline: Parameters<typeof getDiscipline>[0], year?: string) => {
     const d = getDiscipline(discipline)!;
@@ -46,42 +52,50 @@ export function SelectedWork() {
         <VideoManagerProvider>
           <div className="mt-12 grid gap-6 lg:grid-cols-12">
             {lead && (
-              <Link href={projectHref(lead)} className="group rounded-card border border-line bg-surface p-6 transition-colors hover:border-taupe sm:p-8 lg:col-span-7" data-reveal>
-                <p className="t-eyebrow text-accent-text">{meta("coding")}</p>
-                <h3 className="t-h3 mt-2"><span className="link-draw">{lead.title}</span></h3>
-                <dl className="mt-6 divide-y divide-line border-y border-line">
-                  {(
-                    [
-                      ["Problem", lead.caseStudy?.problem],
-                      ["Approach", lead.caseStudy?.designApproach],
-                      ["Stack", lead.stack?.join(", ")],
-                      ["Result", lead.caseStudy?.result],
-                    ] as const
-                  )
-                    .filter(([, v]) => v)
-                    .map(([k, v]) => (
-                      <div key={k} className="grid grid-cols-[7.5rem_1fr] gap-4 py-3 text-[0.875rem]">
-                        <dt className="t-eyebrow pt-0.5 text-ink-2">{k}</dt>
-                        <dd className="line-clamp-2"><EditText text={v!} /></dd>
-                      </div>
-                    ))}
-                </dl>
+              <Link href={projectHref(lead)} className="group flex flex-col rounded-card border border-line bg-surface p-4 transition-colors hover:border-taupe sm:p-5 lg:col-span-7" data-reveal>
+                <div className="relative aspect-[16/10] overflow-hidden bg-bg-alt">
+                  <ResponsiveImage media={lead.cover} sizes="(min-width:1024px) 720px, 100vw" fill decorative className="transition-transform duration-[450ms] group-hover:scale-[1.03]" />
+                </div>
+                <div className="px-1 pb-1 pt-5">
+                  <p className="t-eyebrow text-accent-text">{meta("coding")}</p>
+                  <h3 className="t-h3 mt-2"><span className="link-draw">{lead.title}</span></h3>
+                  <p className="mt-3 line-clamp-2 text-ink-2"><EditText text={lead.summary} /></p>
+                  {lead.stack?.length ? (
+                    <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${lead.title} stack`}>
+                      {lead.stack.map((t) => (
+                        <li key={t} className="rounded-full border border-line px-3 py-1 text-[0.8125rem] text-ink-2">{t}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
               </Link>
             )}
             {code && (
-              <Link href={projectHref(code)} className="group flex flex-col justify-between rounded-card border border-line bg-surface p-6 transition-colors hover:border-taupe sm:p-8 lg:col-span-5" data-reveal style={{ "--reveal-delay": "80ms" } as React.CSSProperties}>
-                <div className="relative aspect-[16/10] overflow-hidden border border-line bg-bg-alt">
-                  <ResponsiveImage media={code.cover} sizes="(min-width:1024px) 460px, 100vw" fill decorative />
+              <Link href={projectHref(code)} className="group flex flex-col rounded-card border border-line bg-surface p-4 transition-colors hover:border-taupe sm:p-5 lg:col-span-5" data-reveal style={{ "--reveal-delay": "80ms" } as React.CSSProperties}>
+                <div className="relative aspect-[4/5] overflow-hidden bg-bg-alt lg:aspect-auto lg:flex-1">
+                  <ResponsiveImage media={code.cover} sizes="(min-width:1024px) 520px, 100vw" fill decorative className="transition-transform duration-[450ms] group-hover:scale-[1.03]" />
                 </div>
-                <p className="mt-5 flex items-center justify-between gap-4 font-semibold">
+                <div className="px-1 pb-1 pt-5">
+                  <p className="t-eyebrow text-accent-text">{meta("coding")}</p>
+                  <h3 className="t-h3 mt-2"><span className="link-draw">{code.title}</span></h3>
+                  <p className="mt-3 line-clamp-2 text-ink-2"><EditText text={code.summary} /></p>
+                </div>
+              </Link>
+            )}
+            {more.map((p, i) => (
+              <Link key={p.slug} href={projectHref(p)} className="group lg:col-span-4" data-reveal style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}>
+                <div className="relative aspect-[16/10] overflow-hidden rounded-card border border-line bg-bg-alt">
+                  <ResponsiveImage media={p.cover} sizes="(min-width:1024px) 400px, 100vw" fill decorative className="transition-transform duration-[450ms] group-hover:scale-[1.03]" />
+                </div>
+                <p className="mt-4 flex items-center justify-between gap-4 font-semibold">
                   <span>
                     <span className="t-eyebrow mr-2 text-accent-text">{getDiscipline("coding")!.number} · Coding</span>
-                    <span className="link-draw">{code.title}</span>
+                    <span className="link-draw">{p.title}</span>
                   </span>
                   <span aria-hidden="true">→</span>
                 </p>
               </Link>
-            )}
+            ))}
             {cinematic?.video && (
               <article className="lg:col-span-8" data-reveal>
                 <VideoPlayer video={cinematic.video} title={cinematic.title} mode="auto" posterSizes="(min-width:1024px) 840px, 100vw" />
