@@ -57,6 +57,9 @@
   :root { --section: 120px; }
 }
 
+/* Hero side-by-side layout: wide screens that are not portrait (upright tablets stack instead) */
+@custom-variant hero-wide (@media (min-width: 1024px) and (min-aspect-ratio: 1/1));
+
 @theme inline {
   --color-surface: var(--surface);
   --color-bg: var(--bg);
@@ -389,7 +392,7 @@ html[data-intro-seen] .intro { display: none; }
 .hero-blend {
   mask-image: linear-gradient(to top, transparent 0%, #000 38%);
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
   .hero-blend {
     mask-image:
       linear-gradient(to right, transparent 0%, #000 34%),

@@ -16,7 +16,9 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
  * background dissolves into the panel (left and bottom fade on desktop, bottom fade on
  * mobile) — a global mask only, the photo itself is not altered. Typography sits left.
  * First visit in a session: a cream curtain spells SOMNATH, lifts, and the hero builds in
- * (CSS only; skipped for reduced motion). Mobile: 3:4 portrait above the headline.
+ * (CSS only; skipped for reduced motion). Mobile/tablet: portrait above the headline, the text
+ * starts below the photo (never over it). The side-by-side layout needs a wide AND landscape
+ * screen (`hero-wide`), so an upright iPad Pro (1024×1366) also gets the stacked layout.
  */
 export function Hero() {
   return (
@@ -36,9 +38,9 @@ export function Hero() {
       </div>
 
       <section aria-labelledby="hero-title" className="relative -mt-[var(--header-h)] px-2 pb-2 pt-[var(--header-h)] sm:px-3 sm:pb-3">
-        <div className="hero-dark relative isolate rounded-[1.25rem] lg:flex lg:min-h-[calc(100svh-var(--header-h)-0.75rem)] lg:items-center">
+        <div className="hero-dark relative isolate rounded-[1.25rem] hero-wide:flex hero-wide:min-h-[calc(100svh-var(--header-h)-0.75rem)] hero-wide:items-center">
           {/* Portrait — top on mobile, right side on desktop, fading into the panel */}
-          <figure className="hero-photo-in relative aspect-[4/5] w-full overflow-hidden rounded-t-[1.25rem] sm:aspect-[5/4] lg:rounded-l-none lg:rounded-r-[1.25rem] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[min(60%,calc(100svh-var(--header-h)))]">
+          <figure className="hero-photo-in relative aspect-[4/5] w-full overflow-hidden rounded-t-[1.25rem] sm:aspect-[5/4] hero-wide:rounded-l-none hero-wide:rounded-r-[1.25rem] hero-wide:absolute hero-wide:inset-y-0 hero-wide:right-0 hero-wide:aspect-auto hero-wide:w-[min(60%,calc(100svh-var(--header-h)))]">
             <div className="hero-blend absolute inset-0">
               <ArtDirectedImage
                 desktop={siteMedia.hero}
@@ -48,7 +50,7 @@ export function Hero() {
                 preload
               />
             </div>
-            <figcaption className="hero-in absolute bottom-5 right-5 z-10 hidden items-center gap-3 text-[0.8125rem] text-ink-2 lg:flex" style={d(700)}>
+            <figcaption className="hero-in absolute bottom-5 right-5 z-10 hidden items-center gap-3 text-[0.8125rem] text-ink-2 hero-wide:flex" style={d(700)}>
               <span aria-hidden="true" className="h-px w-6 bg-accent" />
               <span>
                 <span className="font-semibold text-ink">{site.name}</span> · {site.location}
@@ -60,12 +62,12 @@ export function Hero() {
             <div className="hero-grid absolute inset-0" />
           </div>
 
-          <div className="relative z-10 -mt-8 px-5 pb-10 sm:-mt-20 sm:px-10 sm:pb-14 lg:mt-0 lg:w-[56%] lg:py-20 lg:pl-[max(3rem,calc((100vw-var(--max-width))/2-0.75rem))] lg:pr-0">
+          <div className="relative z-10 px-5 pb-10 pt-6 sm:px-10 sm:pb-14 sm:pt-8 hero-wide:mt-0 hero-wide:w-[56%] hero-wide:py-20 hero-wide:pl-[max(3rem,calc((100vw-var(--max-width))/2-0.75rem))] hero-wide:pr-0">
             <p className="hero-in t-eyebrow text-accent-text" style={d(0)}>
               <span className="sm:hidden">{site.roles.slice(0, 2).join(" · ")}</span>
               <span className="hidden sm:inline">{site.roles.join(" · ")}</span>
             </p>
-            <h1 id="hero-title" className="t-hero mt-5 text-ink lg:text-[clamp(3.75rem,1rem+5vw,6.5rem)]">
+            <h1 id="hero-title" className="t-hero mt-5 text-ink hero-wide:text-[clamp(3.75rem,1rem+5vw,6.5rem)]">
               <span className="hero-in block" style={d(80)}>{site.headline.line1}</span>{" "}
               <em className="hero-in block font-medium text-accent-text" style={d(180)}>{site.headline.line2}</em>
             </h1>
