@@ -67,8 +67,8 @@ export const about = {
 
   role: {
     organisation: "ISKCON Durgapur",
-    title: "Photographer & Video Editor",
-    when: "Present",
+    title: "Photographer & Video Editor · Part-time",
+    when: "Present · alongside my B.Tech",
     text: "Working with the Live Department at ISKCON Durgapur, contributing to photography, festival documentation and video editing.",
     logo: "/images/logos/iskcon-durgapur-logo.webp",
   },

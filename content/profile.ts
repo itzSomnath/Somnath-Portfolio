@@ -69,16 +69,39 @@ const timelineAll: TimelineEntry[] = stripEdits([
     id: "btech",
     kind: "education",
     start: "[EDIT: start year]",
-    end: "[EDIT: expected graduation]",
+    // Currently studying; replace "Present" with the expected graduation year when known.
+    end: "Present",
     title: "B.Tech — Data Science & AI",
     level: "Undergraduate",
     result: "Currently studying",
     organisation: "[EDIT: college / university]",
     location: "[EDIT]",
     // Add branch, college and years above when known.
-    summary: "Currently studying for a B.Tech in Data Science & AI.",
+    summary: "Currently pursuing a B.Tech in Data Science & AI, alongside part-time work as a photographer and video editor with ISKCON Durgapur.",
     bullets: ["[EDIT: relevant coursework or project, with date]", "[EDIT: technical club, hackathon or certification — only if real]"],
     evidence: [{ label: "Coding projects", href: "/work/coding" }],
+    confirmed: true,
+  },
+  {
+    id: "iskcon-durgapur",
+    kind: "role",
+    start: "[EDIT: start date]",
+    end: "Present",
+    title: "Photographer & Video Editor (Part-time)",
+    organisation: "ISKCON Durgapur",
+    location: "West Bengal, India",
+    // Add responsibilities and notable events with dates in the bullets.
+    summary: "Part-time, alongside my B.Tech — working with the Live Department at ISKCON Durgapur, contributing to photography, festival documentation and video editing.",
+    bullets: [
+      "[EDIT: outcome-focused responsibility, e.g. what you photograph or edit and for whom]",
+      "[EDIT: a notable event or series you covered, with date]",
+      "[EDIT: delivery — formats, platforms, turnaround]",
+    ],
+    evidence: [
+      { label: "Visual Edit work", href: "/work/visual-editing" },
+      { label: "Photo Edit work", href: "/work/photo-editing" },
+      { label: "Photography work", href: "/work/photography" },
+    ],
     confirmed: true,
   },
   {
@@ -103,28 +126,6 @@ const timelineAll: TimelineEntry[] = stripEdits([
     summary: "Madhyamik examination — 72%.",
     result: "72%",
     logo: "/images/logos/surenchandra-modern-school.webp",
-    confirmed: true,
-  },
-  {
-    id: "iskcon-durgapur",
-    kind: "role",
-    start: "[EDIT: start date]",
-    end: "Present",
-    title: "Photographer & Video Editor",
-    organisation: "ISKCON Durgapur",
-    location: "West Bengal, India",
-    // Add responsibilities and notable events with dates in the bullets.
-    summary: "Working with the Live Department at ISKCON Durgapur, contributing to photography, festival documentation and video editing.",
-    bullets: [
-      "[EDIT: outcome-focused responsibility, e.g. what you photograph or edit and for whom]",
-      "[EDIT: a notable event or series you covered, with date]",
-      "[EDIT: delivery — formats, platforms, turnaround]",
-    ],
-    evidence: [
-      { label: "Visual Edit work", href: "/work/visual-editing" },
-      { label: "Photo Edit work", href: "/work/photo-editing" },
-      { label: "Photography work", href: "/work/photography" },
-    ],
     confirmed: true,
   },
   {
