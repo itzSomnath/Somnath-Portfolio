@@ -13,7 +13,7 @@ const project: ProjectInput = {
   discipline: "visual-editing",
   category: "events",
   date: "2026",
-  order: 6,
+  order: 13,
   role: "Edit (with the Velora Visuals team)",
   cover,
   video: {

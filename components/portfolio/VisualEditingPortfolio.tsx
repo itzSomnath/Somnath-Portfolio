@@ -23,7 +23,9 @@ export function VisualEditingPortfolio() {
   const all = getProjectsByDiscipline("visual-editing");
   const featured = all.find((p) => p.featured && (p.video?.src || p.video?.youtubeId) && p.video.aspect === "16:9");
   const reels = all.filter((p) => p.video?.aspect === "9:16");
-  const others = all.filter((p) => p !== featured && !reels.includes(p));
+  // Every other wide video plays in place (trailers self-hosted, long-form via YouTube), spiritual films first.
+  const films = all.filter((p) => p !== featured && p.video?.aspect === "16:9" && (p.video.src || p.video.youtubeId));
+  const others = all.filter((p) => p !== featured && !reels.includes(p) && !films.includes(p));
   const counts = countBy(all);
 
   return (
@@ -58,6 +60,22 @@ export function VisualEditingPortfolio() {
                       View case study
                     </ButtonLink>
                   </div>
+                </section>
+              </FilterItem>
+            )}
+
+            {films.length > 0 && (
+              <FilterItem category={[...new Set(films.map((r) => r.category))]} className="mt-16 lg:mt-24">
+                <section aria-labelledby="films-title">
+                  <h2 id="films-title" className="t-h2">Films &amp; trailers</h2>
+                  <p className="mt-3 max-w-[60ch] text-ink-2">Short muted trailers play here as you scroll; tap a film for the full video and credits.</p>
+                  <ul className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2">
+                    {films.map((p) => (
+                      <FilterItem as="li" key={p.slug} category={p.category}>
+                        <FilmTile project={p} label={d.categories.find((c) => c.id === p.category)?.label} />
+                      </FilterItem>
+                    ))}
+                  </ul>
                 </section>
               </FilterItem>
             )}
@@ -110,6 +128,24 @@ function ReelTile({ project: r, eager }: { project: Project; eager: boolean }) {
       <Link href={projectHref(r)} className="group mt-3 block">
         <h3 className="text-[0.9375rem] font-semibold"><span className="link-draw">{r.title}</span></h3>
         {r.sample && <p className="t-caption">Sample Project</p>}
+      </Link>
+    </article>
+  );
+}
+
+function FilmTile({ project: p, label }: { project: Project; label?: string }) {
+  const sizes = "(min-width:768px) 50vw, 100vw";
+  return (
+    <article>
+      {isEmbedded(p.video) ? (
+        <EmbedPlayer video={p.video!} title={p.title} mode="auto" posterSizes={sizes} />
+      ) : (
+        <VideoPlayer video={p.video!} title={p.title} mode="auto" posterSizes={sizes} />
+      )}
+      <Link href={projectHref(p)} className="group mt-3 block">
+        {label && <p className="t-eyebrow text-accent-text">{label}</p>}
+        <h3 className="mt-1 text-[1.0625rem] font-semibold"><span className="link-draw">{p.title}</span></h3>
+        <p className="mt-1 text-[0.9375rem] text-ink-2">{p.summary}</p>
       </Link>
     </article>
   );

@@ -4,7 +4,7 @@ import type { ProjectInput } from "../../schema";
  * Real work, published at https://www.youtube.com/shorts/TkUcCjxhWd0
  * Credits and permission confirmed by the owner (18 Dec 2026) — see docs/permissions-log.md.
  */
-const cover = { src: "/images/visual-editing/traditional-bridal-look.webp", alt: "A model in a red and gold Bengali bridal sari with a silver crown, posed against a deep red curtain.", w: 1080, h: 1920, focal: "50% 50%" };
+const cover = { src: "/images/visual-editing/traditional-bridal-look.webp", alt: "Cover “Traditional Look — model reel”: a model in a red and gold Bengali bridal sari with a silver crown.", w: 405, h: 720, focal: "50% 50%" };
 
 const project: ProjectInput = {
   slug: "traditional-bridal-look",
@@ -12,8 +12,7 @@ const project: ProjectInput = {
   summary: "A fashion model reel in a traditional Bengali bridal look, graded in deep reds and gold, for Velora Visuals.",
   discipline: "visual-editing",
   category: "reels",
-  featured: true,
-  order: 2,
+  order: 10,
   role: "Edit (with the Velora Visuals team)",
   cover,
   video: {

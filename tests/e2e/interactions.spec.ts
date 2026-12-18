@@ -103,26 +103,31 @@ test.describe("contact form", () => {
   });
 });
 
-test("video: a muted YouTube preview starts on the homepage, nothing loads with reduced motion", async ({ browser }) => {
+test("video: one muted preview plays on the homepage, nothing plays with reduced motion", async ({ browser }) => {
+  // Self-hosted trailers and YouTube previews share one manager: at most one plays, always muted.
+  const active = (pg: import("@playwright/test").Page) =>
+    pg.evaluate(() => {
+      const vids = [...document.querySelectorAll("video")].filter((v) => !v.paused);
+      const yt = [...document.querySelectorAll('iframe[src*="youtube-nocookie.com"]')] as HTMLIFrameElement[];
+      return { count: vids.length + yt.length, muted: vids.every((v) => v.muted) && yt.every((f) => f.src.includes("mute=1")) };
+    });
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await page.goto("/");
-  // No third-party player before the visitor reaches the videos
   await expect(page.locator('iframe[src*="youtube-nocookie.com"]')).toHaveCount(0);
-  const play = page.getByRole("button", { name: /with sound \(loads YouTube\)/ }).first();
-  await play.scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name: /with sound \(loads YouTube\)/ }).first().scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 300);
-  const frames = page.locator('iframe[src*="youtube-nocookie.com"]');
-  await expect(frames).toHaveCount(1, { timeout: 10_000 }); // one at a time
-  await expect(frames.first()).toHaveAttribute("src", /mute=1/);
+  await expect.poll(async () => (await active(page)).count, { timeout: 10_000 }).toBe(1);
+  expect((await active(page)).muted).toBe(true);
   await ctx.close();
 
   const reduced = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
   const p2 = await reduced.newPage();
   await p2.goto("/");
   await p2.getByRole("button", { name: /with sound \(loads YouTube\)/ }).first().scrollIntoViewIfNeeded();
+  await p2.mouse.wheel(0, 300);
   await p2.waitForTimeout(1500);
-  await expect(p2.locator("iframe")).toHaveCount(0);
+  expect((await active(p2)).count).toBe(0);
   await reduced.close();
 });
 

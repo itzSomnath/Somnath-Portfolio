@@ -12,7 +12,7 @@ const project: ProjectInput = {
   summary: "A moody fashion model reel with a confident, unfiltered style, made for Velora Visuals.",
   discipline: "visual-editing",
   category: "reels",
-  order: 8,
+  order: 12,
   role: "Edit (with the Velora Visuals team)",
   cover,
   video: {

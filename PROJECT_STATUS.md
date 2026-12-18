@@ -78,3 +78,12 @@ going public), which need your approval and accounts.
 - New `components/media/EmbedPlayer.tsx`: poster first; the shared VideoManager mounts a muted, looping youtube-nocookie preview only for the one video ≥ 60 % in view and removes it when another takes over; tap for sound. Reduced motion / Save-Data / 2G–3G get the poster only. Instagram tiles link out (posters self-hosted).
 - Home Selected work: the Vijay & Saniya pre-wedding film, plus the Traditional Bridal Look and Maternity reels, picked for storyline and colour from covers, frames and captions (the videos themselves were not watched).
 - Checks: tsc, eslint, vitest 37/37, Playwright 67 passed / 3 skipped (homepage video test rewritten for YouTube), build 123 pages, both CVs 1 page.
+
+### 2026-12-18 (later) — Trailers and spiritual priority
+
+- The 8 Instagram videos now play in place as 10-second muted trailers (5 × 2 s cuts across each video, H.264, 0.5–1.1 MB each, `public/videos/visual-editing/`); they load only near the viewport, one at a time, and the full video stays on Instagram. ffmpeg installed via Homebrew for this.
+- Five of the Instagram posts are horizontal films: shown 16:9 with posters made from the Instagram cover over a blurred copy of itself.
+- The Maternity and Traditional Bridal covers now use the owner's own YouTube thumbnails (centre of maxresdefault), not YouTube's auto frame.
+- New "Spiritual" category. Home: Vijay & Saniya film + Keshav × Ankana and Agomoni reels, then 4 spiritual film trailers. Visual Editing page: featured film, "Films & trailers" (spiritual first), then reels.
+- Permissions log lists the granting company/person only.
+- Homepage video e2e test now checks "one muted preview at a time" for any player type. Playwright 69 passed / 3 skipped.

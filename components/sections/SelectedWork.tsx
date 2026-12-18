@@ -12,9 +12,9 @@ import { EditText } from "@/components/ui/EditText";
 
 /**
  * Selected work: coding projects lead (engineering student first) — five hand-picked
- * projects with large covers (SHOWCASE) — then one wide cinematic piece
- * (plays muted when visible), two tall reels (hover/tap only, so one stream at a
- * time) and two photographs at different crops.
+ * projects with large covers (SHOWCASE) — then the pre-wedding film, two tall reels,
+ * a row of spiritual film trailers (all muted, only the one nearest the centre plays)
+ * and two photographs at different crops.
  */
 /** Coding projects shown on the home page, in order: one large, one tall, then three. */
 const SHOWCASE = ["velora-visuals", "flower-generative-art", "falling-sand", "calculator", "cardioid-visualization"];
@@ -27,6 +27,9 @@ export function SelectedWork() {
     .filter((p) => p.discipline === "visual-editing" && p.video?.aspect === "9:16" && (p.video.src || p.video.youtubeId))
     .sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
     .slice(0, 2);
+  const spiritual = all
+    .filter((p) => p.discipline === "visual-editing" && p.category === "spiritual" && p.featured && p !== cinematic && p.video?.aspect === "16:9" && (p.video.src || p.video.youtubeId))
+    .slice(0, 4);
   const photos = all.filter((p) => p.discipline === "photography" && p.featured).slice(0, 2);
   const coding = all.filter((p) => p.discipline === "coding" && !p.sample);
   // Hand-picked showcase (most visual first); falls back to featured projects if a slug is missing.
@@ -121,15 +124,35 @@ export function SelectedWork() {
                   {isEmbedded(r.video) ? (
                     <EmbedPlayer video={r.video!} title={r.title} mode="auto" posterSizes="(min-width:1024px) 200px, 50vw" />
                   ) : (
-                    <VideoPlayer video={r.video!} title={r.title} mode="hover" variant="reel" posterSizes="(min-width:1024px) 200px, 50vw" />
+                    <VideoPlayer video={r.video!} title={r.title} mode="auto" variant="reel" posterSizes="(min-width:1024px) 200px, 50vw" />
                   )}
                   <Link href={projectHref(r)} className="group mt-3 block">
-                    <p className="t-eyebrow text-ink-2">Reel</p>
+                    <p className="t-eyebrow text-ink-2">{r.category === "spiritual" ? "Spiritual" : "Reel"}</p>
                     <h3 className="mt-1 text-[0.9375rem] font-semibold"><span className="link-draw">{r.title}</span></h3>
                   </Link>
                 </article>
               ))}
             </div>
+
+            {spiritual.length > 0 && (
+              <div className="lg:col-span-12" data-reveal>
+                <p className="t-eyebrow text-accent-text">{meta("visual-editing")} · Spiritual films</p>
+                <ul className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                  {spiritual.map((p) => (
+                    <li key={p.slug}>
+                      {isEmbedded(p.video) ? (
+                        <EmbedPlayer video={p.video!} title={p.title} mode="auto" posterSizes="(min-width:1024px) 320px, (min-width:640px) 50vw, 100vw" />
+                      ) : (
+                        <VideoPlayer video={p.video!} title={p.title} mode="auto" posterSizes="(min-width:1024px) 320px, (min-width:640px) 50vw, 100vw" />
+                      )}
+                      <Link href={projectHref(p)} className="group mt-3 block">
+                        <h3 className="text-[0.9375rem] font-semibold"><span className="link-draw">{p.title}</span></h3>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {photos[0] && (
               <Link href={projectHref(photos[0])} className="group lg:col-span-7" data-reveal>
