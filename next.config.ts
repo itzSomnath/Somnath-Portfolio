@@ -81,6 +81,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The site moved from somnathlow.vercel.app to hellosomnath.vercel.app (18 Dec 2026):
+      // every old link, any path, lands on the same page at the new address.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "somnathlow.vercel.app" }],
+        destination: "https://hellosomnath.vercel.app/:path*",
+        permanent: true,
+      },
       // Stable short link for "the CV" — points at the creative version by default.
       { source: "/cv/somnath-cv.pdf", destination: "/cv/somnath-cv-creative.pdf", permanent: false },
       { source: "/cv", destination: "/resume", permanent: false },

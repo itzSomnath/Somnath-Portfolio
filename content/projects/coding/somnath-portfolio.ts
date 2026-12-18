@@ -3,7 +3,7 @@ import type { ProjectInput } from "../../schema";
 /**
  * A real project: this website. Facts here come from the brief — built with
  * Next.js, TypeScript and Tailwind CSS through AI-assisted development.
- * Cover: a screenshot of the live homepage (somnathlow.vercel.app).
+ * Cover: a screenshot of the live homepage (hellosomnath.vercel.app).
  */
 const cover = {
   src: "/images/coding/somnath-portfolio-cover.webp",
@@ -28,7 +28,7 @@ const project: ProjectInput = {
   cover,
   preview: { kind: "screenshot", image: cover },
   links: [
-    { label: "Live site", href: "https://somnathlow.vercel.app", kind: "demo" },
+    { label: "Live site", href: "https://hellosomnath.vercel.app", kind: "demo" },
     { label: "Source on GitHub", href: "https://github.com/itzSomnath/Somnath-Portfolio", kind: "repo" },
   ],
   caseStudy: {
@@ -56,7 +56,7 @@ const project: ProjectInput = {
       "Responsive, performance, SEO and accessibility passes",
     ],
     // Add what you learned building it after the first sentence.
-    result: "Launched on 17 December 2026 at somnathlow.vercel.app, with a working contact form and CVs generated from the same content as the site.",
+    result: "Launched on 17 December 2026 at hellosomnath.vercel.app, with a working contact form and CVs generated from the same content as the site.",
   },
 };
 export default project;
