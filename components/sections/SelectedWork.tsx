@@ -12,6 +12,7 @@ import { FullVideoLink } from "@/components/media/FullVideoLink";
 import { isEmbedded } from "@/lib/video";
 import { VideoManagerProvider } from "@/hooks/VideoManager";
 import { EditText } from "@/components/ui/EditText";
+import { Collaborators } from "@/components/sections/Collaborators";
 
 /**
  * Selected work, told as one chapter per discipline. Every chapter opens the same way
@@ -160,6 +161,8 @@ export function SelectedWork() {
             ) : null,
           )}
         </div>
+
+        <Collaborators className="mt-20 lg:mt-28" />
       </Container>
     </section>
   );

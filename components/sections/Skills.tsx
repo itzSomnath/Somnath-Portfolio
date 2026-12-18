@@ -16,8 +16,14 @@ export function Skills() {
             <ul className="divide-y divide-line">
               {g.items.map((s) => (
                 <li key={s.name} className="py-4">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="font-semibold"><EditText text={s.name} /></span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="flex items-center gap-3 font-semibold">
+                      {s.logo && (
+                        // eslint-disable-next-line @next/next/no-img-element -- tiny static logo
+                        <img src={s.logo} alt="" width={28} height={28} className="size-7 shrink-0 rounded-[0.4rem] object-contain" />
+                      )}
+                      <EditText text={s.name} />
+                    </span>
                     {s.level && <span className="t-eyebrow text-accent-text">{s.level}</span>}
                   </div>
                   {s.note && <p className="mt-1 text-[0.875rem] text-ink-2"><EditText text={s.note} /></p>}

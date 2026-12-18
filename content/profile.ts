@@ -32,6 +32,8 @@ export type Skill = {
   /** Leave undefined unless you can back it with real work */
   level?: SkillLevel;
   note?: string;
+  /** Square logo under /public, shown beside the name */
+  logo?: string;
   evidence: { label: string; href: string }[];
 };
 
@@ -163,9 +165,9 @@ export const skills: { group: string; items: Skill[] }[] = stripEdits([
   {
     group: "Software & tools",
     items: [
-      { name: "Video editing software [EDIT: confirm — e.g. DaVinci Resolve]", evidence: [{ label: "Visual Edit work", href: "/work/visual-editing" }] },
-      { name: "Other editing tools [EDIT]", evidence: [{ label: "Visual Edit work", href: "/work/visual-editing" }] },
-      { name: "Photo-editing software [EDIT]", evidence: [{ label: "Photo Edit work", href: "/work/photo-editing" }] },
+      { name: "DaVinci Resolve", level: "Professional", note: "Editing, colour grading and sound for films and reels.", logo: "/images/logos/davinci-resolve.svg", evidence: [{ label: "Visual Edit work", href: "/work/visual-editing" }] },
+      { name: "Adobe Photoshop", level: "Professional", note: "Retouching, compositing and finishing photographs.", logo: "/images/logos/photoshop.svg", evidence: [{ label: "Photo Edit work", href: "/work/photo-editing" }, { label: "Photography", href: "/work/photography" }] },
+      { name: "Adobe Lightroom", level: "Professional", note: "Colour grading and black-and-white edits for photo series.", logo: "/images/logos/lightroom.svg", evidence: [{ label: "Photo Edit work", href: "/work/photo-editing" }, { label: "Photography", href: "/work/photography" }] },
       { name: "Editors & environments [EDIT]", evidence: [{ label: "This portfolio website", href: "/work/coding/somnath-portfolio" }] },
       { name: "Version control [EDIT]", evidence: [{ label: "This portfolio website", href: "/work/coding/somnath-portfolio" }] },
     ],

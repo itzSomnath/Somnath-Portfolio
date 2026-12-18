@@ -5,6 +5,7 @@ import { Filterable, FilterItem } from "@/components/ui/Filters";
 import { ProjectCard } from "@/components/project/ProjectCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Primitives";
+import { Collaborators } from "@/components/sections/Collaborators";
 
 export const metadata = pageMetadata({
   title: "Work — Coding Projects, Video Editing & Photography",
@@ -55,6 +56,7 @@ export default function WorkPage() {
             );
           })}
         </Filterable>
+        <Collaborators className="mt-20" />
       </div>
     </>
   );
