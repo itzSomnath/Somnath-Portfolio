@@ -79,6 +79,24 @@ function Preview({ project: p, eager }: { project: Project; eager: boolean }) {
     <VideoPlayer video={v} title={p.title} mode="auto" variant={tall ? "reel" : "featured"} posterSizes={sizes} eagerPoster={eager} />
   ) : null;
 
+  if (!player && tall && v?.externalUrl) {
+    // A vertical video that cannot play here (e.g. the owner's YouTube blocks embedding):
+    // show the whole 9:16 cover on a blurred frame and link straight to the video.
+    return (
+      <a href={v.externalUrl} target="_blank" rel="noopener noreferrer" className="group relative flex aspect-[16/10] justify-center self-start overflow-hidden border border-line bg-[#141311]">
+        <span className="sr-only">{`${p.title} — ${v.externalLabel ?? "watch the video"} (opens in a new tab)`}</span>
+        <div aria-hidden="true" className="absolute inset-0 scale-110 opacity-40 blur-2xl">
+          <ResponsiveImage media={p.cover} sizes="200px" fill decorative />
+        </div>
+        <div className="relative h-full" style={{ aspectRatio: "9 / 16" }}>
+          <ResponsiveImage media={p.cover} sizes={sizes} fill decorative preload={eager} />
+          <span aria-hidden="true" className="absolute inset-x-2 bottom-3 whitespace-nowrap rounded-control bg-ink/80 px-2 py-2 text-center text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-white transition-colors group-hover:bg-ink">
+            {v.youtubeId || v.externalUrl?.includes("youtube.com") ? "YouTube" : "Watch"} ↗
+          </span>
+        </div>
+      </a>
+    );
+  }
   if (!player) {
     return (
       <Link href={projectHref(p)} tabIndex={-1} aria-hidden="true" className="relative block aspect-[16/10] overflow-hidden border border-line bg-bg-alt">
@@ -102,7 +120,7 @@ function facts(p: Project) {
   const v = p.video;
   const out: string[] = [];
   if (v?.aspect) out.push(v.aspect === "9:16" ? "Vertical" : "Horizontal");
-  if (v?.youtubeId && v.durationSec) out.push(formatTime(v.durationSec));
+  if (v?.durationSec && !v.instagramId) out.push(formatTime(v.durationSec));
   if (v?.src && v.instagramId) out.push("10 s trailer");
   if (p.date) out.push(p.date.slice(0, 4));
   else if (v?.uploadDate) out.push(v.uploadDate.slice(0, 4));

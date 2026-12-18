@@ -15,8 +15,9 @@ const project: ProjectInput = {
   order: 11,
   role: "Edit (with the Success Moment team)",
   cover,
+  // No youtubeId: YouTube refuses to play this Short on other sites ("Video unavailable"
+  // inside the embed, checked 18 Dec 2026), so the site shows the cover and links out instead.
   video: {
-    youtubeId: "NwqR0G7lnpA",
     poster: cover,
     aspect: "9:16",
     durationSec: 69,
