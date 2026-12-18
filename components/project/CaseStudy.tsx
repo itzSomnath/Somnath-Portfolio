@@ -79,7 +79,15 @@ export function CaseStudy({ project: p }: { project: Project }) {
               {p.credits.map((c) => (
                 <div key={c.name + c.role}>
                   <dt className="text-[0.8125rem] text-ink-2">{c.role}</dt>
-                  <dd className="font-semibold">{c.name}</dd>
+                  <dd className="font-semibold">
+                    {c.href ? (
+                      <a href={c.href} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/50 underline-offset-4 hover:decoration-accent">
+                        {c.name} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      c.name
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -280,7 +288,7 @@ function StandardBody({ project: p }: { project: Project }) {
       {!!stills?.length && (
         <section aria-labelledby="gallery" className="section bg-surface">
           <Container>
-            <h2 id="gallery" className="t-h2">{p.discipline === "photography" ? "The series" : "Stills"}</h2>
+            <h2 id="gallery" className="t-h2">{p.discipline === "photography" ? "The series" : p.category === "photo-editing" ? "The photos" : "Stills"}</h2>
             <span className="gold-rule mb-10 mt-5" aria-hidden="true" />
             <Gallery images={stills} title={p.title} syncHash={p.discipline === "photography"} />
           </Container>

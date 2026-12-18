@@ -104,6 +104,7 @@ function facts(p: Project) {
   if (v?.aspect) out.push(v.aspect === "9:16" ? "Vertical" : "Horizontal");
   if (v?.youtubeId && v.durationSec) out.push(formatTime(v.durationSec));
   if (v?.src && v.instagramId) out.push("10 s trailer");
+  if (!v && p.images?.length) out.push(`${p.images.length} photos`);
   if (p.date) out.push(p.date.slice(0, 4));
   else if (v?.uploadDate) out.push(v.uploadDate.slice(0, 4));
   return out;

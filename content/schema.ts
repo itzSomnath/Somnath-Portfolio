@@ -113,7 +113,7 @@ export const ProjectSchema = z.object({
   software: z.array(z.string()).optional(),
   stack: z.array(z.string()).optional(),
   links: z.array(LinkSchema).optional(),
-  credits: z.array(z.object({ name: z.string(), role: z.string() })).optional(),
+  credits: z.array(z.object({ name: z.string(), role: z.string(), /** e.g. the person's Instagram */ href: z.string().url().optional() })).optional(),
   caseStudy: CaseStudySchema.optional(),
   /** Photography series details */
   location: z.string().optional(),

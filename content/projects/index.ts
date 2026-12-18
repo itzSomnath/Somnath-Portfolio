@@ -4,6 +4,10 @@ import type { ProjectInput } from "../schema";
 import visual_editing_vijay_saniya_pre_wedding from "./visual-editing/vijay-saniya-pre-wedding";
 import visual_editing_durga_puja_grand_opening from "./visual-editing/durga-puja-grand-opening";
 import visual_editing_cyber_crime_podcast from "./visual-editing/cyber-crime-podcast";
+import visual_editing_photo_ayodhya from "./visual-editing/photo-ayodhya";
+import visual_editing_photo_rash_purnima from "./visual-editing/photo-rash-purnima";
+import visual_editing_photo_kolkata_nights from "./visual-editing/photo-kolkata-nights";
+import visual_editing_photo_durga_puja from "./visual-editing/photo-durga-puja";
 import visual_editing_traditional_bridal_look from "./visual-editing/traditional-bridal-look";
 import visual_editing_maternity_reel from "./visual-editing/maternity-reel";
 import visual_editing_bold_and_unfiltered from "./visual-editing/bold-and-unfiltered";
@@ -52,6 +56,10 @@ export const projectInputs: ProjectInput[] = [
   visual_editing_vijay_saniya_pre_wedding,
   visual_editing_durga_puja_grand_opening,
   visual_editing_cyber_crime_podcast,
+  visual_editing_photo_ayodhya,
+  visual_editing_photo_rash_purnima,
+  visual_editing_photo_kolkata_nights,
+  visual_editing_photo_durga_puja,
   visual_editing_traditional_bridal_look,
   visual_editing_maternity_reel,
   visual_editing_bold_and_unfiltered,

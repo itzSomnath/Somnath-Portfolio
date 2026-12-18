@@ -21,5 +21,9 @@ Nothing in `content/projects/` should go live without a row in this table.
 | 2026-12-18 | damodar-maas-devotion (video) | Gopal Das | web | as credited on the project page | Deities, a devotee | owner's word in chat, 18 Dec 2026 | granted |
 | 2026-12-18 | two-stories (video) | Gopal Das | web | as credited on the project page | Faces (festival visitors, a child) | owner's word in chat, 18 Dec 2026 | granted |
 | 2026-12-18 | agomoni (video) | Somnath Low (own work) | web | as credited on the project page | Clay idol, no faces | owner's word in chat, 18 Dec 2026 | granted |
+| 2026-12-18 | photo-durga-puja (31 photos) | Gopal Das | web | as credited on the project page | Faces (artisans, local residents, a stage singer) | owner's word in chat, 18 Dec 2026 | granted |
+| 2026-12-18 | photo-kolkata-nights (17 photos) | Gopal Das | web | as credited on the project page | Faces (priests, tea sellers, a sadhu, passers-by) | owner's word in chat, 18 Dec 2026 | granted |
+| 2026-12-18 | photo-rash-purnima (9 photos) | Somnath Low (editing) — photographer not stated | web | as credited on the project page | Deities, a priest | owner's word in chat, 18 Dec 2026 | granted — confirm photographer / temple |
+| 2026-12-18 | photo-ayodhya (2 photos) | Somnath Low (editing) — photographer not stated | web | as credited on the project page | Deities, a monk speaking | owner's word in chat, 18 Dec 2026 | granted — confirm photographer |
 
 Also confirm the exact wording of your role with the organisation (currently: *Photographer & Video Editor — ISKCON Durgapur*).

@@ -92,3 +92,12 @@ going public), which need your approval and accounts.
 
 - Discipline title/short title is now "Edit" (nav, Work hub, home, breadcrumbs, CV); the URL stays `/work/visual-editing` so existing links keep working. The home card artwork still has "Visual Editing" drawn into the image itself.
 - The Edit page now uses the Coding page's card list: preview left (16:10; vertical reels centred on a blurred cover), category · format · year, title, summary, credit chips, full-video link and "Credits & details". One muted preview plays at a time.
+
+## 2026-12-18 — Edited photo series on the Edit page
+
+- Four new **Photo editing** projects on `/work/visual-editing`, picked from the owner's `Passion/Edit` folders (59 frames, resized to 2560 px webp, metadata stripped):
+  - **Durga Puja — From Clay to Pandal** (31) and **Kolkata — Ghats, Lanes and Lights** (17) — both from the *Durgapuja* folder; credit "Photo click by Gopal Das" (links to instagram.com/yourr.gopal_) and "Edited by Somnath".
+  - **Rash Purnima — Radha Krishna in Silver** (9) and **Ayodhya — Darshan** (2) — edited by Somnath; photographer not stated (to confirm).
+- Every photo has its own caption and alt text written from what is visible. Dates come from the camera metadata.
+- Credits can now carry a link (`credits[].href`); the case study shows the gallery as "The photos"; the Edit list shows "N photos".
+- Permissions log updated.
