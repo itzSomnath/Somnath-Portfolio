@@ -57,9 +57,9 @@ export function CaseStudy({ project: p }: { project: Project }) {
           <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line pt-6 sm:grid-cols-4">
             <MetaItem label="Role" value={p.role} />
             <MetaItem label="Date" value={p.date ? formatDate(p.date) : undefined} />
-            {p.discipline === "photography" && <MetaItem label="Location" value={p.location} />}
-            {p.discipline === "photography" && <MetaItem label="Camera & lens" value={p.camera} />}
-            {p.discipline === "photography" && <MetaItem label="Images" value={p.images?.length ? String(p.images.length) : undefined} />}
+            {isPhoto(p) && <MetaItem label="Location" value={p.location} />}
+            {isPhoto(p) && <MetaItem label="Camera & lens" value={p.camera} />}
+            {isPhoto(p) && <MetaItem label="Images" value={p.images?.length ? String(p.images.length) : undefined} />}
             {p.discipline === "visual-editing" && <MetaItem label="Software" value={p.software?.join(", ")} />}
           </dl>
         </Container>
@@ -159,7 +159,7 @@ function LeadMedia({ project: p }: { project: Project }) {
       </section>
     );
   }
-  const lead = p.discipline === "photography" ? p.images?.[0] ?? p.cover : p.cover;
+  const lead = isPhoto(p) ? p.images?.[0] ?? p.cover : p.cover;
   return (
     <section aria-label="Lead image" className="pb-6">
       <Container>
@@ -288,9 +288,9 @@ function StandardBody({ project: p }: { project: Project }) {
       {!!stills?.length && (
         <section aria-labelledby="gallery" className="section bg-surface">
           <Container>
-            <h2 id="gallery" className="t-h2">{p.discipline === "photography" ? "The series" : p.category === "photo-editing" ? "The photos" : "Stills"}</h2>
+            <h2 id="gallery" className="t-h2">{isPhoto(p) ? "The series" : "Stills"}</h2>
             <span className="gold-rule mb-10 mt-5" aria-hidden="true" />
-            <Gallery images={stills} title={p.title} syncHash={p.discipline === "photography"} />
+            <Gallery images={stills} title={p.title} syncHash={isPhoto(p)} />
           </Container>
         </section>
       )}
@@ -314,4 +314,8 @@ function GithubFacts({ repo }: { repo?: string }) {
       )}
     </dl>
   );
+}
+
+function isPhoto(p: Project) {
+  return p.discipline === "photography" || p.discipline === "photo-editing";
 }

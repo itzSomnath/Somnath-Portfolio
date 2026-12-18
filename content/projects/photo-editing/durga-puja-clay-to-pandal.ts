@@ -5,11 +5,11 @@ import type { ProjectInput } from "../../schema";
  * Captions describe only what is visible. Date: camera capture date. See docs/permissions-log.md.
  */
 const project: ProjectInput = {
-  slug: "photo-durga-puja",
+  slug: "durga-puja-clay-to-pandal",
   title: "Durga Puja — From Clay to Pandal",
   summary: "From the idol-makers' lanes to the lit pandals: a Durga Puja photo series, shot by Gopal Das and edited by me.",
-  discipline: "visual-editing",
-  category: "photo-editing",
+  discipline: "photo-editing",
+  category: "festivals",
   date: "2026-10-15",
   featured: false,
   order: 15,

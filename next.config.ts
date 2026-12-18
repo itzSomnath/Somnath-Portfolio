@@ -84,6 +84,11 @@ const nextConfig: NextConfig = {
       // Stable short link for "the CV" — points at the creative version by default.
       { source: "/cv/somnath-cv.pdf", destination: "/cv/somnath-cv-creative.pdf", permanent: false },
       { source: "/cv", destination: "/resume", permanent: false },
+      // Photo series moved out of Visual Edit into their own sections (18 Dec 2026).
+      { source: "/work/visual-editing/photo-durga-puja", destination: "/work/photo-editing/durga-puja-clay-to-pandal", permanent: true },
+      { source: "/work/visual-editing/photo-kolkata-nights", destination: "/work/photo-editing/kolkata-ghats-lanes-lights", permanent: true },
+      { source: "/work/visual-editing/photo-rash-purnima", destination: "/work/photography/rash-purnima", permanent: true },
+      { source: "/work/visual-editing/photo-ayodhya", destination: "/work/photography/ayodhya-darshan", permanent: true },
     ];
   },
 };

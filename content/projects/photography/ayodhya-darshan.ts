@@ -5,16 +5,17 @@ import type { ProjectInput } from "../../schema";
  * Captions describe only what is visible. Date: camera capture date. See docs/permissions-log.md.
  */
 const project: ProjectInput = {
-  slug: "photo-ayodhya",
+  slug: "ayodhya-darshan",
   title: "Ayodhya — Darshan",
   summary: "Two frames from Ayodhya: a monk mid-lecture and Radha Krishna in orange among banana leaves, shot and edited by me.",
-  discipline: "visual-editing",
-  category: "photo-editing",
+  discipline: "photography",
+  category: "devotional",
   personal: true,
   date: "2026-11-14",
-  featured: false,
+  featured: true,
   order: 18,
   role: "Photography and editing",
+  camera: "Nikon D3500",
   cover: { src: "/images/visual-editing/photo-ayodhya/02.webp", alt: "Radha and Krishna deities in orange and pink with garlands before banana leaves.", w: 1777, h: 2048, focal: "50% 30%" },
   images: [
     { src: "/images/visual-editing/photo-ayodhya/01.webp", alt: "An elderly monk in saffron speaks into a microphone, with garlanded deities behind him.", caption: "A monk in saffron, mid-lecture, before the garlanded altar.", w: 1365, h: 2048 },

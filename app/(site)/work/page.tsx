@@ -8,7 +8,7 @@ import { Eyebrow } from "@/components/ui/Primitives";
 
 export const metadata = pageMetadata({
   title: "Work — Coding Projects, Video Editing & Photography",
-  description: "Selected projects across three disciplines: coding projects, video editing and photography.",
+  description: "Selected projects across four disciplines: coding projects, video editing, photo editing and photography.",
   path: "/work",
 });
 
@@ -19,7 +19,7 @@ export default function WorkPage() {
   return (
     <>
       <header className="container-site pb-10 pt-12 sm:pt-16">
-        <Eyebrow>All projects · three disciplines</Eyebrow>
+        <Eyebrow>All projects · four disciplines</Eyebrow>
         <h1 className="t-h1 mt-4">Work</h1>
         <span className="gold-rule mt-6" aria-hidden="true" />
         <p className="t-lede mt-6 text-ink-2">

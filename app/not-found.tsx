@@ -7,7 +7,7 @@ import { buttonClass } from "@/components/ui/Button";
 
 export const metadata = { title: "Page not found", robots: { index: false } };
 
-/** Custom 404 (Part 16 #13): cream page, wordmark, search-free links to the three disciplines. */
+/** Custom 404 (Part 16 #13): cream page, wordmark, search-free links to the four disciplines. */
 export default function NotFound() {
   return (
     <>
@@ -20,8 +20,8 @@ export default function NotFound() {
             This page isn’t here — <em className="font-medium">the work is.</em>
           </h1>
           <span className="gold-rule mt-6" aria-hidden="true" />
-          <p className="t-lede mt-6 text-ink-2">The link may be old or mistyped. Pick up the journey from one of the three disciplines:</p>
-          <ul className="mt-10 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-3">
+          <p className="t-lede mt-6 text-ink-2">The link may be old or mistyped. Pick up the journey from one of the four disciplines:</p>
+          <ul className="mt-10 grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
             {disciplines.map((d) => (
               <li key={d.id} className="bg-surface">
                 <Link href={`/work/${d.id}`} className="group flex min-h-24 items-baseline gap-4 p-6 hover:bg-bg-alt">

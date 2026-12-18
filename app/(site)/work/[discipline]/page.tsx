@@ -26,6 +26,7 @@ export default async function DisciplinePage({ params }: PageProps<"/work/[disci
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Work", path: "/work" }, { name: d.title, path: `/work/${d.id}` }])} />
       {d.id === "visual-editing" && <VisualEditingPortfolio />}
+      {d.id === "photo-editing" && <PhotographyPortfolio discipline="photo-editing" />}
       {d.id === "photography" && <PhotographyPortfolio />}
       {d.id === "coding" && <CodingPortfolio />}
     </>

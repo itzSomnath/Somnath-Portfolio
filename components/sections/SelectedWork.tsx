@@ -169,7 +169,7 @@ export function SelectedWork() {
             {photos[1] && (
               <Link href={projectHref(photos[1])} className="group lg:col-span-5" data-reveal style={{ "--reveal-delay": "80ms" } as React.CSSProperties}>
                 <div className="relative aspect-[4/5] overflow-hidden bg-bg-alt">
-                  <ResponsiveImage media={photos[1].images?.[0] ?? photos[1].cover} sizes="(min-width:1024px) 520px, 100vw" fill decorative className="transition-transform duration-[450ms] group-hover:scale-[1.03]" />
+                  <ResponsiveImage media={photos[1].cover.h > photos[1].cover.w ? photos[1].cover : photos[1].images?.[0] ?? photos[1].cover} sizes="(min-width:1024px) 520px, 100vw" fill decorative className="transition-transform duration-[450ms] group-hover:scale-[1.03]" />
                 </div>
                 <p className="t-eyebrow mt-4 text-accent-text">{meta("photography")}</p>
                 <h3 className="t-h3 mt-2"><span className="link-draw">{photos[1].title}</span></h3>

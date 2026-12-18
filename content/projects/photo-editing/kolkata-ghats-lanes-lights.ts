@@ -5,11 +5,11 @@ import type { ProjectInput } from "../../schema";
  * Captions describe only what is visible. Date: camera capture date. See docs/permissions-log.md.
  */
 const project: ProjectInput = {
-  slug: "photo-kolkata-nights",
+  slug: "kolkata-ghats-lanes-lights",
   title: "Kolkata — Ghats, Lanes and Lights",
   summary: "Aarti on the ghat, tea stalls, old mansions and festival lights: the city around Durga Puja, shot by Gopal Das and edited by me.",
-  discipline: "visual-editing",
-  category: "photo-editing",
+  discipline: "photo-editing",
+  category: "street",
   date: "2026-10-07",
   featured: false,
   order: 16,

@@ -21,7 +21,7 @@ export function personSchema() {
     jobTitle: ["Photographer", "Video Editor"],
     worksFor: { "@type": "Organization", name: "ISKCON Durgapur" },
     address: { "@type": "PostalAddress", addressLocality: "Durgapur", addressRegion: "West Bengal", addressCountry: "IN" },
-    knowsAbout: ["Engineering", "Software development", "Video editing", "Photography"],
+    knowsAbout: ["Engineering", "Software development", "Video editing", "Photo editing", "Photography"],
     ...(sameAs.length ? { sameAs } : {}),
   };
 }
@@ -77,7 +77,7 @@ export function projectSchema(p: Project) {
   }
   return {
     "@context": "https://schema.org",
-    "@type": p.discipline === "photography" ? "ImageGallery" : "CreativeWork",
+    "@type": p.discipline === "photography" || p.discipline === "photo-editing" ? "ImageGallery" : "CreativeWork",
     name: p.title,
     description: summary,
     url,

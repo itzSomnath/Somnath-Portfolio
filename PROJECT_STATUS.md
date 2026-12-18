@@ -101,3 +101,12 @@ going public), which need your approval and accounts.
 - Every photo has its own caption and alt text written from what is visible. Dates come from the camera metadata.
 - Credits can now carry a link (`credits[].href`); the case study shows the gallery as "The photos"; the Edit list shows "N photos".
 - Permissions log updated.
+
+## 2026-12-18 — Four sections: Coding · Visual Edit · Photo Edit · Photography
+
+- New discipline **03 Photo Edit** (`/work/photo-editing`): photos shot by others, edited by Somnath — Durga Puja and Kolkata series (Gopal Das credited and linked).
+- **04 Photography** now holds only photos Somnath shot and edited: Rash Purnima and Ayodhya. The six sample photography projects were removed.
+- **02 Visual Edit** (was "Edit") holds video editing only; the photo-editing category was removed from it.
+- The old `/work/visual-editing/photo-*` URLs redirect (308) to the new pages.
+- Home, header, hero, 404 and Work hub now show four disciplines; Photo Edit card uses a plain Durga Puja crop until a designed card exists.
+- Skill evidence links on About that pointed at deleted sample projects now point at real work.

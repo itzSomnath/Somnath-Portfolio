@@ -4,10 +4,10 @@ import type { ProjectInput } from "../schema";
 import visual_editing_vijay_saniya_pre_wedding from "./visual-editing/vijay-saniya-pre-wedding";
 import visual_editing_durga_puja_grand_opening from "./visual-editing/durga-puja-grand-opening";
 import visual_editing_cyber_crime_podcast from "./visual-editing/cyber-crime-podcast";
-import visual_editing_photo_ayodhya from "./visual-editing/photo-ayodhya";
-import visual_editing_photo_rash_purnima from "./visual-editing/photo-rash-purnima";
-import visual_editing_photo_kolkata_nights from "./visual-editing/photo-kolkata-nights";
-import visual_editing_photo_durga_puja from "./visual-editing/photo-durga-puja";
+import photography_ayodhya_darshan from "./photography/ayodhya-darshan";
+import photography_rash_purnima from "./photography/rash-purnima";
+import photo_editing_kolkata_ghats_lanes_lights from "./photo-editing/kolkata-ghats-lanes-lights";
+import photo_editing_durga_puja_clay_to_pandal from "./photo-editing/durga-puja-clay-to-pandal";
 import visual_editing_traditional_bridal_look from "./visual-editing/traditional-bridal-look";
 import visual_editing_maternity_reel from "./visual-editing/maternity-reel";
 import visual_editing_bold_and_unfiltered from "./visual-editing/bold-and-unfiltered";
@@ -19,12 +19,6 @@ import visual_editing_rasa_utsav from "./visual-editing/rasa-utsav";
 import visual_editing_kartik_deep_daan from "./visual-editing/kartik-deep-daan";
 import visual_editing_damodara_masa from "./visual-editing/damodara-masa";
 import visual_editing_damodar_maas_devotion from "./visual-editing/damodar-maas-devotion";
-import photography_sample_cinematic_frames from "./photography/sample-cinematic-frames";
-import photography_sample_documentary from "./photography/sample-documentary";
-import photography_sample_event_story from "./photography/sample-event-story";
-import photography_sample_festival_series from "./photography/sample-festival-series";
-import photography_sample_personal_work from "./photography/sample-personal-work";
-import photography_sample_portrait_series from "./photography/sample-portrait-series";
 import coding_cardioid_visualization from "./coding/cardioid-visualization";
 import coding_double_pendulum from "./coding/double-pendulum";
 import coding_falling_sand from "./coding/falling-sand";
@@ -56,10 +50,10 @@ export const projectInputs: ProjectInput[] = [
   visual_editing_vijay_saniya_pre_wedding,
   visual_editing_durga_puja_grand_opening,
   visual_editing_cyber_crime_podcast,
-  visual_editing_photo_ayodhya,
-  visual_editing_photo_rash_purnima,
-  visual_editing_photo_kolkata_nights,
-  visual_editing_photo_durga_puja,
+  photography_ayodhya_darshan,
+  photography_rash_purnima,
+  photo_editing_kolkata_ghats_lanes_lights,
+  photo_editing_durga_puja_clay_to_pandal,
   visual_editing_traditional_bridal_look,
   visual_editing_maternity_reel,
   visual_editing_bold_and_unfiltered,
@@ -71,12 +65,6 @@ export const projectInputs: ProjectInput[] = [
   visual_editing_kartik_deep_daan,
   visual_editing_damodara_masa,
   visual_editing_damodar_maas_devotion,
-  photography_sample_cinematic_frames,
-  photography_sample_documentary,
-  photography_sample_event_story,
-  photography_sample_festival_series,
-  photography_sample_personal_work,
-  photography_sample_portrait_series,
   coding_cardioid_visualization,
   coding_double_pendulum,
   coding_falling_sand,

@@ -5,16 +5,17 @@ import type { ProjectInput } from "../../schema";
  * Captions describe only what is visible. Date: camera capture date. See docs/permissions-log.md.
  */
 const project: ProjectInput = {
-  slug: "photo-rash-purnima",
+  slug: "rash-purnima",
   title: "Rash Purnima — Radha Krishna in Silver",
   summary: "The Rash Purnima darshan: Radha Krishna and the sakhis dressed in silver and white, shot and edited by me.",
-  discipline: "visual-editing",
-  category: "photo-editing",
+  discipline: "photography",
+  category: "festivals",
   personal: true,
   date: "2026-11-24",
-  featured: false,
+  featured: true,
   order: 17,
   role: "Photography and editing",
+  camera: "Nikon D7500",
   cover: { src: "/images/visual-editing/photo-rash-purnima/01.webp", alt: "Krishna in a silver crown plays the flute beside Radha in white, with sakhis and flowers, before a painted grove.", w: 2048, h: 1365, focal: "50% 40%" },
   images: [
     { src: "/images/visual-editing/photo-rash-purnima/01.webp", alt: "Krishna in a silver crown plays the flute beside Radha in white, with sakhis and flowers, before a painted grove.", caption: "Rash Purnima darshan — Radha Krishna in silver beneath a painted moonlit grove.", w: 2048, h: 1365 },

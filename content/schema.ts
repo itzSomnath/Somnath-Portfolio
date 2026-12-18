@@ -6,7 +6,7 @@ import { z } from "zod";
  * the build — not the live site. The same shape maps 1:1 into a CMS later.
  */
 
-export const DISCIPLINES = ["coding", "visual-editing", "photography"] as const;
+export const DISCIPLINES = ["coding", "visual-editing", "photo-editing", "photography"] as const;
 export type DisciplineId = (typeof DISCIPLINES)[number];
 
 /** Exact dates: '2026-12-14', or '2026-12' / '2026' when only that much is known. */

@@ -12,9 +12,9 @@ import { countBy } from "./VisualEditingPortfolio";
  * Photography (Part 08): featured series banner (21:9; 4:5 on mobile), then an
  * asymmetric editorial grid in a curated order. Captions: subject, place, year.
  */
-export function PhotographyPortfolio() {
-  const d = getDiscipline("photography")!;
-  const series = getProjectsByDiscipline("photography");
+export function PhotographyPortfolio({ discipline = "photography" }: { discipline?: "photography" | "photo-editing" }) {
+  const d = getDiscipline(discipline)!;
+  const series = getProjectsByDiscipline(discipline);
   const featured = series.find((s) => s.featured) ?? series[0];
   const images: GalleryImage[] = series.flatMap((s) => (s.images ?? []).slice(0, 6).map((im) => ({ ...im, category: s.category, series: s.title })));
   const counts = countBy(series);
@@ -39,7 +39,7 @@ export function PhotographyPortfolio() {
         <Filterable categories={d.categories} counts={counts} label="Filter photographs">
           <h2 className="sr-only">Gallery</h2>
           <div className="mt-10">
-            <Gallery images={images} title="Photography" filterable />
+            <Gallery images={images} title={d.title} filterable />
           </div>
         </Filterable>
 

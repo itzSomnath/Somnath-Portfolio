@@ -6,7 +6,7 @@ import { EditText } from "@/components/ui/EditText";
 
 /**
  * Philosophy (Part 06) on Porcelain White: the approved statement in three lines,
- * a short personal paragraph, then the three disciplines tied by one gold line
+ * a short personal paragraph, then the four disciplines tied by one gold line
  * whose nodes link to sections and draw in on scroll (reduced motion: static).
  */
 export function Philosophy() {
@@ -43,10 +43,10 @@ export function Philosophy() {
           </div>
         </div>
 
-        {/* Journey line: one 1.5px gold rule with three nodes */}
-        <nav aria-label="The three disciplines" className="relative mt-12 lg:mt-16">
+        {/* Journey line: one 1.5px gold rule with four nodes */}
+        <nav aria-label="The four disciplines" className="relative mt-12 lg:mt-16">
           <span aria-hidden="true" className="journey-line absolute left-0 right-0 top-[11px] hidden h-[1.5px] bg-accent sm:block" data-reveal="line" />
-          <ol className="grid gap-6 sm:grid-cols-3">
+          <ol className="grid gap-6 sm:grid-cols-4">
             {disciplines.map((d, i) => (
               <li key={d.id} data-reveal style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}>
                 <Link href={`#discipline-${d.id}`} className="group flex items-start gap-4 sm:flex-col">

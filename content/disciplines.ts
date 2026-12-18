@@ -49,11 +49,11 @@ export const disciplines: Discipline[] = stripEdits([
   {
     id: "visual-editing",
     number: "02",
-    title: "Edit",
-    shortTitle: "Edit",
+    title: "Visual Edit",
+    shortTitle: "Visual Edit",
     tagline: "Reels, cinematic edits and long-form stories, cut to rhythm.",
     intro:
-      "Wedding films, fashion and maternity reels, festival highlights, devotional reels, a full-length podcast and edited photo series — for studios, creators and my own stories.",
+      "Wedding films, fashion and maternity reels, festival highlights, devotional reels and a full-length podcast — edited for studios, creators and my own stories.",
     categories: [
       { id: "spiritual", label: "Spiritual" },
       { id: "reels", label: "Reels" },
@@ -62,20 +62,35 @@ export const disciplines: Discipline[] = stripEdits([
       { id: "long-form", label: "Long-form" },
       { id: "events", label: "Events & festivals" },
       { id: "experiments", label: "Experiments" },
-      { id: "photo-editing", label: "Photo editing" },
     ],
     imageLabel: "REEL FRAME",
     enquiry: "video",
   },
   {
-    id: "photography",
+    id: "photo-editing",
     number: "03",
+    title: "Photo Edit",
+    shortTitle: "Photo Edit",
+    tagline: "Festival and street photographs, finished in colour and black and white.",
+    intro:
+      "Photographs shot by other photographers and edited by me — the colour, contrast and finish of every frame. Each series credits the photographer.",
+    categories: [
+      { id: "festivals", label: "Festivals" },
+      { id: "street", label: "City & street" },
+    ],
+    imageLabel: "PHOTOGRAPH",
+    enquiry: "photo",
+  },
+  {
+    id: "photography",
+    number: "04",
     title: "Photography",
     shortTitle: "Photography",
     tagline: "Portraits, events and festivals, photographed with intent.",
     intro:
-      "Portraits, events and festivals, photographed with intent. Sample frames shown — your photographs go here.",
+      "Photographs I shot and edited myself — temple festivals, deities in darshan and the moments around them.",
     categories: [
+      { id: "devotional", label: "Devotional" },
       { id: "portraits", label: "Portraits" },
       { id: "events", label: "Events" },
       { id: "festivals", label: "Festivals" },

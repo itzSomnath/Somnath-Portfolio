@@ -38,17 +38,17 @@ test.describe("navigation", () => {
 
 test("photography filters update the hash and the visible items", async ({ page }) => {
   await page.goto("/work/photography");
-  const pill = page.getByRole("button", { name: "Portraits" });
+  const pill = page.getByRole("button", { name: "Devotional" });
   await pill.click();
   await expect(pill).toHaveAttribute("aria-pressed", "true");
-  await expect(page).toHaveURL(/#portraits$/);
+  await expect(page).toHaveURL(/#devotional$/);
   await expect(page.getByRole("status").filter({ hasText: /Showing \d+/ }).first()).toContainText(/Showing [1-9]/);
   await page.goto("/work/photography#festivals");
   await expect(page.getByRole("button", { name: "Festivals" })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("lightbox: keyboard navigation, Escape returns focus", async ({ page }) => {
-  await page.goto("/work/photography/sample-festival-series");
+  await page.goto("/work/photography/rash-purnima");
   const first = page.getByRole("button", { name: /Open photograph 1/ }).first();
   await first.scrollIntoViewIfNeeded();
   await first.click();

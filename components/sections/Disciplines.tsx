@@ -7,7 +7,7 @@ import { ResponsiveImage } from "@/components/media/ResponsiveImage";
 import { Container, Eyebrow } from "@/components/ui/Primitives";
 
 /**
- * The three disciplines as one compact section of cards — image, number, title, tagline,
+ * The four disciplines as one compact section of cards — image, number, title, tagline,
  * three featured projects and a link to the full portfolio. Coding comes first and is
  * marked as the main focus (engineering student first). Stacks to one column on phones.
  */
@@ -21,12 +21,12 @@ export function Disciplines() {
               <span aria-hidden="true" className="h-px w-8 bg-accent" /> What I do
             </Eyebrow>
             <h2 id="disciplines-title" className="t-h1 mt-5">
-              Three disciplines, <em className="font-medium">one practice.</em>
+              Four disciplines, <em className="font-medium">one practice.</em>
             </h2>
           </div>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:mt-14 lg:gap-6 xl:grid-cols-4">
           {disciplines.map((d, i) => {
             const featured = getProjectsByDiscipline(d.id)
               .slice()
@@ -39,7 +39,7 @@ export function Disciplines() {
                 id={`discipline-${d.id}`}
                 aria-labelledby={`discipline-title-${d.id}`}
                 className={`group/card flex scroll-mt-28 flex-col overflow-hidden rounded-[1rem] border bg-surface transition-[border-color,box-shadow] duration-[250ms] hover:border-taupe hover:shadow-lift ${
-                  main ? "border-accent/60 md:col-span-2 lg:col-span-1" : "border-line"
+                  main ? "border-accent/60" : "border-line"
                 }`}
                 data-reveal
                 style={{ "--reveal-delay": `${i * 90}ms` } as CSSProperties}

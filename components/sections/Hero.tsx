@@ -73,7 +73,7 @@ export function Hero() {
               {site.intro}
             </p>
 
-            <ol className="hero-in mt-8 grid max-w-[40rem] grid-cols-1 gap-x-6 gap-y-1 border-t border-line pt-5 min-[420px]:grid-cols-3" style={d(400)}>
+            <ol className="hero-in mt-8 grid max-w-[40rem] grid-cols-1 gap-x-6 gap-y-1 border-t border-line pt-5 min-[420px]:grid-cols-2 sm:grid-cols-4" style={d(400)}>
               {disciplines.map((dd) => (
                 <li key={dd.id}>
                   <Link href={`#discipline-${dd.id}`} className="group flex min-h-12 items-baseline gap-2 py-1 text-ink">
