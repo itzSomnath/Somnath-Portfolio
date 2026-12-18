@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import { cormorant, manrope } from "@/lib/fonts";
 import { seo, site } from "@/content/site";
 import "@/styles/globals.css";
@@ -50,6 +51,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="bg-bg text-ink antialiased">
         {children}
+        {/* Cookie-free visitor counts (Vercel Web Analytics) — enable in the Vercel dashboard → Analytics. Its script is served only on Vercel. */}
+        {process.env.VERCEL && <Analytics />}
         {cfToken && (
           // Cookie-free analytics (Cloudflare Web Analytics) — loads only when a token is configured.
           <Script
