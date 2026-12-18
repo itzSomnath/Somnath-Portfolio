@@ -174,16 +174,41 @@ export default function AboutPage() {
           <Collaborators className="mt-14" title="Creative collaborations" exclude={["ISKCON Durgapur"]} />
           <p className="mt-6 max-w-2xl text-ink-2" data-reveal>{about.collaborationNote}</p>
           {education.length > 0 && (
-            <div className="mt-14">
-              <h3 className="t-eyebrow border-b border-line pb-3 text-accent-text">Education</h3>
-              <ul className="divide-y divide-line">
-                {education.map((e) => (
-                  <li key={e.id} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
-                    <span className="font-semibold">{[e.title, e.organisation].filter(Boolean).join(" · ")}</span>
-                    <span className="text-ink-2">{e.summary}</span>
+            <div className="mt-16">
+              <div className="flex items-center gap-4" data-reveal>
+                <h3 className="t-eyebrow shrink-0 text-accent-text">Education</h3>
+                <span aria-hidden="true" className="h-px flex-1 bg-line" />
+              </div>
+              <ol className="mt-6 grid gap-4 md:grid-cols-3">
+                {education.map((e, i) => (
+                  <li key={e.id} className="flex flex-col rounded-card border border-line bg-surface p-6" data-reveal style={delay(i)}>
+                    <div className="flex items-start justify-between gap-4">
+                      {e.logo ? (
+                        // eslint-disable-next-line @next/next/no-img-element -- small static logo
+                        <img src={e.logo} alt="" width={64} height={64} className="size-16 rounded-full border border-line bg-white object-contain" />
+                      ) : (
+                        <span aria-hidden="true" className="grid size-16 place-items-center rounded-full border border-line bg-bg-alt text-accent-text">
+                          <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M22 9 12 4 2 9l10 5 10-5Z" />
+                            <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
+                            <path d="M22 9v6" />
+                          </svg>
+                        </span>
+                      )}
+                      {e.level && <p className="t-eyebrow pt-1 text-right text-ink-2">{e.level}</p>}
+                    </div>
+                    <h4 className="mt-5 font-display text-[1.5rem] leading-tight">{e.organisation || e.title}</h4>
+                    {e.organisation && <p className="mt-1 text-[0.9375rem] text-ink-2">{e.title}</p>}
+                    {e.result && (
+                      <p className="mt-auto pt-5">
+                        <span className={e.result.endsWith("%") ? "font-display text-[2.25rem] italic leading-none text-accent-text" : "t-eyebrow text-accent-text"}>
+                          {e.result}
+                        </span>
+                      </p>
+                    )}
                   </li>
                 ))}
-              </ul>
+              </ol>
             </div>
           )}
         </Container>

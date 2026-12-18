@@ -23,6 +23,10 @@ export type TimelineEntry = {
   evidence?: { label: string; href: string }[];
   /** true = confirmed fact; false = placeholder structure awaiting real content */
   confirmed: boolean;
+  /** Education: square logo under /public, and the result as given (e.g. "92%") */
+  logo?: string;
+  level?: string;
+  result?: string;
 };
 
 export type SkillLevel = "Learning" | "Working knowledge" | "Professional" | "Advanced";
@@ -67,12 +71,38 @@ const timelineAll: TimelineEntry[] = stripEdits([
     start: "[EDIT: start year]",
     end: "[EDIT: expected graduation]",
     title: "B.Tech [EDIT: branch]",
+    level: "Undergraduate",
+    result: "Currently studying",
     organisation: "[EDIT: college / university]",
     location: "[EDIT]",
     // Add branch, college and years above when known.
     summary: "Currently studying for a B.Tech in engineering.",
     bullets: ["[EDIT: relevant coursework or project, with date]", "[EDIT: technical club, hackathon or certification — only if real]"],
     evidence: [{ label: "Coding projects", href: "/work/coding" }],
+    confirmed: true,
+  },
+  {
+    id: "class-12",
+    kind: "education",
+    start: "[EDIT: year]",
+    title: "Higher Secondary (Class XII) — Science (Biology group)",
+    level: "Class XII",
+    organisation: "Purv International School",
+    summary: "Science with Biology — 92%.",
+    result: "92%",
+    logo: "/images/logos/purv-international-school.webp",
+    confirmed: true,
+  },
+  {
+    id: "class-10",
+    kind: "education",
+    start: "[EDIT: year]",
+    title: "Madhyamik (Class X)",
+    level: "Class X",
+    organisation: "Surenchandra Modern School",
+    summary: "Madhyamik examination — 72%.",
+    result: "72%",
+    logo: "/images/logos/surenchandra-modern-school.webp",
     confirmed: true,
   },
   {
@@ -105,15 +135,6 @@ const timelineAll: TimelineEntry[] = stripEdits([
     organisation: "[EDIT]",
     summary: "Placeholder. Link to a real project.",
     evidence: [{ label: "This portfolio website", href: "/work/coding/somnath-portfolio" }],
-    confirmed: false,
-  },
-  {
-    id: "school",
-    kind: "education",
-    start: "[EDIT: dates]",
-    title: "School education",
-    organisation: "[EDIT: school · board]",
-    summary: "Placeholder. Use exact dates.",
     confirmed: false,
   },
   {

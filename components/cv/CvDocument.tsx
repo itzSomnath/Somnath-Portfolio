@@ -114,7 +114,7 @@ export function CvDocument({ variant, embedded = false }: { variant: CvVariant; 
           {education.map((e) => (
             <div key={e.id} className="cv-item" style={{ display: "flex", justifyContent: "space-between", gap: "4mm" }}>
               <span>{[e.title, e.organisation].filter(Boolean).join(" — ")}</span>
-              <span className="cv-muted">{[e.start, e.end].filter(Boolean).join(" – ")}</span>
+              <span className="cv-muted">{[[e.start, e.end].filter(Boolean).join(" – "), e.result].filter(Boolean).join(" · ")}</span>
             </div>
           ))}
         </section>
