@@ -25,9 +25,9 @@ export const siteMedia = stripEdits({
     "visual-editing": { src: "/images/site/card-editing-3x2.webp", alt: "Visual Editing title card with film strips, an editing timeline and the DaVinci Resolve logo.", w: 900, h: 600, focal: "50% 50%" },
     // Real (from media-masters/amar-chobi/card-photo-edit.jpg; 3:2 master mirror-extended to 4:3 so the side icons stay whole)
     "photo-editing": { src: "/images/site/card-photo-edit-v2-4x3.webp", alt: "Photo Edit title card: a camera aperture above the words Photo Edit in brown lettering, with camera, image, brightness, colour, sliders and crop icons on a warm cream background with leaf shadows.", w: 900, h: 675, focal: "50% 50%" },
-    // Real (from media-masters/amar-chobi/card-photography.jpg)
-    photography: { src: "/images/site/card-photography-4x3.webp", alt: "Photography title card: a camera aperture above the word Photography in brown lettering, with camera and editing icons on a warm cream background with leaf shadows.", w: 900, h: 675, focal: "50% 50%" },
-    // Real (from media-masters/amar-chobi/card-coding.jpg)
-    coding: { src: "/images/site/card-coding-4x3.webp", alt: "Coding Project title card: a laptop code icon above the words Coding Project in brown lettering, flanked by VS Code, GitHub, React, Next.js, HTML, CSS, JavaScript, Python and Node.js logos on a warm cream background.", w: 900, h: 675, focal: "50% 50%" },
+    // Real (from media-masters/amar-chobi/card-photography-v2.png; 3:2 master mirror-extended to 4:3 so the side icons stay whole)
+    photography: { src: "/images/site/card-photography-v2-4x3.webp", alt: "Photography title card: a camera aperture above the word Photography in brown and gold lettering, with camera, image, brightness, colour, sliders and crop icons on a warm cream background with leaf shadows.", w: 900, h: 675, focal: "50% 50%" },
+    // Real (from media-masters/amar-chobi/card-coding-v2.png; 3:2 master mirror-extended to 4:3 so the side icons stay whole)
+    coding: { src: "/images/site/card-coding-v2-4x3.webp", alt: "Coding Project title card: a code icon above the words Coding Project in brown and gold lettering, with laptop, terminal, database, git, GitHub, cloud, server and settings icons on a warm cream background with leaf shadows.", w: 900, h: 675, focal: "50% 50%" },
   },
 });
