@@ -23,8 +23,8 @@ export const siteMedia = stripEdits({
   disciplines: {
     // Real (from media-masters/amar-chobi/card-editing.jpg)
     "visual-editing": { src: "/images/site/card-editing-3x2.webp", alt: "Visual Editing title card with film strips, an editing timeline and the DaVinci Resolve logo.", w: 900, h: 600, focal: "50% 50%" },
-    // Real photo (Gopal Das, edited by Somnath) — a plain crop until a designed title card arrives
-    "photo-editing": { src: "/images/site/card-photo-edit-4x3.webp", alt: "A Durga idol with a fan of arms against a deep blue pandal backdrop.", w: 900, h: 675, focal: "50% 50%" },
+    // Real (from media-masters/amar-chobi/card-photo-edit.jpg; 3:2 master mirror-extended to 4:3 so the side icons stay whole)
+    "photo-editing": { src: "/images/site/card-photo-edit-v2-4x3.webp", alt: "Photo Edit title card: a camera aperture above the words Photo Edit in brown lettering, with camera, image, brightness, colour, sliders and crop icons on a warm cream background with leaf shadows.", w: 900, h: 675, focal: "50% 50%" },
     // Real (from media-masters/amar-chobi/card-photography.jpg)
     photography: { src: "/images/site/card-photography-4x3.webp", alt: "Photography title card: a camera aperture above the word Photography in brown lettering, with camera and editing icons on a warm cream background with leaf shadows.", w: 900, h: 675, focal: "50% 50%" },
     // Real (from media-masters/amar-chobi/card-coding.jpg)

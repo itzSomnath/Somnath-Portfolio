@@ -86,7 +86,7 @@ export const disciplines: Discipline[] = stripEdits([
     number: "04",
     title: "Photography",
     shortTitle: "Photography",
-    tagline: "Portraits, events and festivals, photographed with intent.",
+    tagline: "Temple festivals and darshan — shot and edited by me.",
     intro:
       "Photographs I shot and edited myself — temple festivals, deities in darshan and the moments around them.",
     categories: [
