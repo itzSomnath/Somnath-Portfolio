@@ -5,7 +5,7 @@ import type { ProjectInput } from "../../schema";
  * The video here is a 10 s muted trailer cut from the post (5 × 2 s); the full film stays on Instagram.
  * Credits and permission confirmed by the owner (18 Dec 2026) — see docs/permissions-log.md. Date: Instagram post date.
  */
-const cover = { src: "/images/visual-editing/kartik-deep-daan.webp", alt: "Title card “Kartik Maas Deep Daan”: devotees offering small oil lamps in front of a picture of Lord Damodara.", w: 1280, h: 720, focal: "50% 50%" };
+const cover = { src: "/images/visual-editing/kartik-deep-daan-cover.webp", alt: "Title card “Kartik Maas Deep Daan”: devotees offering small oil lamps in front of a picture of Lord Damodara.", w: 1280, h: 720, focal: "50% 50%" };
 
 const project: ProjectInput = {
   slug: "kartik-deep-daan",

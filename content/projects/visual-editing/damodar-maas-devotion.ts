@@ -5,7 +5,7 @@ import type { ProjectInput } from "../../schema";
  * The video here is a 10 s muted trailer cut from the post (5 × 2 s); the full film stays on Instagram.
  * Credits and permission confirmed by the owner (18 Dec 2026) — see docs/permissions-log.md. Date: Instagram post date.
  */
-const cover = { src: "/images/visual-editing/damodar-maas-devotion.webp", alt: "Title card “Damodar Maas”: decorated deities above, and a devotee holding a lamp in a dim temple below.", w: 1280, h: 720, focal: "50% 50%" };
+const cover = { src: "/images/visual-editing/damodar-maas-devotion-cover.webp", alt: "Title card “Damodar Maas”: decorated deities above, and a devotee holding a lamp in a dim temple below.", w: 1280, h: 720, focal: "50% 50%" };
 
 const project: ProjectInput = {
   slug: "damodar-maas-devotion",

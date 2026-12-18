@@ -4,7 +4,7 @@ import type { ProjectInput } from "../../schema";
  * Real work, published at https://www.youtube.com/shorts/TkUcCjxhWd0
  * Credits and permission confirmed by the owner (18 Dec 2026) — see docs/permissions-log.md.
  */
-const cover = { src: "/images/visual-editing/traditional-bridal-look.webp", alt: "Cover “Traditional Look — model reel”: a model in a red and gold Bengali bridal sari with a silver crown.", w: 405, h: 720, focal: "50% 50%" };
+const cover = { src: "/images/visual-editing/traditional-bridal-look-cover.webp", alt: "Cover “Traditional Look — model reel”: a model in a red and gold Bengali bridal sari with a silver crown.", w: 405, h: 720, focal: "50% 50%" };
 
 const project: ProjectInput = {
   slug: "traditional-bridal-look",

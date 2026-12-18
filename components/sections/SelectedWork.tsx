@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { ResponsiveImage } from "@/components/media/ResponsiveImage";
 import { VideoPlayer } from "@/components/media/VideoPlayer";
 import { EmbedPlayer } from "@/components/media/EmbedPlayer";
+import { FullVideoLink } from "@/components/media/FullVideoLink";
 import { isEmbedded } from "@/lib/video";
 import { VideoManagerProvider } from "@/hooks/VideoManager";
 import { EditText } from "@/components/ui/EditText";
@@ -130,6 +131,7 @@ export function SelectedWork() {
                     <p className="t-eyebrow text-ink-2">{r.category === "spiritual" ? "Spiritual" : "Reel"}</p>
                     <h3 className="mt-1 text-[0.9375rem] font-semibold"><span className="link-draw">{r.title}</span></h3>
                   </Link>
+                  <FullVideoLink video={r.video} title={r.title} className="mt-1" />
                 </article>
               ))}
             </div>
@@ -148,6 +150,7 @@ export function SelectedWork() {
                       <Link href={projectHref(p)} className="group mt-3 block">
                         <h3 className="text-[0.9375rem] font-semibold"><span className="link-draw">{p.title}</span></h3>
                       </Link>
+                      <FullVideoLink video={p.video} title={p.title} className="mt-1" />
                     </li>
                   ))}
                 </ul>

@@ -5,6 +5,7 @@ import { getProjectsByDiscipline, projectHref } from "@/lib/projects";
 import { VideoManagerProvider } from "@/hooks/VideoManager";
 import { VideoPlayer } from "@/components/media/VideoPlayer";
 import { EmbedPlayer } from "@/components/media/EmbedPlayer";
+import { FullVideoLink } from "@/components/media/FullVideoLink";
 import { isEmbedded } from "@/lib/video";
 import { Filterable, FilterItem } from "@/components/ui/Filters";
 import { MetaItem } from "@/components/ui/Primitives";
@@ -129,6 +130,7 @@ function ReelTile({ project: r, eager }: { project: Project; eager: boolean }) {
         <h3 className="text-[0.9375rem] font-semibold"><span className="link-draw">{r.title}</span></h3>
         {r.sample && <p className="t-caption">Sample Project</p>}
       </Link>
+      <FullVideoLink video={r.video} title={r.title} className="mt-1" />
     </article>
   );
 }
@@ -147,6 +149,7 @@ function FilmTile({ project: p, label }: { project: Project; label?: string }) {
         <h3 className="mt-1 text-[1.0625rem] font-semibold"><span className="link-draw">{p.title}</span></h3>
         <p className="mt-1 text-[0.9375rem] text-ink-2">{p.summary}</p>
       </Link>
+      <FullVideoLink video={p.video} title={p.title} className="mt-1" />
     </article>
   );
 }

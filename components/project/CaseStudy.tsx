@@ -9,6 +9,7 @@ import { ResponsiveImage } from "@/components/media/ResponsiveImage";
 import { VideoPlayer } from "@/components/media/VideoPlayer";
 import { EmbedFacade } from "@/components/media/EmbedFacade";
 import { EmbedPlayer } from "@/components/media/EmbedPlayer";
+import { FullVideoLink } from "@/components/media/FullVideoLink";
 import { isEmbedded } from "@/lib/video";
 import { Gallery } from "@/components/media/Gallery";
 import { VideoManagerProvider } from "@/hooks/VideoManager";
@@ -144,6 +145,7 @@ function LeadMedia({ project: p }: { project: Project }) {
           ) : (
             <EmbedFacade video={p.video} title={p.title} sizes="(min-width:1280px) 1280px, 100vw" />
           )}
+          <FullVideoLink video={p.video} title={p.title} className="mt-3" />
           {p.video.src && <p className="t-caption mt-3">Keyboard: Space or K play/pause · M mute · F fullscreen · ←/→ seek on the scrubber.</p>}
         </Container>
       </section>
