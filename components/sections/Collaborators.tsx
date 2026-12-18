@@ -17,7 +17,7 @@ export function Collaborators({ className = "" }: { className?: string }) {
                 // eslint-disable-next-line @next/next/no-img-element -- small static logo
                 <img src={c.logo} alt="" width={56} height={56} className="size-14 shrink-0 rounded-full border border-line object-cover" />
               ) : (
-                <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-full border border-line bg-bg-alt font-display text-xl italic text-accent">
+                <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-full border border-line bg-bg-alt font-display text-xl italic text-accent-text">
                   {initials}
                 </span>
               )}
