@@ -1,19 +1,20 @@
 import type { ProjectInput } from "../../schema";
 
 /**
- * Real photos from the owner's "Edit" folder. Edited by Somnath, as stated by the owner (18 Dec 2026). Photographer not stated — add a credit if someone else shot these.
+ * Real photos from the owner's "Edit" folder. Shot and edited by Somnath, as stated by the owner (18 Dec 2026).
  * Captions describe only what is visible. Date: camera capture date. See docs/permissions-log.md.
  */
 const project: ProjectInput = {
   slug: "photo-rash-purnima",
   title: "Rash Purnima — Radha Krishna in Silver",
-  summary: "The Rash Purnima darshan: Radha Krishna and the sakhis dressed in silver and white, edited by me.",
+  summary: "The Rash Purnima darshan: Radha Krishna and the sakhis dressed in silver and white, shot and edited by me.",
   discipline: "visual-editing",
   category: "photo-editing",
+  personal: true,
   date: "2026-11-24",
   featured: false,
   order: 17,
-  role: "Photo editing",
+  role: "Photography and editing",
   cover: { src: "/images/visual-editing/photo-rash-purnima/01.webp", alt: "Krishna in a silver crown plays the flute beside Radha in white, with sakhis and flowers, before a painted grove.", w: 2048, h: 1365, focal: "50% 40%" },
   images: [
     { src: "/images/visual-editing/photo-rash-purnima/01.webp", alt: "Krishna in a silver crown plays the flute beside Radha in white, with sakhis and flowers, before a painted grove.", caption: "Rash Purnima darshan — Radha Krishna in silver beneath a painted moonlit grove.", w: 2048, h: 1365 },
@@ -26,10 +27,10 @@ const project: ProjectInput = {
     { src: "/images/visual-editing/photo-rash-purnima/08.webp", alt: "A close-up of Radha's golden face with a silver crown and garlands.", caption: "Radharani, golden-faced, crowned in silver.", w: 1365, h: 2048 },
     { src: "/images/visual-editing/photo-rash-purnima/09.webp", alt: "A priest in white stands before a decorated altar and a painted lake mural.", caption: "The pujari before the altar on the full-moon night.", w: 2048, h: 1365 },
   ],
-  credits: [{ name: "Somnath Low", role: "Edited by" }],
+  credits: [{ name: "Somnath Low", role: "Photo click & edited by" }],
   caseStudy: {
-    overview: "Photos from the Rash Purnima festival: Radha Krishna and the sakhis dressed in silver and white, set before a painted moonlit grove. I edited the series to keep the silver work crisp and the flowers true to colour.",
-    output: [{ label: "Photos", value: "9" }, { label: "Edited by", value: "Somnath" }],
+    overview: "Photos from the Rash Purnima festival: Radha Krishna and the sakhis dressed in silver and white, set before a painted moonlit grove. I shot and edited the series to keep the silver work crisp and the flowers true to colour.",
+    output: [{ label: "Photos", value: "9" }, { label: "Photo click & edited by", value: "Somnath" }],
   },
 };
 export default project;
