@@ -23,7 +23,7 @@ import { EditText } from "@/components/ui/EditText";
  *  03 Photo Edit and 04 Photography — side by side, two frames each.
  */
 /** Coding projects shown on the home page, in order: one large, one tall, then three. */
-const SHOWCASE = ["velora-visuals", "flower-generative-art", "falling-sand", "calculator", "cardioid-visualization"];
+const SHOWCASE = ["manim-math-animations", "flower-generative-art", "velora-visuals", "falling-sand", "calculator"];
 
 const delay = (i: number) => ({ "--reveal-delay": `${i * 80}ms` }) as CSSProperties;
 const eyebrow = (p: Project) => [categoryLabel(p.discipline, p.category), projectYear(p)].filter(Boolean).join(" · ");
