@@ -15,7 +15,8 @@ export const siteMedia = stripEdits({
   // Photograph 1 (real) — crops made by `npm run media:crops` from media-masters/amar-chobi/hero.jpg
   hero: { src: "/images/site/portrait-4x5.webp", alt: "Portrait of Somnath in a blue embroidered kurta, standing against a dark background.", w: 2048, h: 2560, focal: "52% 36%" },
   heroMobile: { src: "/images/site/portrait-3x4.webp", alt: "Portrait of Somnath in a blue embroidered kurta, standing against a dark background.", w: 1920, h: 2560, focal: "52% 36%" },
-  about: sampleImage("about-portrait-3x4", 1440, 1920, "ABOUT PORTRAIT · 3:4 · Photograph 2", "Somnath [EDIT: doing what] at [EDIT: place]."),
+  // Photograph 1 again (3:4) until a separate About photograph is supplied.
+  about: { src: "/images/site/portrait-3x4.webp", alt: "Portrait of Somnath in a blue embroidered kurta, standing against a dark background.", w: 1920, h: 2560, focal: "52% 36%" },
   profile: sampleImage("profile-1x1", 800, 800, "PROFILE · 1:1 · Photograph 3", "Somnath, headshot."),
   // Editorial band (real) — from media-masters/amar-chobi/band.jpg (1920×1080 master)
   band: { src: "/images/site/band-16x9.webp", alt: "Misty mountain valley at sunrise, a backpack resting on a rock, with the word “Travel” written across the sky.", w: 1920, h: 1080, focal: "50% 50%" },

@@ -23,7 +23,7 @@ export const collaborators: Collaborator[] = [
       { kind: "facebook", href: "https://www.facebook.com/IskconDurgapur" },
     ],
   },
-  { name: "Velora Visuals", what: "Wedding & events studio", instagram: "the_velora_visuals", logo: "/images/logos/velora-visuals.webp" },
+  { name: "Velora Visuals", what: "Wedding, events & visual productions", instagram: "the_velora_visuals", logo: "/images/logos/velora-visuals.webp" },
   { name: "Success Moment", what: "Pre-wedding & maternity films", instagram: "successmoment7777", logo: "/images/logos/success-moment.webp" },
-  { name: "Nagorik Adda", what: "Podcast", logo: "/images/logos/nagorik-adda.webp" },
+  { name: "Nagorik Adda", what: "Podcast video production", logo: "/images/logos/nagorik-adda.webp" },
 ];

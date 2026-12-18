@@ -3,15 +3,15 @@ import { collaborators } from "@/content/collaborators";
 import { SocialIcon, SOCIAL_NAME, type SocialKind } from "@/components/ui/SocialIcon";
 
 /** "Collaborated with": logo, name, what we made together and their official pages. */
-export function Collaborators({ className = "" }: { className?: string }) {
+export function Collaborators({ className = "", title = "Collaborated with", exclude = [] }: { className?: string; title?: string; exclude?: string[] }) {
   return (
     <section aria-labelledby="collab-title" className={className}>
       <div className="flex items-center gap-4" data-reveal>
-        <h2 id="collab-title" className="t-eyebrow shrink-0 text-accent-text">Collaborated with</h2>
+        <h2 id="collab-title" className="t-eyebrow shrink-0 text-accent-text">{title}</h2>
         <span aria-hidden="true" className="h-px flex-1 bg-line" />
       </div>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {collaborators.map((c, i) => {
+      <ul className={`mt-6 grid gap-4 sm:grid-cols-2 ${exclude.length ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+        {collaborators.filter((c) => !exclude.includes(c.name)).map((c, i) => {
           const initials = c.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2);
           const links: { kind: SocialKind; href: string }[] = [
             ...(c.instagram ? [{ kind: "instagram" as const, href: `https://www.instagram.com/${c.instagram}/` }] : []),

@@ -84,7 +84,7 @@ const timelineAll: TimelineEntry[] = stripEdits([
     organisation: "ISKCON Durgapur",
     location: "West Bengal, India",
     // Add responsibilities and notable events with dates in the bullets.
-    summary: "Photography and video editing for ISKCON Durgapur.",
+    summary: "Working with the Live Department at ISKCON Durgapur, contributing to photography, festival documentation and video editing.",
     bullets: [
       "[EDIT: outcome-focused responsibility, e.g. what you photograph or edit and for whom]",
       "[EDIT: a notable event or series you covered, with date]",
@@ -134,10 +134,10 @@ export const skills: { group: string; items: Skill[] }[] = stripEdits([
   {
     group: "Technical",
     items: [
-      { name: "Programming languages [EDIT]", evidence: [{ label: "Coding projects", href: "/work/coding" }] },
+      { name: "Programming languages", note: "JavaScript and TypeScript.", evidence: [{ label: "Coding projects", href: "/work/coding" }] },
       {
         name: "Web technologies",
-        note: "Next.js, TypeScript and Tailwind CSS — used to build this website.",
+        note: "Next.js, React, HTML & CSS and Tailwind CSS — used to build this website.",
         evidence: [{ label: "This portfolio website", href: "/work/coding/somnath-portfolio" }],
       },
       { name: "Software development", evidence: [{ label: "Coding projects", href: "/work/coding" }] },
