@@ -1,15 +1,15 @@
 /**
  * Studios and organisations Somnath has edited for, in the order he chose. Logos come from
  * their Instagram profiles or were supplied by Somnath (ISKCON Durgapur, Nagorik Adda) and are
- * used only to identify them. `links`: the first is the main one (Instagram, shown as @handle).
+ * used only to identify them. Pages show as platform icons.
  */
 export type Collaborator = {
   name: string;
   what: string;
   logo?: string;
   instagram?: string;
-  /** Extra official pages, shown after Instagram */
-  links?: { label: string; href: string }[];
+  /** Extra official pages, shown as icons after Instagram */
+  links?: { kind: "youtube" | "facebook"; href: string }[];
 };
 
 export const collaborators: Collaborator[] = [
@@ -19,8 +19,8 @@ export const collaborators: Collaborator[] = [
     instagram: "iskcondurgapurofficial",
     logo: "/images/logos/iskcon-durgapur-logo.webp",
     links: [
-      { label: "YouTube", href: "https://www.youtube.com/@iskcondurgapurofficial957" },
-      { label: "Facebook", href: "https://www.facebook.com/IskconDurgapur" },
+      { kind: "youtube", href: "https://www.youtube.com/@iskcondurgapurofficial957" },
+      { kind: "facebook", href: "https://www.facebook.com/IskconDurgapur" },
     ],
   },
   { name: "Velora Visuals", what: "Wedding & events studio", instagram: "the_velora_visuals", logo: "/images/logos/velora-visuals.webp" },

@@ -1,8 +1,6 @@
 import type { CSSProperties } from "react";
 import { collaborators } from "@/content/collaborators";
-
-const linkCls =
-  "inline-flex min-h-6 items-center gap-1 text-[0.8125rem] font-medium text-accent-text";
+import { SocialIcon, SOCIAL_NAME, type SocialKind } from "@/components/ui/SocialIcon";
 
 /** "Collaborated with": logo, name, what we made together and their official pages. */
 export function Collaborators({ className = "" }: { className?: string }) {
@@ -15,9 +13,9 @@ export function Collaborators({ className = "" }: { className?: string }) {
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {collaborators.map((c, i) => {
           const initials = c.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2);
-          const links = [
-            ...(c.instagram ? [{ label: `@${c.instagram}`, href: `https://www.instagram.com/${c.instagram}/`, sr: "on Instagram" }] : []),
-            ...(c.links ?? []).map((l) => ({ ...l, sr: "" })),
+          const links: { kind: SocialKind; href: string }[] = [
+            ...(c.instagram ? [{ kind: "instagram" as const, href: `https://www.instagram.com/${c.instagram}/` }] : []),
+            ...(c.links ?? []),
           ];
           return (
             <li
@@ -38,14 +36,18 @@ export function Collaborators({ className = "" }: { className?: string }) {
                 <h3 className="font-semibold leading-snug">{c.name}</h3>
                 <p className="text-[0.8125rem] text-ink-2">{c.what}</p>
                 {links.length > 0 && (
-                  <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5" aria-label={`${c.name} links`}>
+                  <ul className="mt-2.5 flex gap-2" aria-label={`${c.name} online`}>
                     {links.map((l) => (
-                      <li key={l.href} className="min-w-0">
-                        <a href={l.href} target="_blank" rel="noopener noreferrer" className={`group ${linkCls} max-w-full`}>
-                          <span className="truncate underline decoration-accent/40 underline-offset-4 transition-colors group-hover:decoration-accent">{l.label}</span> <span aria-hidden="true">↗</span>
-                          <span className="sr-only">
-                            {l.sr ? ` ${c.name} ${l.sr}` : ` — ${c.name}`} (opens in a new tab)
-                          </span>
+                      <li key={l.href}>
+                        <a
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${c.name} on ${SOCIAL_NAME[l.kind]} (opens in a new tab)`}
+                          title={SOCIAL_NAME[l.kind]}
+                          className="grid size-9 place-items-center rounded-full border border-line text-ink-2 transition-colors duration-[250ms] hover:border-accent hover:bg-accent hover:text-white focus-visible:border-accent"
+                        >
+                          <SocialIcon kind={l.kind} className="size-[1.0625rem]" />
                         </a>
                       </li>
                     ))}
