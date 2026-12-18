@@ -36,15 +36,12 @@ test.describe("navigation", () => {
   });
 });
 
-test("photography filters update the hash and the visible items", async ({ page }) => {
+test("photo pages show every photo in one gallery, with credits and no filters", async ({ page }) => {
   await page.goto("/work/photography");
-  const pill = page.getByRole("button", { name: "Devotional" });
-  await pill.click();
-  await expect(pill).toHaveAttribute("aria-pressed", "true");
-  await expect(page).toHaveURL(/#devotional$/);
-  await expect(page.getByRole("status").filter({ hasText: /Showing \d+/ }).first()).toContainText(/Showing [1-9]/);
-  await page.goto("/work/photography#festivals");
-  await expect(page.getByRole("button", { name: "Festivals" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Devotional" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /Open photograph 1/ }).first()).toBeVisible();
+  await page.goto("/work/photo-editing");
+  await expect(page.getByRole("link", { name: /Gopal Das/ })).toHaveAttribute("href", "https://www.instagram.com/yourr.gopal_");
 });
 
 test("lightbox: keyboard navigation, Escape returns focus", async ({ page }) => {

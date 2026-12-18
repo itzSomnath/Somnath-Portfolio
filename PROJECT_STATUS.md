@@ -110,3 +110,4 @@ going public), which need your approval and accounts.
 - The old `/work/visual-editing/photo-*` URLs redirect (308) to the new pages.
 - Home, header, hero, 404 and Work hub now show four disciplines; Photo Edit card uses a plain Durga Puja crop until a designed card exists.
 - Skill evidence links on About that pointed at deleted sample projects now point at real work.
+- Follow-up (same day): the Photo Edit and Photography pages now show every photo in ONE gallery — no featured banner, filters or series list. Credits are shown once above the gallery.
