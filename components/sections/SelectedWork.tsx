@@ -15,7 +15,7 @@ import { EditText } from "@/components/ui/EditText";
  * time) and two photographs at different crops.
  */
 /** Coding projects shown on the home page, in order: one large, one tall, then three. */
-const SHOWCASE = ["velora-visuals", "flower-generative-art", "falling-sand", "planet-space-tour", "cardioid-visualization"];
+const SHOWCASE = ["velora-visuals", "flower-generative-art", "falling-sand", "calculator", "cardioid-visualization"];
 
 export function SelectedWork() {
   const all = getProjects();
