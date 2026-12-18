@@ -49,8 +49,8 @@ export const disciplines: Discipline[] = stripEdits([
   {
     id: "visual-editing",
     number: "02",
-    title: "Visual Editing",
-    shortTitle: "Visual Editing",
+    title: "Edit",
+    shortTitle: "Edit",
     tagline: "Reels, cinematic edits and long-form stories, cut to rhythm.",
     intro:
       "Wedding films, fashion and maternity reels, festival highlights, devotional reels and a full-length podcast — edited for studios, creators and my own stories.",

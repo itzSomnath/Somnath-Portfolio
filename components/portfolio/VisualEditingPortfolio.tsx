@@ -2,156 +2,111 @@ import Link from "next/link";
 import type { Project } from "@/content/schema";
 import { getDiscipline } from "@/content/disciplines";
 import { getProjectsByDiscipline, projectHref } from "@/lib/projects";
+import { isEmbedded, formatTime } from "@/lib/video";
 import { VideoManagerProvider } from "@/hooks/VideoManager";
 import { VideoPlayer } from "@/components/media/VideoPlayer";
 import { EmbedPlayer } from "@/components/media/EmbedPlayer";
 import { FullVideoLink } from "@/components/media/FullVideoLink";
-import { isEmbedded } from "@/lib/video";
+import { ResponsiveImage } from "@/components/media/ResponsiveImage";
 import { Filterable, FilterItem } from "@/components/ui/Filters";
-import { MetaItem } from "@/components/ui/Primitives";
-import { ButtonLink } from "@/components/ui/Button";
-import { ProjectCard } from "@/components/project/ProjectCard";
+import { TagList } from "@/components/ui/Primitives";
+import { ProjectLinks } from "@/components/project/ProjectLinks";
 import { EditText } from "@/components/ui/EditText";
 import { DisciplineIntro } from "./PageIntro";
 
 /**
- * Video portfolio (Part 07): a cinematic featured player and a wall of reels.
- * One video plays at a time, always muted until the visitor chooses otherwise.
- * Desktop: featured + 5-col wall · laptop 4 · tablet 3 · mobile: snap-scroll rail.
+ * Edit (video portfolio): the same card list as the Coding page — preview on the left,
+ * details on the right — ordered by `order` (spiritual films first) and filterable.
+ * Previews are muted; the shared VideoManager plays only the one nearest the centre
+ * (trailers self-hosted, long-form as a YouTube preview), never on Save-Data / reduced motion.
  */
 export function VisualEditingPortfolio() {
   const d = getDiscipline("visual-editing")!;
-  const all = getProjectsByDiscipline("visual-editing");
-  const featured = all.find((p) => p.featured && (p.video?.src || p.video?.youtubeId) && p.video.aspect === "16:9");
-  const reels = all.filter((p) => p.video?.aspect === "9:16");
-  // Every other wide video plays in place (trailers self-hosted, long-form via YouTube), spiritual films first.
-  const films = all.filter((p) => p !== featured && p.video?.aspect === "16:9" && (p.video.src || p.video.youtubeId));
-  const others = all.filter((p) => p !== featured && !reels.includes(p) && !films.includes(p));
-  const counts = countBy(all);
+  const list = getProjectsByDiscipline("visual-editing");
+  const label = (id: string) => d.categories.find((c) => c.id === id)?.label;
 
   return (
     <>
       <DisciplineIntro d={d} />
-      <VideoManagerProvider>
-        <Filterable categories={d.categories} counts={counts} label="Filter video work" className="container-site">
-          <div className="container-site pb-[var(--section)]">
-            {featured?.video && (
-              <FilterItem category={featured.category} className="mt-10">
-                <section aria-labelledby="featured-video" className="grid gap-8 lg:grid-cols-12">
-                  <div className="lg:col-span-8">
-                    {isEmbedded(featured.video) ? (
-                      <EmbedPlayer video={featured.video} title={featured.title} mode="auto" posterSizes="(min-width:1024px) 840px, 100vw" eagerPoster />
-                    ) : (
-                      <VideoPlayer video={featured.video} title={featured.title} mode="auto" posterSizes="(min-width:1024px) 840px, 100vw" eagerPoster />
-                    )}
-                  </div>
-                  <div className="lg:col-span-4">
-                    <p className="t-eyebrow text-accent-text">
-                      Featured · {d.categories.find((c) => c.id === featured.category)?.label}
-                      {featured.sample && <span className="text-ink-2"> · Sample Project</span>}
-                    </p>
-                    <h2 id="featured-video" className="t-h2 mt-3">{featured.title}</h2>
-                    <p className="mt-4 text-ink-2"><EditText text={featured.summary} /></p>
-                    <dl className="mt-6 grid gap-4 border-t border-line pt-5">
-                      <MetaItem label="Software" value={featured.software?.join(", ")} />
-                      <MetaItem label="Duration" value={featured.caseStudy?.output?.find((o) => o.label === "Duration")?.value} />
-                      <MetaItem label="Role" value={featured.role} />
-                    </dl>
-                    <ButtonLink href={projectHref(featured)} variant="secondary" className="mt-8">
-                      View case study
-                    </ButtonLink>
-                  </div>
-                </section>
-              </FilterItem>
-            )}
-
-            {films.length > 0 && (
-              <FilterItem category={[...new Set(films.map((r) => r.category))]} className="mt-16 lg:mt-24">
-                <section aria-labelledby="films-title">
-                  <h2 id="films-title" className="t-h2">Films &amp; trailers</h2>
-                  <p className="mt-3 max-w-[60ch] text-ink-2">Short muted trailers play here as you scroll; tap a film for the full video and credits.</p>
-                  <ul className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2">
-                    {films.map((p) => (
-                      <FilterItem as="li" key={p.slug} category={p.category}>
-                        <FilmTile project={p} label={d.categories.find((c) => c.id === p.category)?.label} />
-                      </FilterItem>
-                    ))}
-                  </ul>
-                </section>
-              </FilterItem>
-            )}
-
-            <FilterItem category={[...new Set(reels.map((r) => r.category))]} className="mt-16 lg:mt-24">
-              <section aria-labelledby="reels-title">
-                <div className="flex flex-wrap items-end justify-between gap-4">
-                  <h2 id="reels-title" className="t-h2">Reels &amp; shorts</h2>
-                  <p className="t-caption hidden sm:block">Space/K play · M mute · F fullscreen — when a video has focus</p>
-                </div>
-                <ul className="rail -mx-[var(--margin)] mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--margin)] pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0 lg:grid-cols-4 xl:grid-cols-5">
-                  {reels.map((r, i) => (
-                    <FilterItem as="li" key={r.slug} category={r.category} className="w-[72vw] max-w-[20rem] shrink-0 snap-center sm:w-auto sm:max-w-none">
-                      <ReelTile project={r} eager={i < 2} />
-                    </FilterItem>
-                  ))}
-                </ul>
-              </section>
-            </FilterItem>
-
-            {others.length > 0 && (
-              <FilterItem category={[...new Set(others.map((r) => r.category))]} className="mt-16 lg:mt-24">
-                <section aria-labelledby="more-video">
-                  <h2 id="more-video" className="t-h2">Long-form &amp; photo editing</h2>
-                  <ul className="mt-8 grid gap-6 md:grid-cols-2">
-                    {others.map((p, i) => (
-                      <FilterItem as="li" key={p.slug} category={p.category}>
-                        <ProjectCard project={p} index={i} sizes="(min-width:768px) 50vw, 100vw" ratio={p.video ? "16 / 9" : "3 / 2"} />
-                      </FilterItem>
-                    ))}
-                  </ul>
-                </section>
-              </FilterItem>
-            )}
-          </div>
-        </Filterable>
-      </VideoManagerProvider>
+      <div className="container-site pb-[var(--section)]">
+        <VideoManagerProvider>
+          <Filterable categories={d.categories} counts={countBy(list)} label="Filter edit work">
+            <ul className="mt-10 grid gap-6">
+              {list.map((p, i) => (
+                <FilterItem as="li" key={p.slug} category={p.category}>
+                  <article className="grid gap-6 rounded-card border border-line bg-surface p-4 transition-colors hover:border-taupe sm:p-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-8">
+                    <Preview project={p} eager={i < 2} />
+                    <div className="flex min-w-0 flex-col">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span className="t-eyebrow text-accent-text">{label(p.category)}</span>
+                        <span className="t-caption">{facts(p).join(" · ")}</span>
+                        {p.personal && <span className="t-caption">Personal</span>}
+                      </div>
+                      <h2 className="t-h3 mt-3">{p.title}</h2>
+                      <p className="mt-2 text-ink-2"><EditText text={p.summary} /></p>
+                      {p.credits?.length ? (
+                        <div className="mt-5">
+                          <TagList items={p.credits.map((c) => `${c.role} — ${c.name}`)} label={`${p.title} credits`} />
+                        </div>
+                      ) : null}
+                      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                        {p.video?.src ? <FullVideoLink video={p.video} title={p.title} /> : <ProjectLinks links={p.links} size="sm" />}
+                        <Link href={projectHref(p)} className="group t-button inline-flex min-h-11 items-center gap-2">
+                          <span className="link-draw">Credits &amp; details</span> <span aria-hidden="true">→</span>
+                          <span className="sr-only">: {p.title}</span>
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                </FilterItem>
+              ))}
+            </ul>
+          </Filterable>
+        </VideoManagerProvider>
+      </div>
     </>
   );
 }
 
-function ReelTile({ project: r, eager }: { project: Project; eager: boolean }) {
-  return (
-    <article>
-      {isEmbedded(r.video) ? (
-        <EmbedPlayer video={r.video!} title={r.title} mode="auto" posterSizes="(min-width:1440px) 240px, (min-width:640px) 30vw, 72vw" eagerPoster={eager} />
-      ) : (
-        <VideoPlayer video={r.video!} title={r.title} mode="auto" variant="reel" posterSizes="(min-width:1440px) 240px, (min-width:640px) 30vw, 72vw" eagerPoster={eager} />
-      )}
-      <Link href={projectHref(r)} className="group mt-3 block">
-        <h3 className="text-[0.9375rem] font-semibold"><span className="link-draw">{r.title}</span></h3>
-        {r.sample && <p className="t-caption">Sample Project</p>}
+/** Same 16:10 frame as a coding cover; vertical videos sit centred in it at full height. */
+function Preview({ project: p, eager }: { project: Project; eager: boolean }) {
+  const v = p.video;
+  const tall = v?.aspect === "9:16";
+  const sizes = tall ? "(min-width:768px) 220px, 60vw" : "(min-width:768px) 40vw, 100vw";
+  const player = !v ? null : isEmbedded(v) ? (
+    <EmbedPlayer video={v} title={p.title} mode="auto" posterSizes={sizes} eagerPoster={eager} hideLink />
+  ) : v.src ? (
+    <VideoPlayer video={v} title={p.title} mode="auto" variant={tall ? "reel" : "featured"} posterSizes={sizes} eagerPoster={eager} />
+  ) : null;
+
+  if (!player) {
+    return (
+      <Link href={projectHref(p)} tabIndex={-1} aria-hidden="true" className="relative block aspect-[16/10] overflow-hidden border border-line bg-bg-alt">
+        <ResponsiveImage media={p.cover} sizes="(min-width:768px) 40vw, 100vw" fill decorative />
       </Link>
-      <FullVideoLink video={r.video} title={r.title} className="mt-1" />
-    </article>
+    );
+  }
+  if (!tall) return <div className="self-start overflow-hidden border border-line">{player}</div>;
+  return (
+    <div className="relative flex aspect-[16/10] justify-center self-start overflow-hidden border border-line bg-[#141311]">
+      {/* soft blurred cover fills the frame behind the vertical video */}
+      <div aria-hidden="true" className="absolute inset-0 scale-110 opacity-40 blur-2xl">
+        <ResponsiveImage media={p.cover} sizes="200px" fill decorative />
+      </div>
+      <div className="relative h-full" style={{ aspectRatio: "9 / 16" }}>{player}</div>
+    </div>
   );
 }
 
-function FilmTile({ project: p, label }: { project: Project; label?: string }) {
-  const sizes = "(min-width:768px) 50vw, 100vw";
-  return (
-    <article>
-      {isEmbedded(p.video) ? (
-        <EmbedPlayer video={p.video!} title={p.title} mode="auto" posterSizes={sizes} />
-      ) : (
-        <VideoPlayer video={p.video!} title={p.title} mode="auto" posterSizes={sizes} />
-      )}
-      <Link href={projectHref(p)} className="group mt-3 block">
-        {label && <p className="t-eyebrow text-accent-text">{label}</p>}
-        <h3 className="mt-1 text-[1.0625rem] font-semibold"><span className="link-draw">{p.title}</span></h3>
-        <p className="mt-1 text-[0.9375rem] text-ink-2">{p.summary}</p>
-      </Link>
-      <FullVideoLink video={p.video} title={p.title} className="mt-1" />
-    </article>
-  );
+function facts(p: Project) {
+  const v = p.video;
+  const out: string[] = [];
+  if (v?.aspect) out.push(v.aspect === "9:16" ? "Vertical" : "Horizontal");
+  if (v?.youtubeId && v.durationSec) out.push(formatTime(v.durationSec));
+  if (v?.src && v.instagramId) out.push("10 s trailer");
+  if (p.date) out.push(p.date.slice(0, 4));
+  else if (v?.uploadDate) out.push(v.uploadDate.slice(0, 4));
+  return out;
 }
 
 export function countBy(list: Project[]) {

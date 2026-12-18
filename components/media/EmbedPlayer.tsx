@@ -15,6 +15,8 @@ type Props = {
   eagerPoster?: boolean;
   /** Show the "Watch on …" link under tall (9:16) videos too */
   showLink?: boolean;
+  /** Never show the link under the player (the surrounding card already links out) */
+  hideLink?: boolean;
   className?: string;
 };
 
@@ -40,7 +42,7 @@ const yt = (id: string, preview: boolean) => {
  *  - Clicking swaps in the full player with sound and controls, pinned until scrolled away.
  *  - Instagram: Instagram embeds cannot autoplay and are heavy, so the poster links to the post.
  */
-export function EmbedPlayer({ video, title, mode = "auto", posterSizes, eagerPoster = false, showLink = false, className = "" }: Props) {
+export function EmbedPlayer({ video, title, mode = "auto", posterSizes, eagerPoster = false, showLink = false, hideLink = false, className = "" }: Props) {
   const manager = useVideoManager();
   const id = useId();
   const frame = useRef<HTMLDivElement>(null);
@@ -143,7 +145,7 @@ export function EmbedPlayer({ video, title, mode = "auto", posterSizes, eagerPos
           </a>
         )}
       </div>
-      {external && (!tall || showLink) && (
+      {external && !hideLink && (!tall || showLink) && (
         <p className="mt-3 text-right">
           <a href={external} target="_blank" rel="noopener noreferrer" className="t-caption underline underline-offset-4 hover:text-ink">
             {label} ↗<span className="sr-only"> (opens in a new tab)</span>

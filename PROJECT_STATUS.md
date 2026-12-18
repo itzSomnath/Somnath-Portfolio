@@ -87,3 +87,8 @@ going public), which need your approval and accounts.
 - New "Spiritual" category. Home: Vijay & Saniya film + Keshav × Ankana and Agomoni reels, then 4 spiritual film trailers. Visual Editing page: featured film, "Films & trailers" (spiritual first), then reels.
 - Permissions log lists the granting company/person only.
 - Homepage video e2e test now checks "one muted preview at a time" for any player type. Playwright 69 passed / 3 skipped.
+
+### 2026-12-18 (later) — "Visual Editing" renamed to "Edit"
+
+- Discipline title/short title is now "Edit" (nav, Work hub, home, breadcrumbs, CV); the URL stays `/work/visual-editing` so existing links keep working. The home card artwork still has "Visual Editing" drawn into the image itself.
+- The Edit page now uses the Coding page's card list: preview left (16:10; vertical reels centred on a blurred cover), category · format · year, title, summary, credit chips, full-video link and "Credits & details". One muted preview plays at a time.

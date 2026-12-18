@@ -89,7 +89,7 @@ const timelineAll: TimelineEntry[] = stripEdits([
       "[EDIT: delivery — formats, platforms, turnaround]",
     ],
     evidence: [
-      { label: "Visual Editing work", href: "/work/visual-editing" },
+      { label: "Edit work", href: "/work/visual-editing" },
       { label: "Photography work", href: "/work/photography" },
     ],
     confirmed: true,
