@@ -22,8 +22,8 @@ export const siteMedia = stripEdits({
   band: { src: "/images/site/band-16x9.webp", alt: "Misty mountain valley at sunrise, a backpack resting on a rock, with the word “Travel” written across the sky.", w: 1920, h: 1080, focal: "50% 50%" },
   bandMobile: { src: "/images/site/band-1x1.webp", alt: "Misty mountain valley at sunrise, a backpack resting on a rock, with the word “Travel” written across the sky.", w: 1080, h: 1080, focal: "50% 50%" },
   disciplines: {
-    // Real (from media-masters/amar-chobi/card-editing.jpg)
-    "visual-editing": { src: "/images/site/card-editing-3x2.webp", alt: "Visual Editing title card with film strips, an editing timeline and the DaVinci Resolve logo.", w: 900, h: 600, focal: "50% 50%" },
+    // Real (from media-masters/amar-chobi/card-visual-edit-v2.webp; 3:2 master mirror-extended to 4:3 so the side icons stay whole)
+    "visual-editing": { src: "/images/site/card-visual-edit-v2-4x3.webp", alt: "Visual Edit title card: a film clapperboard above the words Visual Edit in brown and gold lettering, with video, cut, sliders, effects, text, layers, audio and image icons on a warm cream background with leaf shadows.", w: 900, h: 675, focal: "50% 50%" },
     // Real (from media-masters/amar-chobi/card-photo-edit.jpg; 3:2 master mirror-extended to 4:3 so the side icons stay whole)
     "photo-editing": { src: "/images/site/card-photo-edit-v2-4x3.webp", alt: "Photo Edit title card: a camera aperture above the words Photo Edit in brown lettering, with camera, image, brightness, colour, sliders and crop icons on a warm cream background with leaf shadows.", w: 900, h: 675, focal: "50% 50%" },
     // Real (from media-masters/amar-chobi/card-photography-v2.png; 3:2 master mirror-extended to 4:3 so the side icons stay whole)
