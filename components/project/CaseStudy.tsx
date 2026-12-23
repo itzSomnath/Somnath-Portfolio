@@ -123,7 +123,7 @@ function LeadMedia({ project: p }: { project: Project }) {
       <section aria-label="Live preview" className="pb-6">
         <Container>
           {p.preview ? (
-            <PreviewFrame preview={p.preview} demo={p.links?.find((l) => l.kind === "demo" && l.href)} title={p.title} />
+            <PreviewFrame preview={p.preview} demo={p.links?.find((l) => l.kind === "demo" && l.href && !l.href.endsWith(".apk"))} title={p.title} />
           ) : (
             <div className="relative overflow-hidden bg-bg-alt" style={{ aspectRatio: "16 / 10" }}>
               <ResponsiveImage media={p.cover} sizes="(min-width:1280px) 1280px, 100vw" fill preload />

@@ -1,1 +1,191 @@
-{}
+{
+  "itzSomnath/3D-Cube-Animation": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T19:45:32Z",
+    "stars": 0,
+    "description": "**3D Cube – GSAP Text Animation**  A code-driven CSS 3D animation where a tower of twenty rotating text cubes twists, sways and changes colour in a continuous loop, built with GSAP timelines and CSS 3D transforms.",
+    "htmlUrl": "https://github.com/itzSomnath/3D-Cube-Animation"
+  },
+  "itzSomnath/3D-Terrain-Perlin-Noise": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T19:45:41Z",
+    "stars": 0,
+    "description": "**3D Terrain Generation with Perlin Noise**  An endless, flying 3D landscape generated in real time from Perlin noise and drawn as a WebGL triangle-strip mesh with p5.js.",
+    "htmlUrl": "https://github.com/itzSomnath/3D-Terrain-Perlin-Noise"
+  },
+  "itzSomnath/4D-Hypercube": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T19:45:51Z",
+    "stars": 0,
+    "description": "**4D Hypercube – Tesseract Visualization**  A rotating four-dimensional hypercube (tesseract) projected into 3D and rendered with p5.js WEBGL, using rotation and perspective-projection matrices.",
+    "htmlUrl": "https://github.com/itzSomnath/4D-Hypercube"
+  },
+  "itzSomnath/Analog-Clock": {
+    "language": "HTML",
+    "pushedAt": "2026-12-17T19:46:01Z",
+    "stars": 0,
+    "description": "**Analog Clock**  A real-time analog clock built with HTML, CSS and vanilla JavaScript, with colour-coded hour, minute and second hands driven by the system time.",
+    "htmlUrl": "https://github.com/itzSomnath/Analog-Clock"
+  },
+  "itzSomnath/Binary-Tree-Python": {
+    "language": "Python",
+    "pushedAt": "2026-12-17T19:45:24Z",
+    "stars": 0,
+    "description": "**Binary Tree – Python Data Structure**  A beginner-friendly Python implementation of a binary tree that builds a sample tree, prints it as a readable diagram in the console and walks it with in-order, pre-order and post-order traversals.",
+    "htmlUrl": "https://github.com/itzSomnath/Binary-Tree-Python"
+  },
+  "itzSomnath/Calculator": {
+    "language": "HTML",
+    "pushedAt": "2026-12-17T19:46:10Z",
+    "stars": 0,
+    "description": "**Calculator**  A clean, simple calculator for everyday arithmetic, built with HTML, CSS and vanilla JavaScript, with clear, delete, percentage and decimal support.",
+    "htmlUrl": "https://github.com/itzSomnath/Calculator"
+  },
+  "itzSomnath/Cardioid-Visualization": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T04:34:23Z",
+    "stars": 0,
+    "description": "An experimental mathematical visualization that transforms geometric equations into intricate, interconnected patterns. Using code, it creates a mesmerizing spherical web of fine lines, exploring the beauty of mathematics through generative geometry and minimalist design.",
+    "htmlUrl": "https://github.com/itzSomnath/Cardioid-Visualization"
+  },
+  "itzSomnath/Doodle-Jump-Game": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T18:19:40Z",
+    "stars": 0,
+    "description": "**Doodle Jump Game**  A fun and interactive arcade-style jumping game inspired by the classic Doodle Jump. The player jumps between platforms, continuously climbing higher while avoiding falling off the screen. Built with interactive gameplay mechanics, dynamic platform positioning, and a simple, engaging visual design.",
+    "htmlUrl": "https://github.com/itzSomnath/Doodle-Jump-Game"
+  },
+  "itzSomnath/Double-Pendulum": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T18:13:05Z",
+    "stars": 0,
+    "description": "**Double Pendulum Simulation**  An interactive physics simulation showcasing the fascinating motion of a double pendulum, exploring gravity, classical mechanics, and chaotic motion through dynamic visualizations.",
+    "htmlUrl": "https://github.com/itzSomnath/Double-Pendulum"
+  },
+  "itzSomnath/Falling-Sand": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T18:48:37Z",
+    "stars": 0,
+    "description": "Falling Sand – Particle Simulation.   An interactive creative-coding experiment that transforms simple algorithms into dynamic particle art. Watch colorful sand particles fall, collide, and interact, exploring gravity and emergent patterns through code.",
+    "htmlUrl": "https://github.com/itzSomnath/Falling-Sand"
+  },
+  "itzSomnath/Flower-Generative-Art": {
+    "language": "CSS",
+    "pushedAt": "2026-12-17T18:57:12Z",
+    "stars": 0,
+    "description": "**Flower – Generative Art & Creative Coding**  A nature-inspired creative-coding experiment that transforms code into a vibrant digital garden. Featuring glowing flowers, flowing leaves, and delicate butterfly details, it explores the artistic possibilities of colors, shapes, and generative visuals.",
+    "htmlUrl": "https://github.com/itzSomnath/Flower-Generative-Art"
+  },
+  "itzSomnath/Fluid-Dynamics-Simulation": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T19:46:20Z",
+    "stars": 0,
+    "description": "**Fluid Dynamics Simulation**  A real-time 2D fluid simulation in p5.js based on Jos Stam's stable-fluids method, where swirling, colourful dye is carried by a noise-driven flow.",
+    "htmlUrl": "https://github.com/itzSomnath/Fluid-Dynamics-Simulation"
+  },
+  "itzSomnath/Fractal-Trees": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T19:46:29Z",
+    "stars": 0,
+    "description": "**Fractal Trees – Recursive Branching**  An interactive recursive fractal tree in p5.js: move the slider to change the branching angle and watch the whole tree re-grow.",
+    "htmlUrl": "https://github.com/itzSomnath/Fractal-Trees"
+  },
+  "itzSomnath/Ice-Cream-Slider": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T19:46:41Z",
+    "stars": 0,
+    "description": "**Ice-Cream Slider – Interactive Product Showcase**  An animated product slider for three ice-cream flavours: hover to expand a column, click to open it full-screen with rotating fruit, price and next/back navigation.",
+    "htmlUrl": "https://github.com/itzSomnath/Ice-Cream-Slider"
+  },
+  "itzSomnath/Lorenz-Attractor": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T20:29:10Z",
+    "stars": 0,
+    "description": "**The Lorenz Attractor**  A 3D visualization of the chaotic Lorenz system in p5.js, tracing a rainbow trail as the equations are integrated frame by frame; move the mouse to orbit the camera.",
+    "htmlUrl": "https://github.com/itzSomnath/Lorenz-Attractor"
+  },
+  "itzSomnath/Manim-Math-Animations": {
+    "language": "Python",
+    "pushedAt": "2026-12-17T20:17:23Z",
+    "stars": 0,
+    "description": "**Mathematical Animations with Manim**  Calculus and geometry concepts (derivatives, Riemann sums, arc length, vector fields and surfaces of revolution) animated in Python with the Manim library.",
+    "htmlUrl": "https://github.com/itzSomnath/Manim-Math-Animations"
+  },
+  "itzSomnath/Mathematical-Art-Butterfly": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T20:27:30Z",
+    "stars": 0,
+    "description": "**The Beauty of Mathematical Art – Butterfly Curve**  A parametric butterfly curve drawn point by point on an HTML canvas, its colour shifting through the spectrum as the polar equation unfolds.",
+    "htmlUrl": "https://github.com/itzSomnath/Mathematical-Art-Butterfly"
+  },
+  "itzSomnath/Planet-Space-Tour": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T20:19:06Z",
+    "stars": 0,
+    "description": "**Planet – Space Tour Slider**  An animated space-themed slider that rotates through the Sun, Earth, Mars and Jupiter, with facts about each and a spinning galaxy backdrop.",
+    "htmlUrl": "https://github.com/itzSomnath/Planet-Space-Tour"
+  },
+  "itzSomnath/QR-Code-Generator": {
+    "language": "CSS",
+    "pushedAt": "2026-12-17T20:20:47Z",
+    "stars": 0,
+    "description": "**QR Code Generator**  A simple web app that turns any text or URL into a downloadable QR code, with sizes from 100×100 to 1000×1000 pixels.",
+    "htmlUrl": "https://github.com/itzSomnath/QR-Code-Generator"
+  },
+  "itzSomnath/SadhanaPath-App": {
+    "language": null,
+    "pushedAt": "2026-12-23T03:38:40Z",
+    "stars": 0,
+    "description": "SadhanaPath: a daily Sadhana, Japa and reading tracker for Android. Download the APK here.",
+    "htmlUrl": "https://github.com/itzSomnath/SadhanaPath-App"
+  },
+  "itzSomnath/Shoe-Slider": {
+    "language": "CSS",
+    "pushedAt": "2026-12-17T20:22:28Z",
+    "stars": 0,
+    "description": "**Shoe Slider – Interactive Product Showcase**  An interactive sneaker showcase: click a colour panel to expand it, enlarge its title and tilt the shoe into focus with smooth CSS transitions.",
+    "htmlUrl": "https://github.com/itzSomnath/Shoe-Slider"
+  },
+  "itzSomnath/Snake-Game": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T20:24:07Z",
+    "stars": 0,
+    "description": "**Snake Game**  The classic Snake arcade game on an HTML canvas: steer with the arrow keys, eat apples to grow and avoid running into your own tail.",
+    "htmlUrl": "https://github.com/itzSomnath/Snake-Game"
+  },
+  "itzSomnath/Soft-Body-Character": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T20:25:49Z",
+    "stars": 0,
+    "description": "**Soft Body Character – Spring Physics**  A squishy, draggable soft-body character built with p5.js and toxiclibs.js Verlet physics, made of particles joined by springs. Includes an enhanced version with eyes and antennae.",
+    "htmlUrl": "https://github.com/itzSomnath/Soft-Body-Character"
+  },
+  "itzSomnath/Somnath-Portfolio": {
+    "language": "TypeScript",
+    "pushedAt": "2026-12-19T09:38:49Z",
+    "stars": 0,
+    "description": "**Somnath – Creative & Technical Portfolio**  A personal portfolio website that brings coding projects, visual editing and photography together under one identity. Built with Next.js, React, TypeScript and Tailwind CSS, featuring live project previews, a working contact form and auto-generated CVs. Hosted on Vercel.",
+    "htmlUrl": "https://github.com/itzSomnath/Somnath-Portfolio"
+  },
+  "itzSomnath/Tic-Tac-Toe": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T20:30:50Z",
+    "stars": 0,
+    "description": "**Tic Tac Toe**  A two-player Tic Tac Toe game built with HTML, CSS and JavaScript, with winner and draw detection and new-game and reset buttons.",
+    "htmlUrl": "https://github.com/itzSomnath/Tic-Tac-Toe"
+  },
+  "itzSomnath/Velora-Visuals": {
+    "language": "CSS",
+    "pushedAt": "2026-12-18T03:12:16Z",
+    "stars": 0,
+    "description": "**Velora Visuals – Photography & Videography Studio Website**  A cinematic single-page website for a wedding and events photography studio in Durgapur, with an auto-loading photo portfolio, team and testimonials, and a booking form backed by Google Apps Script.",
+    "htmlUrl": "https://github.com/itzSomnath/Velora-Visuals"
+  },
+  "itzSomnath/Voronoi-Bouncing-Points": {
+    "language": "JavaScript",
+    "pushedAt": "2026-12-17T20:32:30Z",
+    "stars": 0,
+    "description": "**Voronoi Bouncing Points**  Two hundred bouncing points whose Voronoi diagram is recomputed every frame with d3-delaunay and drawn in p5.js, creating an ever-shifting cellular pattern.",
+    "htmlUrl": "https://github.com/itzSomnath/Voronoi-Bouncing-Points"
+  }
+}

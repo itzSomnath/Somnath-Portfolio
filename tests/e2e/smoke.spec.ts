@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 const ROUTES = [
   "/", "/work", "/work/visual-editing", "/work/photo-editing", "/work/photography", "/work/coding",
   "/work/visual-editing/vijay-saniya-pre-wedding", "/work/visual-editing/the-unheard", "/work/photography/rash-purnima", "/work/photo-editing/durga-puja-clay-to-pandal",
-  "/work/coding/somnath-portfolio", "/work/coding/manim-math-animations", "/work/coding/binary-tree-python",
+  "/work/coding/sadhanapath", "/work/coding/somnath-portfolio", "/work/coding/manim-math-animations", "/work/coding/binary-tree-python",
   "/about", "/experience", "/resume", "/contact", "/privacy",
 ];
 
