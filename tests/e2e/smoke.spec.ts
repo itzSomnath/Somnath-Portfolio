@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 const ROUTES = [
   "/", "/work", "/work/visual-editing", "/work/photo-editing", "/work/photography", "/work/coding",
   "/work/visual-editing/vijay-saniya-pre-wedding", "/work/visual-editing/the-unheard", "/work/photography/rash-purnima", "/work/photo-editing/durga-puja-clay-to-pandal",
-  "/work/coding/sadhanapath", "/work/coding/somnath-portfolio", "/work/coding/manim-math-animations", "/work/coding/binary-tree-python",
+  "/work/coding/ai-video-automation", "/work/coding/seva-setu", "/work/coding/sadhanapath", "/work/coding/somnath-portfolio", "/work/coding/manim-math-animations", "/work/coding/binary-tree-python",
   "/about", "/experience", "/resume", "/contact", "/privacy",
 ];
 
@@ -29,7 +29,7 @@ test.describe("every page", () => {
 });
 
 test.describe("accessibility (axe, WCAG 2.2 AA)", () => {
-  for (const path of ["/", "/work/photography", "/work/coding/somnath-portfolio", "/about", "/contact", "/resume"]) {
+  for (const path of ["/", "/work/photography", "/work/coding/somnath-portfolio", "/work/coding/ai-video-automation", "/work/coding/seva-setu", "/about", "/contact", "/resume"]) {
     test(`${path} has no serious violations`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(path);

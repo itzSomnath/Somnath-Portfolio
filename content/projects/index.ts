@@ -24,6 +24,8 @@ import coding_double_pendulum from "./coding/double-pendulum";
 import coding_falling_sand from "./coding/falling-sand";
 import coding_flower_generative_art from "./coding/flower-generative-art";
 import coding_doodle_jump_game from "./coding/doodle-jump-game";
+import coding_ai_video_automation from "./coding/ai-video-automation";
+import coding_seva_setu from "./coding/seva-setu";
 import coding_sadhanapath from "./coding/sadhanapath";
 import coding_somnath_portfolio from "./coding/somnath-portfolio";
 import coding_velora_visuals from "./coding/velora-visuals";
@@ -71,6 +73,8 @@ export const projectInputs: ProjectInput[] = [
   coding_falling_sand,
   coding_flower_generative_art,
   coding_doodle_jump_game,
+  coding_ai_video_automation,
+  coding_seva_setu,
   coding_sadhanapath,
   coding_somnath_portfolio,
   coding_velora_visuals,

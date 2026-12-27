@@ -15,6 +15,8 @@ import { Gallery } from "@/components/media/Gallery";
 import { VideoManagerProvider } from "@/hooks/VideoManager";
 import { PreviewFrame } from "./PreviewFrame";
 import { ProjectLinks } from "./ProjectLinks";
+import { FlowDiagram } from "./FlowDiagram";
+import { PostList } from "./PostList";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 /**
@@ -240,6 +242,39 @@ function StandardBody({ project: p }: { project: Project }) {
         </section>
       )}
 
+      {/* 4b · HOW IT WORKS (diagram) */}
+      {cs.flow && (
+        <section aria-labelledby="how" className="section bg-surface">
+          <Container>
+            <h2 id="how" className="t-h2">How it works</h2>
+            <span className="gold-rule mb-10 mt-5" aria-hidden="true" />
+            <FlowDiagram flow={cs.flow} />
+          </Container>
+        </section>
+      )}
+
+      {/* 4c · PUBLISHED POSTS */}
+      {!!p.posts?.length && (
+        <section aria-labelledby="posts" className="section bg-bg">
+          <Container>
+            <h2 id="posts" className="t-h2">Watch the videos</h2>
+            <span className="gold-rule mb-10 mt-5" aria-hidden="true" />
+            <PostList posts={p.posts} />
+          </Container>
+        </section>
+      )}
+
+      {/* Coding: screens come before the tools, right after the diagram */}
+      {p.discipline === "coding" && !!stills?.length && (
+        <section aria-labelledby="gallery" className={`section ${p.posts?.length ? "bg-surface" : "bg-bg"}`}>
+          <Container>
+            <h2 id="gallery" className="t-h2">A look inside</h2>
+            <span className="gold-rule mb-10 mt-5" aria-hidden="true" />
+            <Gallery images={stills} title={p.title} layout="grid" />
+          </Container>
+        </section>
+      )}
+
       {/* 5 · SOFTWARE / TOOLS  ·  6 · FINAL OUTPUT */}
       {(tools?.length || cs.technologies?.length || cs.output?.length || cs.challenges?.length || cs.result) && (
         <section aria-label="Tools and output" className="section bg-bg">
@@ -285,7 +320,7 @@ function StandardBody({ project: p }: { project: Project }) {
       )}
 
       {/* 7 · STILLS / GALLERY */}
-      {!!stills?.length && (
+      {p.discipline !== "coding" && !!stills?.length && (
         <section aria-labelledby="gallery" className="section bg-surface">
           <Container>
             <h2 id="gallery" className="t-h2">{isPhoto(p) ? "The series" : "Stills"}</h2>

@@ -25,12 +25,15 @@ export function Gallery({
   syncHash = false,
   pageSize = 18,
   filterable = false,
+  layout = "columns",
 }: {
   images: GalleryImage[];
   title: string;
   syncHash?: boolean;
   pageSize?: number;
   filterable?: boolean;
+  /** "grid": screenshots of one size, the first one across the full width when their number is odd */
+  layout?: "columns" | "grid";
 }) {
   const filter = useActiveFilterSafe(filterable);
   const visibleSet = useMemo(
@@ -84,7 +87,7 @@ export function Gallery({
         type="button"
         onClick={(e) => openAt(index, e.currentTarget)}
         className="block w-full overflow-hidden bg-bg-alt"
-        aria-label={`Open photograph ${index + 1}${item.caption ? `: ${item.caption.replace(/\[EDIT[^\]]*\]/g, "").trim()}` : ""} in lightbox`}
+        aria-label={`Open ${layout === "grid" ? "picture" : "photograph"} ${index + 1}${item.caption ? `: ${item.caption.replace(/\[EDIT[^\]]*\]/g, "").trim()}` : ""} in lightbox`}
       >
         <ResponsiveImage media={item} sizes={sizes} className="transition-transform duration-[450ms] ease-brand group-hover:scale-[1.03]" />
       </button>
@@ -98,22 +101,34 @@ export function Gallery({
 
   return (
     <div>
+      {layout === "grid" && (
+        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
+          {shown.map((item, index) => {
+            const wide = index === 0 && shown.length % 2 === 1;
+            return (
+              <div key={item.src} className={wide ? "sm:col-span-2" : ""}>
+                {tile({ item, index }, wide ? "(min-width:1440px) 1344px, 100vw" : "(min-width:640px) 50vw, 100vw")}
+              </div>
+            );
+          })}
+        </div>
+      )}
       {/* Desktop: 3 asymmetric columns */}
-      <div className="hidden gap-6 lg:flex">
+      {layout === "columns" && <div className="hidden gap-6 lg:flex">
         {desktop.map((col, c) => (
           <div key={c} className="flex min-w-0 flex-col gap-10" style={{ flex: `${DESKTOP_WEIGHTS[c]} 1 0` }}>
             {col.map((x) => tile(x, `(min-width:1440px) ${Math.round((DESKTOP_WEIGHTS[c] / 1296) * 1280)}px, ${Math.round((DESKTOP_WEIGHTS[c] / 1296) * 100)}vw`))}
           </div>
         ))}
-      </div>
+      </div>}
       {/* Mobile & tablet: 2 columns */}
-      <div className="flex gap-4 sm:gap-5 lg:hidden">
+      {layout === "columns" && <div className="flex gap-4 sm:gap-5 lg:hidden">
         {mobile.map((col, c) => (
           <div key={c} className="flex min-w-0 flex-1 flex-col gap-6">
             {col.map((x) => tile(x, "50vw"))}
           </div>
         ))}
-      </div>
+      </div>}
 
       {visibleSet.length > count && (
         <div className="mt-12 flex justify-center">

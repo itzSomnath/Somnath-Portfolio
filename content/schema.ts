@@ -72,6 +72,41 @@ export const PreviewSchema = z.discriminatedUnion("kind", [
 ]);
 export type Preview = z.infer<typeof PreviewSchema>;
 
+/** "How it works" diagram: lanes from top to bottom, steps from left to right (components/project/FlowDiagram.tsx) */
+export const FlowSchema = z.object({
+  lanes: z
+    .array(
+      z.object({
+        label: z.string(),
+        note: z.string().optional(),
+        steps: z
+          .array(
+            z.object({
+              title: z.string(),
+              text: z.string(),
+              icon: z.enum(["story", "script", "voice", "picture", "animate", "sound", "check", "approve", "publish", "learn", "qr", "star", "share", "database", "privacy", "dashboard", "call", "report"]),
+            }),
+          )
+          .min(1)
+          .max(4),
+      }),
+    )
+    .min(1),
+  /** What sends the work back, or what happens when something fails */
+  loop: z.string().optional(),
+});
+export type Flow = z.infer<typeof FlowSchema>;
+
+/** A published post (reel, short) with its links */
+export const PostSchema = z.object({
+  title: z.string(),
+  /** Language of the title when it is not English, e.g. "hi-Latn" */
+  lang: z.string().optional(),
+  cover: MediaSchema,
+  links: z.array(z.object({ kind: z.enum(["youtube", "instagram", "facebook"]), href: z.string().url() })).min(1),
+});
+export type Post = z.infer<typeof PostSchema>;
+
 export const CaseStudySchema = z.object({
   overview: z.string().optional(),
   objective: z.string().optional(),
@@ -79,6 +114,7 @@ export const CaseStudySchema = z.object({
   creativeApproach: z.string().optional(),
   designApproach: z.string().optional(),
   process: z.array(z.string()).optional(),
+  flow: FlowSchema.optional(),
   components: z.array(z.string()).optional(),
   technologies: z.array(z.string()).optional(),
   challenges: z.array(z.object({ challenge: z.string(), solution: z.string() })).optional(),
@@ -113,6 +149,7 @@ export const ProjectSchema = z.object({
   software: z.array(z.string()).optional(),
   stack: z.array(z.string()).optional(),
   links: z.array(LinkSchema).optional(),
+  posts: z.array(PostSchema).optional(),
   credits: z.array(z.object({ name: z.string(), role: z.string(), /** e.g. the person's Instagram */ href: z.string().url().optional() })).optional(),
   caseStudy: CaseStudySchema.optional(),
   /** Photography series details */
