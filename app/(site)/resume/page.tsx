@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { cv } from "@/content/cv";
 import { formatDate } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";

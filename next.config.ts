@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
+import { DEVICE_WIDTHS, SMALL_WIDTHS, imageVersion, variantsReady } from "./scripts/image-variants.mjs";
 
 /**
  * next.config.ts
@@ -14,13 +16,20 @@ const isPreview = process.env.VERCEL_ENV === "preview";
 const demoOrigin = process.env.NEXT_PUBLIC_DEMO_ORIGIN ?? "";
 const videoOrigin = process.env.NEXT_PUBLIC_VIDEO_ORIGIN ?? "";
 
+/**
+ * Optional second address for files that never change (scripts, styles, fonts, pictures, videos), for example a
+ * Cloudflare Pages project: then this host only answers the page itself. Empty = everything from this host.
+ * See docs/TRAFFIC.md.
+ */
+const assetOrigin = (process.env.NEXT_PUBLIC_ASSET_ORIGIN ?? "").replace(/\/$/, "");
+
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com",
-  "style-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com ${assetOrigin}`.trim(),
+  `style-src 'self' 'unsafe-inline' ${assetOrigin}`.trim(),
   "img-src 'self' data: blob: https:",
-  "font-src 'self'",
-  `media-src 'self' blob: ${videoOrigin}`.trim(),
+  `font-src 'self' ${assetOrigin}`.trim(),
+  `media-src 'self' blob: ${videoOrigin} ${assetOrigin}`.trim(),
   `frame-src 'self' https://challenges.cloudflare.com https://www.youtube-nocookie.com https://player.vimeo.com https://itzsomnath.github.io ${demoOrigin}`.trim(),
   "connect-src 'self' https://cloudflareinsights.com",
   "frame-ancestors 'none'",
@@ -40,6 +49,11 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  assetPrefix: assetOrigin || undefined,
+  experimental: {
+    // Fewer, larger script files: every file is a request that counts against the plan.
+    turbopackChunking: { minChunkSize: 60_000, maxMergeChunkSize: 200_000, maxChunkCountPerGroup: 8 },
+  },
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
@@ -52,9 +66,11 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [480, 640, 960, 1280, 1600, 2000, 2560],
-    imageSizes: [96, 192, 320, 400],
+    // All sizes are made at build time (scripts/image-variants.mjs); the host never resizes a picture.
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+    deviceSizes: DEVICE_WIDTHS,
+    imageSizes: SMALL_WIDTHS,
     qualities: [55, 75, 82],
   },
   async headers() {
@@ -76,6 +92,15 @@ const nextConfig: NextConfig = {
       {
         source: "/videos/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
+      },
+      {
+        // The address holds a hash of the pictures, so a file never changes.
+        source: "/img/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
     ];
   },
@@ -101,4 +126,9 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default function config(phase: string): NextConfig {
+  if (process.env.NODE_ENV !== "production") return nextConfig;
+  const version = imageVersion();
+  if (phase === PHASE_PRODUCTION_BUILD && !variantsReady(version)) throw new Error("The picture sizes are missing. Build with: npm run build");
+  return { ...nextConfig, env: { IMG_BASE: `${assetOrigin}/img/${version}` } };
+}

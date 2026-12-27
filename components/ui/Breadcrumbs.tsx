@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 
 /** Visible breadcrumb trail (BreadcrumbList JSON-LD is added by the page). */
 export function Breadcrumbs({ items }: { items: { name: string; href: string }[] }) {

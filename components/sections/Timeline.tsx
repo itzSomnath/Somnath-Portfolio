@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { TimelineEntry } from "@/content/profile";
 import { EditText } from "@/components/ui/EditText";
 

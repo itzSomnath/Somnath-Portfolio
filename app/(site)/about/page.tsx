@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { asset } from "@/lib/asset";
+import Link from "@/components/ui/Link";
 import type { CSSProperties, ReactNode } from "react";
 import { about } from "@/content/about";
 import { timeline } from "@/content/profile";
@@ -160,7 +161,7 @@ export default function AboutPage() {
           <SectionHead n="04" eyebrow="Experience & collaboration" title="Where I work, and who I work with" id="experience" />
           <article className="grid items-center gap-6 rounded-card border border-line bg-surface p-6 sm:grid-cols-[auto_1fr_auto] sm:p-8" data-reveal>
             {/* eslint-disable-next-line @next/next/no-img-element -- small static logo */}
-            <img src={about.role.logo} alt="" width={88} height={88} className="size-20 rounded-full border border-line bg-white object-cover sm:size-22" />
+            <img loading="lazy" decoding="async" src={asset(about.role.logo)} alt="" width={88} height={88} className="size-20 rounded-full border border-line bg-white object-cover sm:size-22" />
             <div>
               <p className="t-eyebrow text-accent-text">{about.role.when}</p>
               <h3 className="t-h3 mt-1">{about.role.organisation}</h3>
@@ -185,7 +186,7 @@ export default function AboutPage() {
                     <div className="flex items-start justify-between gap-4">
                       {e.logo ? (
                         // eslint-disable-next-line @next/next/no-img-element -- small static logo
-                        <img src={e.logo} alt="" width={64} height={64} className="size-16 rounded-full border border-line bg-white object-contain" />
+                        <img loading="lazy" decoding="async" src={asset(e.logo)} alt="" width={64} height={64} className="size-16 rounded-full border border-line bg-white object-contain" />
                       ) : (
                         <span aria-hidden="true" className="grid size-16 place-items-center rounded-full border border-line bg-bg-alt text-accent-text">
                           <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -230,7 +231,7 @@ export default function AboutPage() {
                       <span className="flex shrink-0 items-center gap-1">
                         {[t.logo, t.logo2].filter(Boolean).map((src) => (
                           // eslint-disable-next-line @next/next/no-img-element -- small static logo
-                          <img key={src} src={src} alt="" width={28} height={28} className="size-7 rounded-[0.4rem] object-contain" />
+                          <img loading="lazy" decoding="async" key={src} src={src && asset(src)} alt="" width={28} height={28} className="size-7 rounded-[0.4rem] object-contain" />
                         ))}
                       </span>
                       <span className="text-[0.9375rem] font-semibold leading-tight">{t.name}</span>

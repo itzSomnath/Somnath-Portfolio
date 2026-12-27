@@ -80,3 +80,30 @@ test("security headers", async ({ request }) => {
   const api = await request.get("/api/contact");
   expect(api.status()).toBe(405);
 });
+
+test("a visit stays small: ready-made pictures, no pages loaded in advance, few requests", async ({ page }) => {
+  // The free plan allows 1,000,000 requests a month (docs/TRAFFIC.md). Raise the numbers only on purpose.
+  const urls: string[] = [];
+  page.on("request", (r) => urls.push(r.url()));
+  await page.goto("/", { waitUntil: "load" });
+  await page.waitForTimeout(1000);
+  expect(urls.length, "requests before scrolling").toBeLessThanOrEqual(32);
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 600) {
+      scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 150));
+    }
+  });
+  expect(urls.filter((u) => u.includes("/_next/image")), "pictures resized by the host").toEqual([]);
+  expect(urls.filter((u) => u.includes("_rsc=")), "pages loaded in advance").toEqual([]);
+  expect(urls.some((u) => /\/img\/[0-9a-f]+\/.+\.avif$/.test(u))).toBe(true);
+  expect(urls.length, "requests after scrolling").toBeLessThanOrEqual(60);
+});
+
+test("share images are drawn at build time", async ({ request, page }) => {
+  await page.goto("/work/coding/seva-setu");
+  const og = new URL((await page.locator('meta[property="og:image"]').first().getAttribute("content"))!);
+  const r = await request.get(og.pathname + og.search);
+  expect(r.headers()["content-type"]).toBe("image/png");
+  expect(r.headers()["x-nextjs-cache"] ?? r.headers()["x-nextjs-prerender"]).toBeTruthy();
+});

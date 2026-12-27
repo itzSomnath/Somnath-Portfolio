@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { CSSProperties } from "react";
 import { disciplines } from "@/content/disciplines";
 import { siteMedia } from "@/content/site-media";

@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -36,19 +37,20 @@ async function publicImageAsPng(src: string, width: number, height: number) {
   }
 }
 
-export async function renderOg({
-  eyebrow,
-  title,
-  italic,
-  footer,
-  image,
-}: {
-  eyebrow: string;
-  title: string;
-  italic?: string;
-  footer?: string;
-  image?: string;
-}) {
+type OgText = { eyebrow: string; title: string; italic?: string; footer?: string; image?: string };
+
+/** The finished picture. Cached, so each one is drawn once at build time and never during a visit. */
+async function drawOg(text: OgText) {
+  "use cache";
+  cacheLife("max");
+  return (await imageOf(text)).arrayBuffer();
+}
+
+export async function renderOg(text: OgText) {
+  return new Response(await drawOg(text), { headers: { "Content-Type": "image/png" } });
+}
+
+async function imageOf({ eyebrow, title, italic, footer, image }: OgText) {
   const img = image ? await publicImageAsPng(image, 400, 500) : null;
   return new ImageResponse(
     (

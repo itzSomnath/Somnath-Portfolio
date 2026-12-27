@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import type { CSSProperties } from "react";
 import { collaborators } from "@/content/collaborators";
 import { SocialIcon, SOCIAL_NAME, type SocialKind } from "@/components/ui/SocialIcon";
@@ -26,7 +27,7 @@ export function Collaborators({ className = "", title = "Collaborated with", exc
             >
               {c.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element -- small static logo
-                <img src={c.logo} alt="" width={56} height={56} className="size-14 shrink-0 rounded-full border border-line bg-white object-cover" />
+                <img loading="lazy" decoding="async" src={asset(c.logo)} alt="" width={56} height={56} className="size-14 shrink-0 rounded-full border border-line bg-white object-cover" />
               ) : (
                 <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-full border border-line bg-bg-alt font-display text-xl italic text-accent-text">
                   {initials}

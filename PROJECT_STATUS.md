@@ -111,3 +111,8 @@ going public), which need your approval and accounts.
 - Home, header, hero, 404 and Work hub now show four disciplines; Photo Edit card uses a plain Durga Puja crop until a designed card exists.
 - Skill evidence links on About that pointed at deleted sample projects now point at real work.
 - Follow-up (same day): the Photo Edit and Photography pages now show every photo in ONE gallery — no featured banner, filters or series list. Credits are shown once above the gallery.
+
+## 2026-12-27 — Traffic
+
+- Two new coding projects (AI Video Automation, Seva Setu) with "How it works" diagrams.
+- The site was prepared for many visitors: see docs/TRAFFIC.md for the numbers, the plan limits and the prepared second address.

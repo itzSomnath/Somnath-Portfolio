@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { CSSProperties, ReactNode } from "react";
 import type { DisciplineId, Media, Project } from "@/content/schema";
 import { getProjects, getProjectsByDiscipline, projectHref, projectYear } from "@/lib/projects";

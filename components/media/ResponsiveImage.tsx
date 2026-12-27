@@ -1,5 +1,5 @@
-import Image from "next/image";
 import type { Media } from "@/content/schema";
+import { Picture } from "./Picture";
 import blurMap from "@/content/generated/blur.json";
 
 const BLUR = blurMap as Record<string, string>;
@@ -25,7 +25,7 @@ type Props = {
 };
 
 /**
- * ResponsiveImage — next/image with srcset/sizes, AVIF/WebP, lazy loading,
+ * ResponsiveImage — ready-made AVIF/WebP files with srcset/sizes, lazy loading,
  * fixed dimensions (no layout shift) and a blur-up placeholder (Part 04).
  */
 export function ResponsiveImage({ media, sizes, preload = false, className = "", fill = false, decorative = false, quality = 75 }: Props) {
@@ -42,7 +42,7 @@ export function ResponsiveImage({ media, sizes, preload = false, className = "",
   };
   if (fill) {
     return (
-      <Image
+      <Picture
         {...common}
         alt={common.alt}
         fill
@@ -51,7 +51,7 @@ export function ResponsiveImage({ media, sizes, preload = false, className = "",
       />
     );
   }
-  return <Image {...common} alt={common.alt} width={media.w} height={media.h} className={`h-auto w-full ${className}`} />;
+  return <Picture {...common} alt={common.alt} width={media.w} height={media.h} className={`h-auto w-full ${className}`} />;
 }
 
 /** CSS aspect-ratio string from a ratio label like "16:9". */

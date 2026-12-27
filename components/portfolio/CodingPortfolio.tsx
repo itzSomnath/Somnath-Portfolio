@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { getDiscipline } from "@/content/disciplines";
 import { site } from "@/content/site";
 import { getProjectsByDiscipline, projectHref } from "@/lib/projects";

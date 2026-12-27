@@ -45,7 +45,9 @@ export async function POST(req: NextRequest) {
   }
 
   const ip = clientIp(req);
-  const limit = rateLimit(`contact:${ip}`);
+  // Per visitor, then for everybody together: a flood from many addresses must not use up the e-mail quota
+  const own = rateLimit(`contact:${ip}`);
+  const limit = own.ok ? rateLimit("contact:everybody", 60) : own;
   if (!limit.ok) {
     return json(429, { error: "Too many messages in a short time. Please try again later or email me directly." }, { "Retry-After": String(limit.retryAfter) });
   }

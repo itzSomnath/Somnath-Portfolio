@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, type TouchEvent } from "react";
-import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Media } from "@/content/schema";
+import { Picture } from "./Picture";
+import { avifLoader } from "@/lib/image-loader";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { EditText } from "@/components/ui/EditText";
 
@@ -59,7 +60,7 @@ export function Lightbox({
     [index - 1, index + 1].forEach((i) => {
       const m = images[(i + images.length) % images.length];
       const img = new window.Image();
-      img.src = `/_next/image?url=${encodeURIComponent(m.src)}&w=1600&q=82`;
+      img.src = avifLoader(m.src)?.({ src: m.src, width: 1600 }) ?? m.src;
     });
   }, [index, images]);
 
@@ -106,7 +107,7 @@ export function Lightbox({
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-20">
         <figure className="flex max-h-full max-w-full flex-col items-center">
           <div className="border-[10px] border-surface bg-surface shadow-lift sm:border-[14px]">
-            <Image
+            <Picture
               key={m.src}
               src={m.src}
               alt={m.alt}
@@ -160,7 +161,7 @@ export function Lightbox({
                 aria-current={i === index ? "true" : undefined}
                 className={`relative block h-14 w-20 overflow-hidden border-2 transition-colors ${i === index ? "border-accent" : "border-transparent opacity-70 hover:opacity-100"}`}
               >
-                <Image src={img.src} alt="" fill sizes="80px" className="object-cover" />
+                <Picture src={img.src} alt="" fill sizes="80px" className="object-cover" />
               </button>
             </li>
           ))}

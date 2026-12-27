@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Maximize, Minimize, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import type { Video } from "@/content/schema";
@@ -44,7 +45,7 @@ export function VideoPlayer({ video, title, mode = "auto", variant = "featured",
   const [announce, setAnnounce] = useState("");
   const [hasPlayed, setHasPlayed] = useState(false);
 
-  const src = video.src;
+  const src = video.src && asset(video.src);
 
   // Register with the page's single manager
   useEffect(() => {
@@ -68,22 +69,21 @@ export function VideoPlayer({ video, title, mode = "auto", variant = "featured",
     stall.current = null;
   };
 
-  // Attach the source only near the viewport (and never on constrained connections
-  // until the visitor asks); release it again when far away to free memory.
+  // Attach the source only when this video is about to play, so that scrolling past costs
+  // nothing but the poster; release it again when far away to free memory.
   useEffect(() => {
     const v = vid.current;
     if (!v || !src) return;
-    const want = (near && !manager.limited) || active;
-    if (want && !v.getAttribute("src")) {
+    if (active && !v.getAttribute("src")) {
       v.preload = "metadata";
       v.src = src;
-    } else if (!want && !near && v.getAttribute("src")) {
+    } else if (!active && !near && v.getAttribute("src")) {
       v.pause();
       v.removeAttribute("src");
       v.load();
       setStatus((s) => (s === "error" ? s : "idle"));
     }
-  }, [near, active, src, manager.limited]);
+  }, [near, active, src]);
 
   // Play / pause when the manager changes the active video
   useEffect(() => {

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { site } from "@/content/site";
 import { disciplines } from "@/content/disciplines";
 import { Container, Eyebrow } from "@/components/ui/Primitives";

@@ -7,10 +7,13 @@ import { chooseActive, isLimitedEnvironment, type Candidate } from "@/lib/video"
  * One manager, one observer, one active video (Part 07).
  *  - IntersectionObserver (thresholds 0/.25/.6/1, rootMargin 200px) tracks every registered video
  *  - Only the closest "auto" video ≥ 60 % visible plays; everything else shows its poster
- *  - Sources attach only near the viewport and are released when far away
+ *  - An "auto" video starts after it has been the chosen one for SETTLE_MS: scrolling past loads nothing
+ *  - Sources attach when a video starts and are released when far away
  *  - Page Visibility: hidden tab pauses everything
  *  - Starting a video re-mutes any other unmuted video
  */
+
+const SETTLE_MS = 400;
 
 type Entry = {
   id: string;
@@ -53,6 +56,7 @@ export function VideoManagerProvider({ children }: { children: ReactNode }) {
   const limitedRef = useRef(false);
   const io = useRef<IntersectionObserver | null>(null);
   const raf = useRef(0);
+  const settle = useRef<{ id: string; timer: number } | null>(null);
 
   const apply = useCallback((next: string | null) => {
     if (activeRef.current === next) return;
@@ -61,8 +65,22 @@ export function VideoManagerProvider({ children }: { children: ReactNode }) {
     entries.current.forEach((e) => e.setActive(e.id === next));
   }, []);
 
+  /** Null, the playing video and a video the visitor started apply at once; a new "auto" video has to settle */
+  const choose = useCallback((next: string | null) => {
+    if (next && settle.current?.id === next && next !== pinned.current) return;
+    if (settle.current) clearTimeout(settle.current.timer);
+    settle.current = null;
+    if (!next || next === activeRef.current || next === pinned.current) return apply(next);
+    apply(null);
+    const start = () => {
+      settle.current = null;
+      if (!document.hidden && entries.current.has(next) && !userPaused.current.has(next)) apply(next);
+    };
+    settle.current = { id: next, timer: window.setTimeout(start, SETTLE_MS) };
+  }, [apply]);
+
   const evaluate = useCallback(() => {
-    if (typeof document !== "undefined" && document.hidden) return apply(null);
+    if (typeof document !== "undefined" && document.hidden) return choose(null);
     const vh = window.innerHeight;
     const vw = window.innerWidth;
     const candidates: Candidate[] = [];
@@ -73,8 +91,8 @@ export function VideoManagerProvider({ children }: { children: ReactNode }) {
       const dy = r.top + r.height / 2 - vh / 2;
       candidates.push({ id: e.id, ratio: e.ratio, distance: Math.hypot(dx, dy), mode: e.mode });
     });
-    apply(chooseActive(candidates, pinned.current, limitedRef.current));
-  }, [apply]);
+    choose(chooseActive(candidates, pinned.current, limitedRef.current));
+  }, [choose]);
 
   const schedule = useCallback(() => {
     cancelAnimationFrame(raf.current);
@@ -115,7 +133,7 @@ export function VideoManagerProvider({ children }: { children: ReactNode }) {
     );
     entries.current.forEach((e) => io.current!.observe(e.el));
 
-    const onVis = () => (document.hidden ? apply(null) : schedule());
+    const onVis = () => (document.hidden ? choose(null) : schedule());
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("scroll", schedule, { passive: true, capture: true });
     window.addEventListener("resize", schedule, { passive: true });
@@ -128,8 +146,9 @@ export function VideoManagerProvider({ children }: { children: ReactNode }) {
       window.removeEventListener("scroll", schedule, { capture: true });
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(raf.current);
+      choose(null);
     };
-  }, [apply, schedule]);
+  }, [choose, schedule]);
 
   const register = useCallback<Ctx["register"]>(
     (e) => {

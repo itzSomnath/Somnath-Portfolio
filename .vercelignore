@@ -8,3 +8,7 @@
 /coverage/
 /.next/
 /node_modules/
+
+# picture sizes, made by npm run build
+/public/img/
+/.assets/

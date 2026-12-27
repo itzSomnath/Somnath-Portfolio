@@ -51,3 +51,7 @@ next-env.d.ts
 
 # confidential source document — keep out of the repo
 /SOMNATH_Website_Blueprint_v1.0.pdf
+
+# picture sizes, made by npm run build
+/public/img/
+/.assets/

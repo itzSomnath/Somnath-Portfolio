@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 — Ready for many visitors
+
+- A full visit to the home page needs 46 requests instead of 89. Pictures are made in every size at build time, linked pages load
+  only on intent, videos load only when they play, and share images are drawn once. Details and limits: docs/TRAFFIC.md.
+- Build with `npm run build` from now on.
+
 ## [Unreleased] — 2026-12-16
 - Complete site per Blueprint v1.0: home, work index, four discipline portfolios, case-study template,
   about, experience, resume (two generated PDFs), contact form with spam protection, privacy, 404.

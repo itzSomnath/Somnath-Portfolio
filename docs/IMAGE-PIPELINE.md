@@ -7,7 +7,7 @@
    - writes `public/images/<folder>/<name>.webp` and a 16 px blur placeholder into `content/generated/blur.json`.
 3. Reference it in the project file: `{ src: "/images/photography/name.webp", alt: "…", w: 2560, h: 1707 }`
    (the script prints the dimensions). Alt text is required — describe what matters in the picture.
-4. `next/image` serves AVIF/WebP at 480…2560 px widths from that one master; `sizes` is set per layout.
+4. `npm run build` makes AVIF (96…2560 px) and WebP (640, 1600 px) files from that one master (`scripts/image-variants.mjs`); `sizes` is set per layout.
 
 Crops (Part 04): hero portrait 4:5 desktop / 3:4 mobile (art-directed), about 4:5, band 21:9 desktop / 4:5 mobile,
 project covers 16:10, photo series free ratio. Set `focal: "50% 30%"` to keep a face in frame when cropped.

@@ -59,6 +59,11 @@ describe("POST /api/contact", () => {
     expect(r.status).toBe(429);
     expect(r.headers.get("retry-after")).toBeTruthy();
   });
+  it("stops a flood from many addresses", async () => {
+    const from = (i: number) => new NextRequest("http://localhost/api/contact", { method: "POST", body: "{}", headers: { "content-type": "application/json", "x-real-ip": `10.0.0.${i}` } });
+    for (let i = 0; i < 60; i++) expect((await POST(from(i))).status).toBe(422);
+    expect((await POST(from(61))).status).toBe(429);
+  });
   it("GET is not allowed", async () => {
     expect(GET().status).toBe(405);
   });

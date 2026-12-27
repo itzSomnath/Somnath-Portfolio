@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import type { Project } from "@/content/schema";
 import { getDiscipline, categoryLabel } from "@/content/disciplines";
 import { formatDate, getNextProject, projectHref, projectYear } from "@/lib/projects";

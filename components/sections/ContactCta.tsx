@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { site } from "@/content/site";
 import { ENQUIRY_TYPES } from "@/content/disciplines";
 import { ButtonLink } from "@/components/ui/Button";
