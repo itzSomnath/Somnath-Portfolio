@@ -1,9 +1,5 @@
 # Changelog
 
-## 2027-01-02 — New videos appear by themselves
-
-- The AI Video Automation page shows the newest videos of "Aisa Kyun Bhai?" and is updated by a program every day (docs/VIDEO-SYNC.md).
-
 ## 2026-12-27 — Ready for many visitors
 
 - A full visit to the home page needs 46 requests instead of 89. Pictures are made in every size at build time, linked pages load
