@@ -1,22 +1,13 @@
-import type { ProjectInput } from "../../schema";
+import type { Post, ProjectInput } from "../../schema";
+import videos from "../../generated/ai-videos.json";
 
 /**
  * A real project: the system behind the Hindi cartoon channel "Aisa Kyun Bhai?". Not deployed or public:
  * only the published videos and the channel are linked. Never add the address of the private approval app.
- * App screens: the test mode with made-up dates. `posts` lists videos that are already public, nothing scheduled.
+ * App screens: the test mode with made-up dates. `posts` is written by scripts/sync-videos.mjs: the newest videos that are already public.
  */
 const img = (name: string, alt: string, caption?: string) => ({ src: `/images/coding/ai-video-automation-${name}.webp`, alt, w: 2560, h: 1600, focal: "50% 50%", caption });
 const cover = img("cover", "The Aisa Kyun Bhai? logo and the words AI Video Automation beside three cartoon video covers, the front one showing a boy ducking from a flying slipper.");
-
-const post = (n: string, title: string, youtube: string, instagram: string) => ({
-  title,
-  lang: "hi-Latn",
-  cover: { src: `/images/coding/ai-video-automation-ep${n}.webp`, alt: "", w: 720, h: 1280 },
-  links: [
-    { kind: "youtube" as const, href: `https://www.youtube.com/shorts/${youtube}` },
-    { kind: "instagram" as const, href: `https://www.instagram.com/reel/${instagram}/` },
-  ],
-});
 
 const project: ProjectInput = {
   slug: "ai-video-automation",
@@ -36,12 +27,7 @@ const project: ProjectInput = {
     { label: "YouTube channel", href: "https://www.youtube.com/@aisakyunbhai.official", kind: "demo" },
     { label: "Instagram", href: "https://www.instagram.com/aisa_kyunbhai/", kind: "external" },
   ],
-  posts: [
-    post("001", "India ka sabse bada jhooth kaun sa hai?", "vawy8hx-D4I", "DhS5vBkBpRa"),
-    post("002", "Agar India mein haathon se baat karna ban ho jaye?", "UMXbp4-rzRI", "DhVUX_Cx-T-"),
-    post("003", "Sardi mein nahana zaroori kyun hai?", "Uvy3GMqMXRI", "DhX5DbhJ9lH"),
-    post("004", "Mummy ki chappal kabhi miss kyun nahi hoti?", "IXFzGrT6vdI", "Dhad21NhWzj"),
-  ],
+  posts: videos as Post[],
   images: [
     img("layers", "The same street scene three times: only the painted street, then with the cartoon boy, slipper and traffic light, then with the title and subtitle.", "One frame from a published video, built up in three layers."),
     img("app", "The approval app on a tablet: a video cover, its story, a large red “YES, post it” button and a “Change something” button.", "My approval app, shown with test dates. Nothing is posted without this yes."),
@@ -103,7 +89,7 @@ const project: ProjectInput = {
     ],
     output: [
       { label: "Format", value: "Vertical, 1080 × 1920" },
-      { label: "Rhythm", value: "One short video a day" },
+      { label: "Rhythm", value: "One short video a day, one long video a week" },
       { label: "Language", value: "Hindi, with subtitles" },
     ],
   },

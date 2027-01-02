@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Mummy ki chappal kabhi miss kyun nahi hoti?",
+    "lang": "hi-Latn",
+    "cover": {
+      "src": "/images/coding/aisa-kyun-bhai/ep004.webp",
+      "alt": "",
+      "w": 720,
+      "h": 1280
+    },
+    "links": [
+      {
+        "kind": "youtube",
+        "href": "https://www.youtube.com/shorts/IXFzGrT6vdI"
+      },
+      {
+        "kind": "instagram",
+        "href": "https://www.instagram.com/reel/Dhad21NhWzj/"
+      }
+    ]
+  },
+  {
+    "title": "Sardi mein nahana zaroori kyun hai?",
+    "lang": "hi-Latn",
+    "cover": {
+      "src": "/images/coding/aisa-kyun-bhai/ep003.webp",
+      "alt": "",
+      "w": 720,
+      "h": 1280
+    },
+    "links": [
+      {
+        "kind": "youtube",
+        "href": "https://www.youtube.com/shorts/Uvy3GMqMXRI"
+      },
+      {
+        "kind": "instagram",
+        "href": "https://www.instagram.com/reel/DhX5DbhJ9lH/"
+      }
+    ]
+  }
+]
