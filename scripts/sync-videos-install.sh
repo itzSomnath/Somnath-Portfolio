@@ -9,6 +9,7 @@ plist="$HOME/Library/LaunchAgents/$label.plist"
 
 mkdir -p "$base"
 [ -d "$base/repo/.git" ] || git clone -q "$(git -C "$here" remote get-url origin)" "$base/repo"
+git -C "$base/repo" fetch -q origin main && git -C "$base/repo" reset -q --hard origin/main
 git -C "$base/repo" config user.name "$(git -C "$here" config user.name)"
 git -C "$base/repo" config user.email "$(git -C "$here" config user.email)"
 mkdir -p "$base/repo/.vercel" && cp "$here/.vercel/project.json" "$base/repo/.vercel/"

@@ -112,8 +112,13 @@ async function isLive(posts) {
 async function publish() {
   if (!fs.existsSync(path.join(root, ".git", MARK))) throw new Error("--publish works only in the separate copy (scripts/sync-videos-install.sh)");
   // This copy belongs to this script alone: always start from what is on GitHub
+  const self = fileURLToPath(import.meta.url), before = fs.readFileSync(self, "utf8");
   run("git", "fetch", "-q", "origin", "main");
   run("git", "reset", "-q", "--hard", "origin/main");
+  if (fs.readFileSync(self, "utf8") !== before && !process.env.SYNC_RESTARTED) {
+    say("this program was updated, starting the new version");
+    return void execFileSync(process.execPath, [self, "--publish"], { stdio: "inherit", env: { ...process.env, SYNC_RESTARTED: "1" } });
+  }
   run("git", "clean", "-fdq", "public/images", "content");
   const lock = createHash("sha256").update(fs.readFileSync(path.join(root, "package-lock.json"))).digest("hex"), lockFile = path.join(root, ".git", MARK);
   if (fs.readFileSync(lockFile, "utf8") !== lock) { run("npm", "ci", "--no-audit", "--no-fund"); fs.writeFileSync(lockFile, lock); }
@@ -121,6 +126,7 @@ async function publish() {
   const posts = await update();
   const mine = ["content/generated/ai-videos.json", "content/generated/blur.json", "public" + coverUrl];
   if (run("git", "status", "--porcelain")) {
+    run("npx", "next", "typegen"); // route types, missing in a fresh copy
     run("npx", "tsc", "--noEmit");
     run("npx", "vitest", "run");
     run("git", "add", "-A", "--", ...mine);
