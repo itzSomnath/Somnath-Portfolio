@@ -6,7 +6,7 @@ sleeps at that time, it runs when the Mac wakes up. It uses no AI.
 
 1. It reads the channel's own records (read only) and takes videos marked "public".
 2. It asks YouTube whether everybody can see the video. Scheduled, private and deleted videos are left out.
-3. It writes `content/generated/ai-videos.json`, the covers and their blur previews, runs the type check and the unit tests, commits,
+3. It writes `content/generated/ai-videos.json`, the covers and their blur previews, runs the unit tests and a full build, commits,
    pushes and deploys, and checks the live page.
 
 If anything is unclear (no internet, YouTube down), nothing changes and the next run tries again. After two failures in a row

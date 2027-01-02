@@ -126,9 +126,8 @@ async function publish() {
   const posts = await update();
   const mine = ["content/generated/ai-videos.json", "content/generated/blur.json", "public" + coverUrl];
   if (run("git", "status", "--porcelain")) {
-    run("npx", "next", "typegen"); // route types, missing in a fresh copy
-    run("npx", "tsc", "--noEmit");
     run("npx", "vitest", "run");
+    run("npm", "run", "build"); // the whole site, with its type check, before anything is pushed
     run("git", "add", "-A", "--", ...mine);
     run("git", "commit", "-q", "-m", `Show the newest Aisa Kyun Bhai videos\n\n${posts.map((p) => "- " + p.title).join("\n")}\n\nMade by scripts/sync-videos.mjs`);
     run("git", "push", "-q", "origin", "HEAD:main");
