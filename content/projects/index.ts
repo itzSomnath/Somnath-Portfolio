@@ -19,6 +19,10 @@ import visual_editing_rasa_utsav from "./visual-editing/rasa-utsav";
 import visual_editing_kartik_deep_daan from "./visual-editing/kartik-deep-daan";
 import visual_editing_damodara_masa from "./visual-editing/damodara-masa";
 import visual_editing_damodar_maas_devotion from "./visual-editing/damodar-maas-devotion";
+import visual_editing_im_an_editor from "./visual-editing/im-an-editor";
+import visual_editing_one_dot from "./visual-editing/one-dot";
+import visual_editing_heartbeat_edit from "./visual-editing/heartbeat-edit";
+import visual_editing_documentary_style_edit from "./visual-editing/documentary-style-edit";
 import coding_cardioid_visualization from "./coding/cardioid-visualization";
 import coding_double_pendulum from "./coding/double-pendulum";
 import coding_falling_sand from "./coding/falling-sand";
@@ -68,6 +72,10 @@ export const projectInputs: ProjectInput[] = [
   visual_editing_kartik_deep_daan,
   visual_editing_damodara_masa,
   visual_editing_damodar_maas_devotion,
+  visual_editing_im_an_editor,
+  visual_editing_one_dot,
+  visual_editing_heartbeat_edit,
+  visual_editing_documentary_style_edit,
   coding_cardioid_visualization,
   coding_double_pendulum,
   coding_falling_sand,

@@ -25,5 +25,9 @@ Nothing in `content/projects/` should go live without a row in this table.
 | 2026-12-18 | photo-kolkata-nights (17 photos) | Gopal Das | web | as credited on the project page | Faces (priests, tea sellers, a sadhu, passers-by) | owner's word in chat, 18 Dec 2026 | granted |
 | 2026-12-18 | photo-rash-purnima (9 photos) | Somnath Low (own work) | web | as credited on the project page | Deities, a priest | owner's word in chat, 18 Dec 2026 | granted |
 | 2026-12-18 | photo-ayodhya (2 photos) | Somnath Low (own work) | web | as credited on the project page | Deities, a monk speaking | owner's word in chat, 18 Dec 2026 | granted |
+| 2027-01-02 | im-an-editor (video) | Somnath Low (own work) | web | as credited on the project page | No faces | owner's word in chat, 2 Jan 2027 | granted |
+| 2027-01-02 | one-dot (video) | Somnath Low (own work) | web | as credited on the project page | Owner's portrait; short glimpses of work already on the site | owner's word in chat, 2 Jan 2027 | granted |
+| 2027-01-02 | heartbeat-edit (video) | Footage: Tharun Speaks course material | web | as credited on the project page | Faces (people in the course footage) | owner posted it and asked for it here, 2 Jan 2027; the course's own permission not seen | published on the owner's request |
+| 2027-01-02 | documentary-style-edit (video) | Footage: Tharun Speaks course material | web | as credited on the project page | Faces (the course teacher, others in the course footage) | owner posted it and asked for it here, 2 Jan 2027; the course's own permission not seen | published on the owner's request |
 
 Also confirm the exact wording of your role with the organisation (currently: *Photographer & Video Editor — ISKCON Durgapur*).
